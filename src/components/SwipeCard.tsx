@@ -4,11 +4,10 @@ import { CARDS, type Answer, type Card } from '../data/cards.ts';
 
 const SWIPE_DISTANCE = 90;
 
-/** Para onde o card voa: esquerda, cima ou direita. */
+/** Para onde o card voa: esquerda ou direita. */
 const EXIT: Record<Answer, { x: number; y: number }> = {
-  notyet: { x: -460, y: 40 },
-  explore: { x: 0, y: -420 },
-  already: { x: 460, y: 40 },
+  no: { x: -460, y: 40 },
+  yes: { x: 460, y: 40 },
 };
 
 const variants = {
@@ -56,8 +55,8 @@ export function SwipeCard({ card, index, lastAnswer, onAnswer }: SwipeCardProps)
       dragElastic={0.8}
       dragConstraints={{ left: 0, right: 0 }}
       onDragEnd={(_, { offset }) => {
-        if (offset.x > SWIPE_DISTANCE) onAnswer('already');
-        if (offset.x < -SWIPE_DISTANCE) onAnswer('notyet');
+        if (offset.x > SWIPE_DISTANCE) onAnswer('yes');
+        if (offset.x < -SWIPE_DISTANCE) onAnswer('no');
       }}
     >
       <motion.div style={{ opacity: textOpacity }}>
@@ -66,8 +65,8 @@ export function SwipeCard({ card, index, lastAnswer, onAnswer }: SwipeCardProps)
           {card.statement}
         </p>
       </motion.div>
-      <SwipeLabel opacity={yesOpacity}>Eu já faço</SwipeLabel>
-      <SwipeLabel opacity={noOpacity}>Ainda não</SwipeLabel>
+      <SwipeLabel opacity={yesOpacity}>Já fiz</SwipeLabel>
+      <SwipeLabel opacity={noOpacity}>Não fiz</SwipeLabel>
     </motion.div>
   );
 }

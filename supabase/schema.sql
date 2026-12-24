@@ -4,25 +4,47 @@
 --   1. Sem login, ninguém lê nem grava nada.
 --   2. Cada pessoa edita apenas o próprio perfil.
 --   3. Só vê outras pessoas quem também escolheu aparecer, e só dos mesmos círculos.
---   4. Quem denuncia e quem foi denunciada deixam de se ver.
---   5. Excluir a conta apaga o perfil e as denúncias ligadas a ela.
+--   4. O LinkedIn de alguém só aparece quando as duas pediram para conversar.
+--   5. Quem denuncia e quem foi denunciada deixam de se ver.
+--   6. Excluir a conta apaga o perfil, o contato, os convites e as denúncias ligadas a ela.
 
 create table public.profiles (
   id uuid primary key default auth.uid() references auth.users (id) on delete cascade,
   name text not null check (char_length(btrim(name)) between 2 and 60),
   city text not null default '' check (char_length(city) <= 60),
   bio text not null default '' check (char_length(bio) <= 200),
-  linkedin_url text not null default ''
-    check (linkedin_url ~ '^(https://(www\.|br\.)?linkedin\.com/in/[^/?#[:space:]]{3,100}/?)?$'),
   circles text[] not null
     check (cardinality(circles) between 1 and 4
       and circles <@ array['ada', 'bertha', 'enedina', 'katherine']),
   interests text[] not null default '{}' check (cardinality(interests) <= 8),
+  moment text not null check (moment in ('first', 'switch', 'return', 'growing')),
+  feeling text check (feeling in ('restart', 'enough', 'alone', 'excited')),
+  goals text[] not null default '{}'
+    check (cardinality(goals) <= 5
+      and goals <@ array['job', 'freelance', 'scholarship', 'abroad', 'course']),
   is_visible boolean not null default false,
   -- Só a administração muda este campo, pelo painel do Supabase.
   is_suspended boolean not null default false,
   created_at timestamptz not null default now()
 );
+
+-- Separado do perfil porque tem uma regra de leitura mais rígida.
+create table public.contacts (
+  profile_id uuid primary key default auth.uid() references public.profiles (id) on delete cascade,
+  linkedin_url text not null default ''
+    check (linkedin_url ~ '^(https://(www\.|br\.)?linkedin\.com/in/[^/?#[:space:]]{3,100}/?)?$')
+);
+
+-- Cada linha é um "quero conversar". Quando as duas pessoas têm uma linha, estão conectadas.
+create table public.connections (
+  from_id uuid not null default auth.uid() references public.profiles (id) on delete cascade,
+  to_id uuid not null references public.profiles (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  primary key (from_id, to_id),
+  check (from_id <> to_id)
+);
+
+create index connections_to_id_idx on public.connections (to_id);
 
 create table public.reports (
   id bigint generated always as identity primary key,
@@ -63,6 +85,8 @@ grant usage on schema private to authenticated;
 grant execute on function private.can_see(uuid, text[]) to authenticated;
 
 alter table public.profiles enable row level security;
+alter table public.contacts enable row level security;
+alter table public.connections enable row level security;
 alter table public.reports enable row level security;
 
 create policy "ler o próprio perfil" on public.profiles
@@ -79,6 +103,32 @@ create policy "editar o próprio perfil" on public.profiles
   for update to authenticated
   using (id = (select auth.uid())) with check (id = (select auth.uid()));
 
+create policy "ler e gravar o próprio contato" on public.contacts
+  for all to authenticated
+  using (profile_id = (select auth.uid())) with check (profile_id = (select auth.uid()));
+
+-- A consulta a profiles também passa pelas regras acima: quem se ocultou ou foi denunciada some daqui.
+create policy "ler o contato quando as duas aceitaram" on public.contacts
+  for select to authenticated
+  using (
+    exists (select 1 from public.profiles p where p.id = profile_id)
+    and exists (select 1 from public.connections c where c.from_id = (select auth.uid()) and c.to_id = profile_id)
+    and exists (select 1 from public.connections c where c.to_id = (select auth.uid()) and c.from_id = profile_id)
+  );
+
+create policy "ler os próprios convites" on public.connections
+  for select to authenticated using ((select auth.uid()) in (from_id, to_id));
+
+create policy "convidar uma pessoa visível" on public.connections
+  for insert to authenticated
+  with check (
+    from_id = (select auth.uid())
+    and exists (select 1 from public.profiles p where p.id = to_id)
+  );
+
+create policy "desfazer o próprio convite" on public.connections
+  for delete to authenticated using (from_id = (select auth.uid()));
+
 -- Só dá para denunciar quem se consegue ver.
 create policy "denunciar uma pessoa visível" on public.reports
   for insert to authenticated
@@ -88,13 +138,15 @@ create policy "denunciar uma pessoa visível" on public.reports
   );
 
 -- O Supabase libera tudo por padrão; aqui liberamos só o necessário.
-revoke all on public.profiles, public.reports from anon, authenticated;
-grant select (id, name, city, bio, linkedin_url, circles, interests, is_visible)
+revoke all on public.profiles, public.contacts, public.connections, public.reports from anon, authenticated;
+grant select (id, name, city, bio, circles, interests, moment, feeling, goals, is_visible)
   on public.profiles to authenticated;
-grant insert (id, name, city, bio, linkedin_url, circles, interests, is_visible)
+grant insert (id, name, city, bio, circles, interests, moment, feeling, goals, is_visible)
   on public.profiles to authenticated;
-grant update (id, name, city, bio, linkedin_url, circles, interests, is_visible)
+grant update (id, name, city, bio, circles, interests, moment, feeling, goals, is_visible)
   on public.profiles to authenticated;
+grant select, insert, update on public.contacts to authenticated;
+grant select, insert (to_id), delete on public.connections to authenticated;
 grant insert (reported_id, reason) on public.reports to authenticated;
 
 create function public.delete_my_account()

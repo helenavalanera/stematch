@@ -1,29 +1,26 @@
 import { AnimatePresence } from 'motion/react';
 import { useState } from 'react';
-import { ANSWERS, CARDS, type Answer } from '../data/cards.ts';
+import { ANSWERS, CARDS, TIEBREAK, type Answer, type CircleId } from '../data/cards.ts';
 import { TIMELINE } from '../data/circles.ts';
 import { isAccountEnabled } from '../lib/config.ts';
 import { AnswerRing, ARC_WIDTH } from './AnswerRing.tsx';
 import { SwipeCard } from './SwipeCard.tsx';
 
-/** No celular, "Ainda não" e "Eu já faço" ficam lado a lado, como no gesto de arrastar. */
-const BUTTON_POSITION: Record<Answer, string> = {
-  notyet: 'order-1',
-  explore: 'order-3 col-span-2 sm:order-2 sm:col-span-1',
-  already: 'order-2 sm:order-3',
-};
-
 interface DeckProps {
   answers: Answer[];
+  /** Círculos empatados, à espera da escolha dela. */
+  tiedCircles: CircleId[];
+  onChoose: (id: CircleId) => void;
   onAnswer: (answer: Answer) => void;
   onUndo: () => void;
   onSeeResult: () => void;
 }
 
-export function Deck({ answers, onAnswer, onUndo, onSeeResult }: DeckProps) {
-  const [lastAnswer, setLastAnswer] = useState<Answer>('already');
+export function Deck({ answers, tiedCircles, onChoose, onAnswer, onUndo, onSeeResult }: DeckProps) {
+  const [lastAnswer, setLastAnswer] = useState<Answer>('yes');
   const index = answers.length;
   const card = CARDS[index];
+  const isTied = !card && tiedCircles.length > 1;
 
   const answer = (value: Answer) => {
     setLastAnswer(value);
@@ -36,8 +33,8 @@ export function Deck({ answers, onAnswer, onUndo, onSeeResult }: DeckProps) {
         <span className="font-display text-2xl font-bold">STEMatch</span>
         <div className="flex gap-x-7 text-base">
           <a href="#comunidades" className="link hidden sm:flex">Comunidades</a>
+          <a href="./carreiras/" className="link hidden sm:flex">Carreiras</a>
           <a href="./mulheres/" className="link hidden sm:flex">Mulheres</a>
-          <a href="#noticias" className="link hidden sm:flex">Notícias</a>
           <a href="./pitch/" className="link">Pitch</a>
           {isAccountEnabled && <a href="./perfil/" className="link">Meu perfil</a>}
         </div>
@@ -47,7 +44,7 @@ export function Deck({ answers, onAnswer, onUndo, onSeeResult }: DeckProps) {
         <div className="text-center lg:text-left">
           <h1 className="text-[clamp(2.25rem,6.6vw,6.25rem)] leading-[0.95] font-extrabold">E se você já fizer parte?</h1>
           <p className="mx-auto mt-3 max-w-[32rem] lg:mx-0 lg:mt-7 lg:text-xl">
-            Arraste os cards e descubra com qual mulher da ciência a sua rotina conversa.
+            Descubra a área que já combina com você. Arraste para a direita o que já fez e para a esquerda o que não fez.
           </p>
           <div className="mt-9 hidden items-center gap-5 lg:flex">
             <div className="flex">
@@ -68,7 +65,12 @@ export function Deck({ answers, onAnswer, onUndo, onSeeResult }: DeckProps) {
                   <SwipeCard key={index} card={card} index={index} lastAnswer={lastAnswer} onAnswer={answer} />
                 )}
               </AnimatePresence>
-              {!card && (
+              {isTied && (
+                <h2 id="desempate" className="absolute inset-0 grid place-content-center px-[14%] text-center text-[clamp(1.5rem,6vw,2.5rem)]">
+                  Deu empate. O que você faria primeiro?
+                </h2>
+              )}
+              {!card && !isTied && (
                 <div className="absolute inset-0 grid place-content-center justify-items-center gap-6 text-center">
                   <p className="max-w-[10ch] font-display text-[clamp(1.75rem,6vw,2.75rem)] leading-tight font-bold">
                     Seu círculo está completo
@@ -81,21 +83,29 @@ export function Deck({ answers, onAnswer, onUndo, onSeeResult }: DeckProps) {
 
           {/* O card que sai continua na tela durante a animação; aqui o leitor de tela ouve só o atual. */}
           <p className="sr-only" aria-live="polite">
-            {card ? `Card ${index + 1} de ${CARDS.length}: ${card.statement}` : 'Seu círculo está completo.'}
+            {card ? `Card ${index + 1} de ${CARDS.length}: ${card.statement}` : isTied ? 'Deu empate. Escolha o que você faria primeiro.' : 'Seu círculo está completo.'}
           </p>
 
           {card && (
-            <div role="group" aria-label="Sua resposta" className="mx-auto mt-5 grid max-w-[42rem] grid-cols-2 gap-2.5 sm:grid-cols-[1fr_1.4fr_1fr]">
+            <div role="group" aria-label="Sua resposta" className="mx-auto mt-5 grid max-w-[30rem] grid-cols-2 gap-2.5">
               {ANSWERS.map(({ id, label }) => (
                 <button
                   key={id}
                   type="button"
-                  className={`button min-h-13 gap-3 px-3 text-lg whitespace-nowrap ${BUTTON_POSITION[id]}`}
+                  className="button min-h-13 gap-3 px-3 text-lg whitespace-nowrap"
                   onClick={() => answer(id)}
                 >
                   <span aria-hidden="true" className="w-5 shrink-0 rounded-full bg-rosa" style={{ height: ARC_WIDTH[id] * 2.2 }} />
                   {label}
                 </button>
+              ))}
+            </div>
+          )}
+
+          {isTied && (
+            <div role="group" aria-labelledby="desempate" className="mx-auto mt-5 grid max-w-[42rem] gap-2.5 sm:grid-cols-2">
+              {tiedCircles.map((id) => (
+                <button key={id} type="button" className="button py-2 text-lg leading-tight" onClick={() => onChoose(id)}>{TIEBREAK[id]}</button>
               ))}
             </div>
           )}

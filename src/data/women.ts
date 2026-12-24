@@ -27,6 +27,8 @@ export interface Woman {
   source: string;
   /** Só canais que ela ou uma fonte pública divulgam. */
   links: { label: string; url: string }[];
+  /** Foto do Wikimedia Commons, com licença livre. */
+  photo?: { file: string; credit: string; page: string };
 }
 
 /**
@@ -53,6 +55,7 @@ export const WOMEN: Woman[] = [
     note: 'Primeira engenheira negra da NASA, em 1958, depois de começar na equipe de cálculos.',
     source: 'https://pt.wikipedia.org/wiki/Mary_Jackson',
     links: [],
+    photo: { file: 'mary-jackson', credit: 'NASA Langley Research Center, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Mary_Jackson_with_a_model_(medium_close-up).jpg' },
   },
   {
     name: 'Fabiana Corsi Zuelli',
@@ -74,6 +77,7 @@ export const WOMEN: Woman[] = [
     note: 'Engenheira e uma das fundadoras do Nubank.',
     source: 'https://pt.wikipedia.org/wiki/Cristina_Junqueira',
     links: [{ label: 'Instagram', url: 'https://www.instagram.com/junqueira.cristina/' }],
+    photo: { file: 'cristina-junqueira', credit: 'Lucasgilbatista, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Cris_Junqueira.png' },
   },
   {
     name: 'Mae Jemison',
@@ -84,6 +88,7 @@ export const WOMEN: Woman[] = [
     note: 'Médica, engenheira e primeira mulher negra a ir ao espaço.',
     source: 'https://pt.wikipedia.org/wiki/Mae_Jemison',
     links: [{ label: 'Site', url: 'http://www.drmae.com/' }],
+    photo: { file: 'mae-jemison', credit: 'NASA, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Mae_Carol_Jemison.jpg' },
   },
   {
     name: 'Adriana Melo',
@@ -114,6 +119,7 @@ export const WOMEN: Woman[] = [
     note: 'Pioneira da eletrônica de papel, é considerada a mãe do transístor de papel.',
     source: 'https://pt.wikipedia.org/wiki/Elvira_Fortunato',
     links: [{ label: 'Site', url: 'https://novaresearch.unl.pt/en/persons/1c4c1112-81ee-4f0a-a669-d4c886324133' }, { label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=aH1LTDwAAAAJ' }],
+    photo: { file: 'elvira-fortunato', credit: 'Ministère de l’Europe et des Affaires étrangères, CC BY 3.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Elvira_Fortunato_(27_femmes_racont%C3%A9es_par_Emilie_Broussouloux_-_Pr%C3%A9sidence_Fran%C3%A7aise_du_Conseil_de_l%27Union_Europ%C3%A9enne),_cropped.png' },
   },
   {
     name: 'Neuza Frazatti',
@@ -145,6 +151,7 @@ export const WOMEN: Woman[] = [
     note: 'Engenheira e astronauta, participou da primeira caminhada espacial só de mulheres.',
     source: 'https://pt.wikipedia.org/wiki/Christina_Koch',
     links: [{ label: 'Instagram', url: 'https://www.instagram.com/astro_christina/' }],
+    photo: { file: 'christina-koch', credit: 'Josh Valcarcel, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Jsc2023e0016435_alt.jpg' },
   },
   {
     name: 'Rafaela Ferreira',
@@ -165,6 +172,7 @@ export const WOMEN: Woman[] = [
     note: 'Criou a linguagem de programação Flow-Matic, base do COBOL, e programou um dos primeiros computadores, o Harvard Mark I.',
     source: 'https://pt.wikipedia.org/wiki/Grace_Hopper',
     links: [],
+    photo: { file: 'grace-hopper', credit: 'James S. Davis, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper,_USN_(covered).jpg' },
   },
   {
     name: 'Naoko Yamazaki',
@@ -175,6 +183,7 @@ export const WOMEN: Woman[] = [
     note: 'Engenheira aeroespacial e astronauta, trabalhou no módulo japonês da Estação Espacial Internacional.',
     source: 'https://pt.wikipedia.org/wiki/Naoko_Yamazaki',
     links: [{ label: 'Instagram', url: 'https://www.instagram.com/astro_naoko/' }, { label: 'LinkedIn', url: 'https://www.linkedin.com/in/naoko-yamazaki-9b777177/' }],
+    photo: { file: 'naoko-yamazaki', credit: 'Robert Markowitz, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Naoko_Yamazaki.jpg' },
   },
   {
     name: 'Adele Benzaken',
@@ -195,6 +204,7 @@ export const WOMEN: Woman[] = [
     note: 'Liderou o software de voo do Programa Apollo e criou a expressão "engenharia de software".',
     source: 'https://pt.wikipedia.org/wiki/Margaret_Hamilton_(cientista_da_computa%C3%A7%C3%A3o)',
     links: [],
+    photo: { file: 'margaret-hamilton', credit: 'Daphne Weld Nichols, CC BY-SA 3.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_1995.jpg' },
   },
   {
     name: 'Evelyn Miralles',
@@ -205,6 +215,7 @@ export const WOMEN: Woman[] = [
     note: 'Engenheira que usou realidade virtual para treinar astronautas da NASA.',
     source: 'https://pt.wikipedia.org/wiki/Evelyn_Miralles',
     links: [{ label: 'LinkedIn', url: 'https://www.linkedin.com/in/evelynmiralles/' }],
+    photo: { file: 'evelyn-miralles', credit: 'Sintegrity, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Evelyn_Miralles_at_NASA_cropped.jpg' },
   },
   {
     name: 'Neusa Hamada',
@@ -226,6 +237,7 @@ export const WOMEN: Woman[] = [
     note: 'Atriz de cinema e inventora. Durante a Segunda Guerra, criou com um compositor um novo sistema de comunicação.',
     source: 'https://pt.wikipedia.org/wiki/Hedy_Lamarr',
     links: [],
+    photo: { file: 'hedy-lamarr', credit: 'Employee(s) of MGM, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Hedy_Lamarr_in_The_Heavenly_Body_1944.jpg' },
   },
   {
     name: 'Ayanna Howard',
@@ -236,6 +248,7 @@ export const WOMEN: Woman[] = [
     note: 'Roboticista e educadora que trabalhou por doze anos em um laboratório da NASA.',
     source: 'https://pt.wikipedia.org/wiki/Ayanna_Howard',
     links: [],
+    photo: { file: 'ayanna-howard', credit: 'Copyright Georgia Institute of Technology 2008/Rob Felt.…, CC BY-SA 3.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Ayanna_M._Howard_-_SnoMote.jpg' },
   },
   {
     name: 'Ticiane Santa Rita',
@@ -256,6 +269,7 @@ export const WOMEN: Woman[] = [
     note: 'Inventou um protocolo fundamental para conectar redes de computadores. É chamada de "mãe da internet".',
     source: 'https://pt.wikipedia.org/wiki/Radia_Perlman',
     links: [],
+    photo: { file: 'radia-perlman', credit: 'Scientist-100 at English Wikipedia, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Radia_Perlman_2009.jpg' },
   },
   {
     name: 'Elza Furtado Gomide',
@@ -286,6 +300,7 @@ export const WOMEN: Woman[] = [
     note: 'Designer que desenhou os ícones do primeiro Macintosh, em 1984, e ajudou a criar a linguagem visual das telas.',
     source: 'https://pt.wikipedia.org/wiki/Susan_Kare',
     links: [{ label: 'Site', url: 'https://kare.com' }],
+    photo: { file: 'susan-kare', credit: 'autoria desconhecida, CC BY 3.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Susan_Kare_Mac_Demo_1984_01.jpg' },
   },
   {
     name: 'Eliza Maria Ferreira Veras da Silva',
@@ -316,6 +331,7 @@ export const WOMEN: Woman[] = [
     note: 'Ajudou a produzir a primeira imagem de um buraco negro, combinando os dados de vários telescópios.',
     source: 'https://pt.wikipedia.org/wiki/Katie_Bouman',
     links: [{ label: 'LinkedIn', url: 'https://www.linkedin.com/in/katie-bouman-62a322125/' }, { label: 'Site', url: 'https://people.csail.mit.edu/klbouman/' }, { label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=7lhbMtgAAAAJ' }],
+    photo: { file: 'katie-bouman', credit: 'Credit: NSF, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Katie_Bouman_answers_questions_about_the_Event_Horizon_Telescope_project.jpg' },
   },
   {
     name: 'Marília Chaves Peixoto',
@@ -326,6 +342,7 @@ export const WOMEN: Woman[] = [
     note: 'Matemática e engenheira, foi a primeira brasileira na Academia Brasileira de Ciências.',
     source: 'https://pt.wikipedia.org/wiki/Mar%C3%ADlia_Chaves_Peixoto',
     links: [],
+    photo: { file: 'marilia-chaves-peixoto', credit: 'Marcello Amadeo, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Mar%C3%ADlia_Chaves_Peixoto.jpg' },
   },
   {
     name: 'Silvana Santos',
@@ -346,6 +363,7 @@ export const WOMEN: Woman[] = [
     note: 'Liderou o ImageNet, grande coleção de imagens que ajudou computadores a aprender a enxergar.',
     source: 'https://pt.wikipedia.org/wiki/Fei-Fei_Li',
     links: [{ label: 'LinkedIn', url: 'https://www.linkedin.com/in/fei-fei-li-4541247/' }, { label: 'Site', url: 'https://profiles.stanford.edu/fei-fei-li' }, { label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=rDfyQnIAAAAJ' }],
+    photo: { file: 'fei-fei-li', credit: 'ITU Pictures, CC BY 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Fei-Fei_Li_at_AI_for_Good_2017.jpg' },
   },
   {
     name: 'Elza Berquó',
@@ -376,6 +394,7 @@ export const WOMEN: Woman[] = [
     note: 'Pesquisa como algoritmos podem reproduzir preconceitos e defende mais ética na inteligência artificial.',
     source: 'https://pt.wikipedia.org/wiki/Timnit_Gebru',
     links: [{ label: 'LinkedIn', url: 'https://www.linkedin.com/in/timnit-gebru-7b3b407/' }, { label: 'Site', url: 'https://ai.stanford.edu/~tgebru/' }, { label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=lemnAcwAAAAJ' }],
+    photo: { file: 'timnit-gebru', credit: 'TechCrunch, CC BY 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Timnit_Gebru_crop.jpg' },
   },
   {
     name: 'Yolande Monteux',
@@ -416,6 +435,7 @@ export const WOMEN: Woman[] = [
     note: 'Nascida em Boa Vista, tornou-se presidente da Sociedade Brasileira de Matemática.',
     source: 'https://pt.wikipedia.org/wiki/Jaqueline_Mesquita',
     links: [{ label: 'Currículo Lattes', url: 'http://lattes.cnpq.br/7249985370010988' }, { label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=tnG6CecAAAAJ' }],
+    photo: { file: 'jaqueline-mesquita', credit: 'Petra Lein, CC BY-SA 2.0 de, recortada', page: 'https://commons.wikimedia.org/wiki/File:Jaqueline_Mesquita_at_Oberwolfach,_2018.jpg' },
   },
   {
     name: 'Lívia do Vale Martins',
@@ -436,6 +456,7 @@ export const WOMEN: Woman[] = [
     note: 'Criou no MIT um grupo de pesquisa dedicado a robôs pessoais.',
     source: 'https://pt.wikipedia.org/wiki/Cynthia_Breazeal',
     links: [],
+    photo: { file: 'cynthia-breazeal', credit: 'jeanbaptisteparis from Cambridge, MA, USA, CC BY-SA 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:2010_Cynthia_Breazeal_4641804653.png' },
   },
   {
     name: 'Maria Aparecida Soares Ruas',
@@ -466,6 +487,7 @@ export const WOMEN: Woman[] = [
     note: 'Uma das fundadoras do Canva, ferramenta que simplificou a criação de peças gráficas.',
     source: 'https://pt.wikipedia.org/wiki/Melanie_Perkins',
     links: [{ label: 'Instagram', url: 'https://www.instagram.com/melaniecanva/' }],
+    photo: { file: 'melanie-perkins', credit: 'Melanie Perkins, CC BY-SA 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:M_Perkins.jpg' },
   },
   {
     name: 'Keti Tenenblat',
@@ -496,6 +518,7 @@ export const WOMEN: Woman[] = [
     note: 'Engenheira que comanda a Adafruit, de eletrônica aberta. Seu apelido, ladyada, homenageia Ada Lovelace.',
     source: 'https://pt.wikipedia.org/wiki/Limor_Fried',
     links: [],
+    photo: { file: 'limor-fried', credit: 'TechCrunch, CC BY 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Limor_Fried_TC2013.jpg' },
   },
   {
     name: 'Nancy Lopes Garcia',
@@ -506,6 +529,7 @@ export const WOMEN: Woman[] = [
     note: 'Estatística da Unicamp que cria modelos para entender dados complexos.',
     source: 'https://pt.wikipedia.org/wiki/Nancy_Lopes_Garcia',
     links: [{ label: 'LinkedIn', url: 'https://www.linkedin.com/in/nancy-lopes-garcia-31962a24/' }, { label: 'Currículo Lattes', url: 'http://lattes.cnpq.br/5717731375008770' }, { label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=7HjMq1QAAAAJ' }],
+    photo: { file: 'nancy-lopes-garcia', credit: 'WilsonNeuroMat, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:CMB_2017_(028).jpg' },
   },
   {
     name: 'Júlia Castro',
@@ -527,6 +551,7 @@ export const WOMEN: Woman[] = [
     note: 'Advogada que fundou a Girls Who Code, organização que aproxima meninas da programação.',
     source: 'https://pt.wikipedia.org/wiki/Reshma_Saujani',
     links: [{ label: 'Instagram', url: 'https://www.instagram.com/reshmasaujani/' }, { label: 'LinkedIn', url: 'https://www.linkedin.com/in/reshma-saujani/' }, { label: 'Site', url: 'http://reshmasaujani.com/' }],
+    photo: { file: 'reshma-saujani', credit: 'Fuzheado, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:2018-prathamusa-reshma-saujani.jpg' },
   },
   {
     name: 'Maria Eulália Vares',
@@ -557,6 +582,7 @@ export const WOMEN: Woman[] = [
     note: 'Programadora de software livre, foi a primeira pessoa a comandar o Ministério de Assuntos Digitais de Taiwan.',
     source: 'https://pt.wikipedia.org/wiki/Audrey_Tang',
     links: [{ label: 'Instagram', url: 'https://www.instagram.com/digitalminister/' }, { label: 'LinkedIn', url: 'https://www.linkedin.com/in/tangaudrey/' }, { label: 'Site', url: 'https://audreyt.org/' }],
+    photo: { file: 'audrey-tang', credit: 'Rosiestep, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Audrey_Tang_at_SXSW_2025_02_(cropped).jpg' },
   },
   {
     name: 'Luna Lomonaco',
@@ -617,6 +643,7 @@ export const WOMEN: Woman[] = [
     note: 'Psiquiatra que transformou o tratamento da saúde mental no país por meio da arte e do afeto.',
     source: 'https://pt.wikipedia.org/wiki/Nise_da_Silveira',
     links: [],
+    photo: { file: 'nise-da-silveira', credit: 'autoria desconhecida, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Nise_da_Silveira.tif' },
   },
   {
     name: 'Marcia Castro',
@@ -657,6 +684,7 @@ export const WOMEN: Woman[] = [
     note: 'Fundadora da enfermagem moderna, também trabalhou com estatística.',
     source: 'https://pt.wikipedia.org/wiki/Florence_Nightingale',
     links: [],
+    photo: { file: 'florence-nightingale', credit: 'Henry Hering (1814-1893), domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Florence_Nightingale_(H_Hering_NPG_x82368).jpg' },
   },
   {
     name: 'Rita de Cássia dos Anjos',
@@ -677,6 +705,7 @@ export const WOMEN: Woman[] = [
     note: 'Arqueóloga que lutou pela preservação da Serra da Capivara, no Piauí, e estudou a chegada humana às Américas.',
     source: 'https://pt.wikipedia.org/wiki/Ni%C3%A8de_Guidon',
     links: [],
+    photo: { file: 'niede-guidon', credit: 'Elisabete Alves, CC BY 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Niede_Guidon_e_o_deputado_Paes_Landim_cropped.jpg' },
   },
   {
     name: 'Maryam Mirzakhani',
@@ -717,6 +746,7 @@ export const WOMEN: Woman[] = [
     note: 'Seus cálculos foram base essencial para a criação do GPS.',
     source: 'https://pt.wikipedia.org/wiki/Gladys_West',
     links: [],
+    photo: { file: 'gladys-west', credit: 'Adrian Cadiz, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:181206-F-DT527-087.jpg' },
   },
   {
     name: 'Francielly Rodrigues',
@@ -747,6 +777,7 @@ export const WOMEN: Woman[] = [
     note: 'Mudou a álgebra e a física teórica. Foi admirada por Einstein.',
     source: 'https://pt.wikipedia.org/wiki/Emmy_Noether',
     links: [],
+    photo: { file: 'emmy-noether', credit: 'Konrad Jacobs, Erlangen, CC BY-SA 2.0 de, recortada', page: 'https://commons.wikimedia.org/wiki/File:EmmyNoether_MFO3096.jpg' },
   },
   {
     name: 'Julia Castro Mendes',
@@ -767,6 +798,7 @@ export const WOMEN: Woman[] = [
     note: 'Neurocientista que pesquisa o cérebro e escreve livros para explicá-lo a quem não é da área.',
     source: 'https://pt.wikipedia.org/wiki/Suzana_Herculano-Houzel',
     links: [{ label: 'Instagram', url: 'https://www.instagram.com/suzanaherculanohouzelforreal/' }, { label: 'LinkedIn', url: 'https://www.linkedin.com/in/suzana-herculano-houzel-11276b108/' }, { label: 'Site', url: 'http://www.suzanaherculanohouzel.com/' }, { label: 'Currículo Lattes', url: 'http://lattes.cnpq.br/4706332670277273' }, { label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=cldyZo8AAAAJ' }],
+    photo: { file: 'suzana-herculano-houzel', credit: 'CPFL Cultura, CC BY 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:As_Conex%C3%B5es_e_Desconex%C3%B5es_do_Amor_-_Suzana_Herculano-Houzel_em_Sorocaba.jpg' },
   },
   {
     name: 'Hannah Fry',
@@ -777,6 +809,7 @@ export const WOMEN: Woman[] = [
     note: 'Usa matemática para entender o comportamento humano, até nos relacionamentos, e fala disso no rádio e na TV.',
     source: 'https://pt.wikipedia.org/wiki/Hannah_Fry',
     links: [{ label: 'Instagram', url: 'https://www.instagram.com/frysquared/' }, { label: 'LinkedIn', url: 'https://www.linkedin.com/in/hannah-fry-9919361a2/' }, { label: 'Site', url: 'https://hannahfry.co.uk' }],
+    photo: { file: 'hannah-fry', credit: 'Sebastiaan ter Burg from Utrecht, The Netherlands, CC BY 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Hannah_Fry_at_the_Data_of_Tomorrow_Conference_2017_(36638999274)_(cropped_2).jpg' },
   },
   {
     name: 'Luana Wouk',
@@ -797,6 +830,7 @@ export const WOMEN: Woman[] = [
     note: 'Imunologista que ficou conhecida pelo sequenciamento do genoma do coronavírus no Brasil.',
     source: 'https://pt.wikipedia.org/wiki/Ester_Sabino',
     links: [{ label: 'Currículo Lattes', url: 'http://lattes.cnpq.br/8590492866942091' }],
+    photo: { file: 'ester-sabino', credit: 'Governo do Estado de São Paulo, CC BY 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:ENTREGA_DO_PR%C3%8AMIO_ESTER_SABINO_2022_(51875382473)_(cropped).jpg' },
   },
   {
     name: 'Maryna Viazovska',
@@ -838,6 +872,7 @@ export const WOMEN: Woman[] = [
     note: 'Economista premiada com o Nobel, dirige um laboratório de ação contra a pobreza.',
     source: 'https://pt.wikipedia.org/wiki/Esther_Duflo',
     links: [{ label: 'Site', url: 'https://economics.mit.edu/people/faculty/esther-duflo' }, { label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=yhDMl8AAAAAJ' }],
+    photo: { file: 'esther-duflo', credit: 'M.s.klop, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Esther_Duflo_en_Abhijit_Banerjee_(cropped).jpg' },
   },
   {
     name: 'Ester Carro',
@@ -858,6 +893,7 @@ export const WOMEN: Woman[] = [
     note: 'Astrônoma que colabora com a NASA e participou de imagens profundas do universo feitas pelo Hubble.',
     source: 'https://pt.wikipedia.org/wiki/Du%C3%ADlia_de_Mello',
     links: [{ label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=eoMxogcAAAAJ' }],
+    photo: { file: 'duilia-de-mello', credit: 'Dudemello2, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Duilia_jwst_31_12.jpg' },
   },
   {
     name: 'Marjorie Rice',
@@ -899,6 +935,7 @@ export const WOMEN: Woman[] = [
     note: 'Trabalhou como empregada na casa de um astrônomo e acabou catalogando milhares de estrelas.',
     source: 'https://pt.wikipedia.org/wiki/Williamina_Fleming',
     links: [],
+    photo: { file: 'williamina-fleming', credit: 'autoria desconhecida, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Williamina_Paton_Stevens_Fleming_circa_1890s.jpg' },
   },
   {
     name: 'Joice Berth',
@@ -909,6 +946,7 @@ export const WOMEN: Woman[] = [
     note: 'Arquiteta e escritora que estuda quem tem direito à cidade.',
     source: 'https://pt.wikipedia.org/wiki/Joice_Berth',
     links: [],
+    photo: { file: 'joice-berth', credit: 'Scila Ferreira, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Joice_Berth.jpg' },
   },
   {
     name: 'Márcia Barbosa',
@@ -919,6 +957,7 @@ export const WOMEN: Woman[] = [
     note: 'Física reconhecida por suas pesquisas com a molécula da água. Foi eleita reitora da UFRGS em 2024.',
     source: 'https://pt.wikipedia.org/wiki/M%C3%A1rcia_Barbosa',
     links: [{ label: 'Currículo Lattes', url: 'http://lattes.cnpq.br/7216344229807186' }, { label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=UTzFWZ4AAAAJ' }],
+    photo: { file: 'marcia-barbosa', credit: 'Alexandre Bernardes Barbosa, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:M%C3%A1rcia_Barbosa.jpg' },
   },
   {
     name: 'Shakuntala Devi',
@@ -929,6 +968,7 @@ export const WOMEN: Woman[] = [
     note: 'O "computador humano": multiplicou de cabeça dois números de 13 dígitos em 28 segundos.',
     source: 'https://pt.wikipedia.org/wiki/Shakuntala_Devi',
     links: [],
+    photo: { file: 'shakuntala-devi', credit: '中央通訊社, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:19681016%E7%8B%84%E5%A8%81.jpg' },
   },
   {
     name: 'Carla Juaçaba',
@@ -969,6 +1009,7 @@ export const WOMEN: Woman[] = [
     note: 'Urbanista e professora da USP. Foi relatora da ONU para o direito à moradia.',
     source: 'https://pt.wikipedia.org/wiki/Raquel_Rolnik',
     links: [{ label: 'Currículo Lattes', url: 'http://lattes.cnpq.br/4877046230472486' }],
+    photo: { file: 'raquel-rolnik', credit: 'NESRI, CC BY 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Raquel_Rolnik_(cropped).jpg' },
   },
   {
     name: 'Maria Deane',
@@ -1010,6 +1051,7 @@ export const WOMEN: Woman[] = [
     note: 'Geneticista da USP, pioneira no estudo de doenças neuromusculares.',
     source: 'https://pt.wikipedia.org/wiki/Mayana_Zatz',
     links: [{ label: 'Currículo Lattes', url: 'http://lattes.cnpq.br/2454447846752426' }],
+    photo: { file: 'mayana-zatz', credit: 'CPFL Cultura, CC BY 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Mayana_Zatz_29.08.08_Sorocaba_(3234014653).jpg' },
   },
   {
     name: 'Linnyer Aylon',
@@ -1020,6 +1062,7 @@ export const WOMEN: Woman[] = [
     note: 'Engenheira de computação e professora em Maringá. Trabalha com robótica, jogos e próteses biônicas.',
     source: 'https://pt.wikipedia.org/wiki/Linnyer_Aylon',
     links: [{ label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=KpcQ5jkAAAAJ' }],
+    photo: { file: 'linnyer-aylon', credit: 'SintonizeMCTI, CC BY 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Linnyer_Beatrys_Ruiz_Aylon,_Presidente_da_Sociedade_Brasileira_-_52036666218.jpg' },
   },
   {
     name: 'Monica Porto',
@@ -1040,6 +1083,7 @@ export const WOMEN: Woman[] = [
     note: 'Bioquímica da USP que estuda metabolismo. Quando criança, ganhou de presente kits de química e microscópios.',
     source: 'https://pt.wikipedia.org/wiki/Alicia_Kowaltowski',
     links: [{ label: 'Currículo Lattes', url: 'http://lattes.cnpq.br/3491460911174983' }],
+    photo: { file: 'alicia-kowaltowski', credit: 'John Sears, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Alicia_Kowaltowski_at_AAAS_2025_01_(cropped).jpg' },
   },
   {
     name: 'Roseli de Deus Lopes',
@@ -1050,6 +1094,7 @@ export const WOMEN: Woman[] = [
     note: 'Engenheira eletrônica que criou a Febrace, feira onde estudantes de todo o país mostram suas invenções.',
     source: 'https://pt.wikipedia.org/wiki/Roseli_de_Deus_Lopes',
     links: [],
+    photo: { file: 'roseli-de-deus-lopes', credit: 'autoria desconhecida, uso livre, recortada', page: 'https://commons.wikimedia.org/wiki/File:Roseli_deus_lopes.JPG' },
   },
   {
     name: 'Virgínia Ciminelli',
@@ -1070,6 +1115,7 @@ export const WOMEN: Woman[] = [
     note: 'Nascida na Itália, foi especialista em manguezais e uma das precursoras da oceanografia no Brasil.',
     source: 'https://pt.wikipedia.org/wiki/Marta_Vannucci',
     links: [],
+    photo: { file: 'marta-vannucci', credit: 'USP official video, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Marta_Vannucci.png' },
   },
   {
     name: 'Dilma da Silva',
@@ -1110,6 +1156,7 @@ export const WOMEN: Woman[] = [
     note: 'Matemática que usa a lógica para ajudar computadores a entender a linguagem das pessoas.',
     source: 'https://pt.wikipedia.org/wiki/Val%C3%A9ria_de_Paiva',
     links: [{ label: 'LinkedIn', url: 'https://www.linkedin.com/in/valeriadepaiva/' }, { label: 'GitHub', url: 'http://github.com/vcvpaiva' }, { label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=AYdo1hMAAAAJ' }],
+    photo: { file: 'valeria-de-paiva', credit: 'Valeria.depaiva, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:ValeriaApril2014.jpg' },
   },
   {
     name: 'Nora Rónai',
@@ -1141,6 +1188,7 @@ export const WOMEN: Woman[] = [
     note: 'Arquiteta que virou pesquisadora de tecnologia vestível: une corpo, espaço e eletrônica.',
     source: 'https://pt.wikipedia.org/wiki/Rita_Wu',
     links: [{ label: 'Instagram', url: 'https://www.instagram.com/digwu/' }, { label: 'LinkedIn', url: 'https://www.linkedin.com/in/rita-wu-aa8a7214/' }, { label: 'Currículo Lattes', url: 'http://lattes.cnpq.br/7591642505381282' }],
+    photo: { file: 'rita-wu', credit: 'Sturm, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Mulheres,_Tecnologia_e_Transforma%C3%A7%C3%A3o_Social_(Aug_2018)_09.jpg' },
   },
   {
     name: 'Denise Fungaro',
@@ -1161,6 +1209,7 @@ export const WOMEN: Woman[] = [
     note: 'Primeira brasileira a concluir um doutorado em física, em Cambridge.',
     source: 'https://pt.wikipedia.org/wiki/Sonja_Ashauer',
     links: [],
+    photo: { file: 'sonja-ashauer', credit: 'autoria desconhecida, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Sonja_Ashauer.jpg' },
   },
   {
     name: 'Zaika dos Santos',
@@ -1171,6 +1220,7 @@ export const WOMEN: Woman[] = [
     note: 'Cientista de dados e artista. Fundou uma iniciativa que junta afrofuturismo, arte e STEM.',
     source: 'https://pt.wikipedia.org/wiki/Zaika_dos_Santos',
     links: [],
+    photo: { file: 'zaika-dos-santos', credit: 'zaikadosantos, CC BY 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Zaika_dos_Santos.jpg' },
   },
   {
     name: 'Lourdes Florencio',
@@ -1191,6 +1241,7 @@ export const WOMEN: Woman[] = [
     note: 'Biomédica, professora da Unifesp e presidente da Academia Brasileira de Ciências.',
     source: 'https://pt.wikipedia.org/wiki/Helena_Nader',
     links: [],
+    photo: { file: 'helena-nader', credit: 'Ministério da Ciência, Tecnologia e Inovação, CC BY-SA 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Abertura_da_65%C2%AA_Reuni%C3%A3o_Anual_da_SBPC_(9343281611).jpg' },
   },
   {
     name: 'Camila Achutti',
@@ -1221,6 +1272,7 @@ export const WOMEN: Woman[] = [
     note: 'Astrofísica que ajudou a identificar algumas das estrelas mais antigas da Via Láctea.',
     source: 'https://pt.wikipedia.org/wiki/Beatriz_Barbuy',
     links: [{ label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=iqAke80AAAAJ' }],
+    photo: { file: 'beatriz-barbuy', credit: 'Micheline Pelletier/Fondation L’Oréal, CC BY 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Professor_Beatriz_Barbuy_(iau0907a).jpg' },
   },
   {
     name: 'Karen Santos',
@@ -1241,6 +1293,7 @@ export const WOMEN: Woman[] = [
     note: 'Arquiteta que ganhou o Leão de Ouro em Veneza e projetou um centro de reabilitação infantil.',
     source: 'https://pt.wikipedia.org/wiki/Gloria_Cabral',
     links: [],
+    photo: { file: 'gloria-cabral', credit: 'Imoisset, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Gloria_Cabral.jpg' },
   },
   {
     name: 'Vanderlan Bolzani',
@@ -1251,6 +1304,7 @@ export const WOMEN: Woman[] = [
     note: 'Farmacêutica e química da Unesp, presidiu a Sociedade Brasileira de Química.',
     source: 'https://pt.wikipedia.org/wiki/Vanderlan_Bolzani',
     links: [],
+    photo: { file: 'vanderlan-bolzani', credit: 'Vídeos PGQu - Seminários e Vídeos do Programa de…, CC BY 3.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Vanderlan_da_Silva_Bolzani,_PGQu_da_UFRJ.jpg' },
   },
   {
     name: 'Danielle Marques',
@@ -1282,6 +1336,7 @@ export const WOMEN: Woman[] = [
     note: 'Química conhecida como "Senhora dos Cristais", referência em cristalografia no Brasil.',
     source: 'https://pt.wikipedia.org/wiki/Yvonne_Mascarenhas',
     links: [{ label: 'Currículo Lattes', url: 'http://lattes.cnpq.br/2734203117778600' }],
+    photo: { file: 'yvonne-mascarenhas', credit: 'Mauro Bellesa, uso livre com crédito, recortada', page: 'https://commons.wikimedia.org/wiki/File:Yvonne_Mascarenhas.jpg' },
   },
   {
     name: 'Isabela Blasi',
@@ -1303,6 +1358,7 @@ export const WOMEN: Woman[] = [
     note: 'Pesquisa geometria no Impa, um dos principais centros de matemática do país.',
     source: 'https://pt.wikipedia.org/wiki/Carolina_Bhering_de_Ara%C3%BAjo',
     links: [{ label: 'Site', url: 'https://impa.br/en_US/page-pessoas/carolina-araujo/' }],
+    photo: { file: 'carolina-araujo', credit: 'ICM 2018, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Carolina_Araujo_ICM_2018_(43586926225).jpg' },
   },
   {
     name: 'Margareth Dalcolmo',
@@ -1345,6 +1401,7 @@ export const WOMEN: Woman[] = [
     note: 'Pioneira no estudo da radioatividade e primeira pessoa a ganhar dois prêmios Nobel.',
     source: 'https://pt.wikipedia.org/wiki/Marie_Curie',
     links: [],
+    photo: { file: 'marie-curie', credit: 'autoria desconhecida, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Marie_Curie_(1900)_(cropped).jpg' },
   },
   {
     name: 'Loiane Groner',
@@ -1375,6 +1432,7 @@ export const WOMEN: Woman[] = [
     note: 'Dedicou a vida a observar chimpanzés e se tornou a maior especialista do mundo neles.',
     source: 'https://pt.wikipedia.org/wiki/Jane_Goodall',
     links: [],
+    photo: { file: 'jane-goodall', credit: 'U.S. Department of State from United States, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Deputy_Secretary_Higginbottom_Poses_for_a_Photo_With_Dr._Jane_Goodall_and_the_State_Department%27s_Global_Health_Diplomacy_Director_Jordan_in_Washington_(22365513310)_(2)_(cropped_2).jpg' },
   },
   {
     name: 'Michelli Brito',
@@ -1406,6 +1464,7 @@ export const WOMEN: Woman[] = [
     note: 'Química cujo trabalho foi essencial para entender a estrutura do DNA.',
     source: 'https://pt.wikipedia.org/wiki/Rosalind_Franklin',
     links: [],
+    photo: { file: 'rosalind-franklin', credit: 'Henry Grant, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Rosalind_Franklin.jpg' },
   },
   {
     name: 'Andreza Rocha',
@@ -1436,6 +1495,7 @@ export const WOMEN: Woman[] = [
     note: 'Sua pesquisa com RNA mensageiro para terapias lhe rendeu o Nobel de Medicina de 2023.',
     source: 'https://pt.wikipedia.org/wiki/Katalin_Karik%C3%B3',
     links: [{ label: 'Site', url: 'https://www.pennmedicine.org/providers/profile/katalin-kariko' }, { label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=PS_CX0AAAAAJ' }],
+    photo: { file: 'katalin-kariko', credit: 'US Embassy Sweden, CC BY 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Katalin_Karik%C3%B3_at_the_United_States_Embassy_Sweden,_2023_Nobel_Reception_(cropped).jpg' },
   },
   {
     name: 'Maitê Lourenço',
@@ -1467,6 +1527,7 @@ export const WOMEN: Woman[] = [
     note: 'Professora que criou um movimento de plantio de árvores e foi a primeira africana a ganhar o Nobel da Paz.',
     source: 'https://pt.wikipedia.org/wiki/Wangari_Maathai',
     links: [],
+    photo: { file: 'wangari-maathai', credit: 'Kingkongphoto & www.celebrity-photos.com from Laurel…, CC BY-SA 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Wangari_Matthai_2001_(cropped).jpg' },
   },
   {
     name: 'Tatiana Pimenta',
@@ -1497,6 +1558,7 @@ export const WOMEN: Woman[] = [
     note: 'Bioquímica pioneira na edição de genes com a técnica CRISPR. Dividiu o Nobel de Química de 2020.',
     source: 'https://pt.wikipedia.org/wiki/Jennifer_Doudna',
     links: [{ label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=YO5XSXwAAAAJ' }],
+    photo: { file: 'jennifer-doudna', credit: 'Duncan.Hull, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Professor_Jennifer_Doudna_ForMemRS_(cropped).jpg' },
   },
   {
     name: 'Mari Krüger',
@@ -1508,6 +1570,7 @@ export const WOMEN: Woman[] = [
     note: 'Bióloga e DJ. Voltou à ciência na pandemia, com vídeos que desmontam mitos de saúde com humor.',
     source: 'https://pt.wikipedia.org/wiki/Mari_Kr%C3%BCger',
     links: [{ label: 'Instagram', url: 'https://www.instagram.com/marikrugerb/' }],
+    photo: { file: 'mari-kruger', credit: 'gov_mcti, CC BY 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:2024-07-31_-_5CNCTI_-_Roda_de_conversa_com_influenciadores_da_ci%C3%AAncia_39_(Mari_Kr%C3%BCger).jpg' },
   },
   {
     name: 'Miriani Pastoriza',
@@ -1518,6 +1581,7 @@ export const WOMEN: Woman[] = [
     note: 'Astrônoma que descobriu um tipo de galáxia que hoje leva seu nome.',
     source: 'https://pt.wikipedia.org/wiki/Miriani_Griselda_Pastoriza',
     links: [],
+    photo: { file: 'miriani-pastoriza', credit: 'Secretaría de Cultura de la Nación, CC BY-SA 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:HdC_Miriani_Pastoriza_(47146202331).jpg' },
   },
   {
     name: 'Sylvia Earle',
@@ -1558,6 +1622,7 @@ export const WOMEN: Woman[] = [
     note: 'Coletora de fósseis, ainda menina participou da descoberta de um réptil marinho do período jurássico.',
     source: 'https://pt.wikipedia.org/wiki/Mary_Anning',
     links: [],
+    photo: { file: 'mary-anning', credit: 'Credited to ’Mr. Grey’ in Crispin Tickell’s book ’Mary…, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Mary_Anning_painting.jpg' },
   },
   {
     name: 'Ana Bonassa',
@@ -1588,6 +1653,7 @@ export const WOMEN: Woman[] = [
     note: 'Engenheira e primeira mulher com título de urbanista no país. Lutou com Bertha Lutz pelo voto feminino.',
     source: 'https://pt.wikipedia.org/wiki/Carmen_Portinho',
     links: [],
+    photo: { file: 'carmen-portinho', credit: 'autoria desconhecida, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Carmem_Portinho_em_frente_ao_Museu_de_Arte_Moderna_%E2%80%93_MAM,_Rio_de_Janeiro.tif' },
   },
   {
     name: 'Laura Marise',
@@ -1628,6 +1694,7 @@ export const WOMEN: Woman[] = [
     note: 'Bióloga que fundou o Instituto Questão de Ciência e escreve para ajudar o público a separar ciência de boato.',
     source: 'https://pt.wikipedia.org/wiki/Natalia_Pasternak',
     links: [{ label: 'Instagram', url: 'https://www.instagram.com/nataliapasternaktaschner/' }, { label: 'Site', url: 'https://iqc.org.br/diretoria/natalia-pasternak' }, { label: 'Currículo Lattes', url: 'http://lattes.cnpq.br/2971054847583007' }, { label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=A4YxrQ8AAAAJ' }],
+    photo: { file: 'natalia-pasternak', credit: 'Paulo Vitae-Instituto Questão de Ciência, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Natalia_Pasternak_IQC_2019-1_(cropped).jpg' },
   },
   {
     name: 'Mariza de Andrade',
@@ -1668,6 +1735,7 @@ export const WOMEN: Woman[] = [
     note: 'Astrofísica que investiga buracos negros gigantes no centro das galáxias.',
     source: 'https://pt.wikipedia.org/wiki/Thaisa_Storchi_Bergmann',
     links: [{ label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=-qF-yBUAAAAJ' }],
+    photo: { file: 'thaisa-storchi-bergmann', credit: 'Agência Brasil, CC BY 3.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:(1)_Thaisa_Storchi_Bergmann_-_Ag%C3%AAncia_Brasil.png' },
   },
   {
     name: 'Liedi Bernucci',
@@ -1688,6 +1756,7 @@ export const WOMEN: Woman[] = [
     note: 'Engenheira florestal que dedica a carreira a proteger as antas brasileiras.',
     source: 'https://pt.wikipedia.org/wiki/Patr%C3%ADcia_Medici',
     links: [{ label: 'Instagram', url: 'https://www.instagram.com/epmedici/' }],
+    photo: { file: 'patricia-medici', credit: 'INCAB.BRASIL, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:PATRICIA_MEDICI._Foto_por_Jo%C3%A3o_Marcos_Rosa.jpg' },
   },
   {
     name: 'Maria José Pacifico',
@@ -1728,6 +1797,7 @@ export const WOMEN: Woman[] = [
     note: 'Matemática da Unicamp que ajuda a planejar melhor a geração de energia elétrica.',
     source: 'https://pt.wikipedia.org/wiki/Claudia_Sagastiz%C3%A1bal',
     links: [{ label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=zs0ogccAAAAJ' }],
+    photo: { file: 'claudia-sagastizabal', credit: 'ICM 2018, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Claudia_Sagastiz%C3%A1bal_ICM_2018_(28977103447).jpg' },
   },
   {
     name: 'Duda Franklin',
@@ -1768,6 +1838,7 @@ export const WOMEN: Woman[] = [
     note: 'Química e engenheira química, ajudou a fundar um programa de pós-graduação na UFRJ.',
     source: 'https://pt.wikipedia.org/wiki/A%C3%AFda_Espinola',
     links: [],
+    photo: { file: 'aida-espinola', credit: 'Cesantos, CC BY-SA 3.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:A%C3%AFda_Espinola.jpg' },
   },
   {
     name: 'Katemari Rosa',
@@ -1798,6 +1869,7 @@ export const WOMEN: Woman[] = [
     note: 'Arquiteta paisagista responsável pelo projeto do Parque da Juventude, em São Paulo.',
     source: 'https://pt.wikipedia.org/wiki/Rosa_Grena_Kliass',
     links: [],
+    photo: { file: 'rosa-kliass', credit: 'Imoisset, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Rosa_Grena_Kliass.jpg' },
   },
   {
     name: 'Neiva Guedes',
@@ -1858,6 +1930,7 @@ export const WOMEN: Woman[] = [
     note: 'Engenheira civil que comandou a Agência Nacional do Petróleo e depois a Petrobras.',
     source: 'https://pt.wikipedia.org/wiki/Magda_Chambriard',
     links: [],
+    photo: { file: 'magda-chambriard', credit: 'Lula Oficial, CC BY-SA 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Magda_Chambriard,_June_2024.jpg' },
   },
   {
     name: 'Anita Canavarro',
@@ -1888,6 +1961,7 @@ export const WOMEN: Woman[] = [
     note: 'Engenheira química que fez carreira na Petrobras até assumir a presidência, em 2012.',
     source: 'https://pt.wikipedia.org/wiki/Gra%C3%A7a_Foster',
     links: [],
+    photo: { file: 'graca-foster', credit: 'Agência Brasil Fotografias, CC BY 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:PETROBRAS_APRESENTA_DEMONSTRA%C3%87%C3%95ES_CONT%C3%81BEIS_N%C3%83O-_REVISADAS_DO_3%C2%BA_TRIMESTRE_DE_2014_(15778028283)_(cropped).jpg' },
   },
   {
     name: 'Livia Eberlin',
@@ -1909,6 +1983,7 @@ export const WOMEN: Woman[] = [
     note: 'Comunicadora social que idealizou o PretaLab, iniciativa para incluir mulheres negras e indígenas na tecnologia.',
     source: 'https://pt.wikipedia.org/wiki/Silvana_Bahia',
     links: [],
+    photo: { file: 'silvana-bahia', credit: 'Olabi Makerspace, CC BY 3.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Silvana_Bahia_2019.png' },
   },
   {
     name: 'Nadia Ayad',
@@ -1939,6 +2014,7 @@ export const WOMEN: Woman[] = [
     note: 'Pesquisadora da Unicamp, coordenou um repositório de dados abertos sobre pacientes com covid-19.',
     source: 'https://pt.wikipedia.org/wiki/Claudia_Bauzer_Medeiros',
     links: [{ label: 'Currículo Lattes', url: 'http://lattes.cnpq.br/4643608666899616' }],
+    photo: { file: 'claudia-bauzer-medeiros', credit: 'Fabioferreira16, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:RCJ_Brasil_2006_Claudia_Bauzer_Medeiros_robo_baianinha_cibernetica.jpg' },
   },
   {
     name: 'Lina Bo Bardi',
@@ -1949,6 +2025,7 @@ export const WOMEN: Woman[] = [
     note: 'Arquiteta do Masp e do Sesc Pompeia, em São Paulo.',
     source: 'https://pt.wikipedia.org/wiki/Lina_Bo_Bardi',
     links: [],
+    photo: { file: 'lina-bo-bardi', credit: 'autoria desconhecida, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Lina_Bo_Bardi.jpg' },
   },
   {
     name: 'Débora Foguel',
@@ -1970,6 +2047,7 @@ export const WOMEN: Woman[] = [
     note: 'Formada em design gráfico e história da arte, transforma números em imagens que qualquer pessoa pode entender.',
     source: 'https://pt.wikipedia.org/wiki/Fernanda_Vi%C3%A9gas',
     links: [{ label: 'Google Acadêmico', url: 'https://scholar.google.com/citations?user=GvXDNsYAAAAJ' }],
+    photo: { file: 'fernanda-viegas', credit: 'Joi Ito, CC BY 2.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:FernandaViegasJI1.jpg' },
   },
   {
     name: 'Ada Rogato',
@@ -1980,6 +2058,7 @@ export const WOMEN: Woman[] = [
     note: 'Pioneira da aviação: primeira paraquedista e primeira piloto agrícola do país.',
     source: 'https://pt.wikipedia.org/wiki/Ada_Rogato',
     links: [],
+    photo: { file: 'ada-rogato', credit: 'autoria desconhecida, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Ada_Rogato_(1936).tif' },
   },
   {
     name: 'Flávia Miranda',
@@ -2010,6 +2089,7 @@ export const WOMEN: Woman[] = [
     note: 'Aviadora que fez o primeiro voo solo de uma mulher no Brasil.',
     source: 'https://pt.wikipedia.org/wiki/An%C3%A9sia_Pinheiro_Machado',
     links: [],
+    photo: { file: 'anesia-pinheiro-machado', credit: 'Smithsonian Institution, sem restrições conhecidas, recortada', page: 'https://commons.wikimedia.org/wiki/File:La_aviadora_An%C3%A9sia_Pinheiro_Machado.jpg' },
   },
   {
     name: 'Elisa Orth',
@@ -2020,6 +2100,7 @@ export const WOMEN: Woman[] = [
     note: 'Química que cria enzimas artificiais para reduzir os danos dos pesticidas.',
     source: 'https://pt.wikipedia.org/wiki/Elisa_Orth',
     links: [],
+    photo: { file: 'elisa-orth', credit: 'Hostert131313, CC BY-SA 4.0, recortada', page: 'https://commons.wikimedia.org/wiki/File:Elisa_Orth.jpg' },
   },
   {
     name: 'Juliana Freire',
@@ -2040,6 +2121,7 @@ export const WOMEN: Woman[] = [
     note: 'Aprendeu engenharia para assumir a obra da Ponte do Brooklyn quando o marido adoeceu.',
     source: 'https://pt.wikipedia.org/wiki/Emily_Warren_Roebling',
     links: [],
+    photo: { file: 'emily-warren-roebling', credit: 'Carolus-Duran, domínio público, recortada', page: 'https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Portrait_of_Emily_Warren_Roebling_-_Charles-%C3%89mile-Auguste_Carolus-Duran.jpg' },
   },
   {
     name: 'Carolina Motter Catarino',

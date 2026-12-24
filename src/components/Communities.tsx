@@ -1,9 +1,8 @@
 import { AnimatePresence, motion } from 'motion/react';
 import type { CircleId } from '../data/cards.ts';
 import { TIMELINE } from '../data/circles.ts';
-import { PLACES } from '../data/places.ts';
+import { COMMUNITIES } from '../data/communities.ts';
 import { ExternalLink } from './ExternalLink.tsx';
-import { JobList } from './JobList.tsx';
 
 interface CommunitiesProps {
   selected: CircleId;
@@ -11,8 +10,6 @@ interface CommunitiesProps {
 }
 
 export function Communities({ selected, onSelect }: CommunitiesProps) {
-  const { communities, opportunities } = PLACES[selected];
-
   return (
     <section id="comunidades" className="bg-rosa-claro px-5 py-20 sm:px-10 sm:py-28">
       <div className="mx-auto max-w-7xl">
@@ -48,33 +45,17 @@ export function Communities({ selected, onSelect }: CommunitiesProps) {
             transition={{ duration: 0.18 }}
           >
             <ul className="mt-14 space-y-12">
-              {communities.map((community) => (
+              {COMMUNITIES[selected].map((community) => (
                 <li key={community.name} className="grid gap-x-12 gap-y-3 lg:grid-cols-[1.1fr_1fr]">
                   <h3 className="text-[clamp(2rem,4vw,3.5rem)]">{community.name}</h3>
                   <div className="max-w-[34rem]">
-                    <p>{community.description}</p>
+                    <p>{community.description} <strong>{community.inEnglish ? 'Site em inglês.' : 'Em português.'}</strong></p>
                     <p className="mt-2 font-semibold">Para começar: {community.firstStep}</p>
                     <ExternalLink href={community.url}>{`Visitar ${community.name}`}</ExternalLink>
                   </div>
                 </li>
               ))}
             </ul>
-
-            <div className="mt-20 rounded-[2rem] bg-marinho p-6 text-white sm:p-12">
-              <h3 className="text-3xl sm:text-4xl">Vagas abertas</h3>
-              <JobList circleIds={[selected]} />
-              <h3 className="mt-16 text-3xl sm:text-4xl">Cursos, bolsas e eventos</h3>
-              <p className="mt-3 max-w-[36rem]">Datas e regras mudam: confirme no site oficial.</p>
-              <ul className="mt-9 grid gap-x-12 gap-y-9 sm:grid-cols-2">
-                {opportunities.map((item) => (
-                  <li key={item.name + item.organization}>
-                    <p className="font-display text-xl font-semibold">{item.name}</p>
-                    <p>{item.description}</p>
-                    <ExternalLink href={item.url}>{item.organization}</ExternalLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </motion.div>
         </AnimatePresence>
       </div>

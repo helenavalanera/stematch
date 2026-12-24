@@ -4,16 +4,14 @@ import { Footer } from '../components/Footer.tsx';
 import { PageHeader } from '../components/PageHeader.tsx';
 import { WomanItem } from '../components/WomanItem.tsx';
 import { WomenFilter } from '../components/WomenFilter.tsx';
-import { CARDS, type CircleId } from '../data/cards.ts';
+import type { CircleId } from '../data/cards.ts';
 import { TIMELINE } from '../data/circles.ts';
 import { WOMEN } from '../data/women.ts';
-import { matchesPreference, type Preference } from '../lib/pickWomen.ts';
+import { circleOf, matchesPreference, type Preference } from '../lib/pickWomen.ts';
 import { renderPage } from '../lib/renderPage.tsx';
 
 /** Ignora acentos e maiúsculas: "niede" encontra "Niède". */
 const simplify = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-
-const circleOf = new Map(CARDS.map((card) => [card.interest, card.circleId]));
 
 function Women() {
   const [search, setSearch] = useState('');
@@ -25,7 +23,7 @@ function Women() {
 
   const found = WOMEN.filter(
     (woman) =>
-      (circleIds.length === 0 || circleIds.includes(circleOf.get(woman.interest)!)) &&
+      (circleIds.length === 0 || circleIds.includes(circleOf(woman)!)) &&
       (!preference || matchesPreference(woman, preference)) &&
       simplify(`${woman.name} ${woman.place} ${woman.note}`).includes(simplify(search.trim())),
   );

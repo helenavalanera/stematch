@@ -1,32 +1,40 @@
 import { useEffect, useState } from 'react';
-import { ANSWERS, CARDS, type Answer } from '../data/cards.ts';
+import { ANSWERS, CARDS, TIEBREAK, type Answer, type CircleId } from '../data/cards.ts';
 
 const STORAGE_KEY = 'stematch-respostas';
 
-function load(): Answer[] {
+export interface StoredAnswers {
+  answers: Answer[];
+  /** O que ela escolheu no desempate, se houve um. */
+  choice: CircleId | null;
+}
+
+export const NO_ANSWERS: StoredAnswers = { answers: [], choice: null };
+
+function load(): StoredAnswers {
   try {
-    const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
+    const { answers, choice } = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}');
     const isValid =
-      Array.isArray(saved) &&
-      saved.length <= CARDS.length &&
-      saved.every((item) => ANSWERS.some(({ id }) => id === item));
-    return isValid ? saved : [];
+      Array.isArray(answers) &&
+      answers.length <= CARDS.length &&
+      answers.every((item) => ANSWERS.some(({ id }) => id === item));
+    return isValid ? { answers, choice: Object.hasOwn(TIEBREAK, String(choice)) ? choice : null } : NO_ANSWERS;
   } catch {
-    return [];
+    return NO_ANSWERS;
   }
 }
 
 /** Guarda as respostas só neste navegador, na ordem dos cards. */
 export function useStoredAnswers() {
-  const [answers, setAnswers] = useState<Answer[]>(load);
+  const [stored, setStored] = useState<StoredAnswers>(load);
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
     } catch {
       // Sem armazenamento (aba anônima, por exemplo), o fluxo funciona igual.
     }
-  }, [answers]);
+  }, [stored]);
 
-  return [answers, setAnswers] as const;
+  return [stored, setStored] as const;
 }

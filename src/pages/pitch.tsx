@@ -47,14 +47,15 @@ function Pitch() {
         </Block>
 
         <Block title="A solução">
-          <p>O STEMatch começa pelo que ela já vive: 8 cards sobre hobbies, séries e rotina, para arrastar ou tocar.</p>
-          <p>Cada resposta desenha um pedaço de um círculo. Quando ele se fecha, ela descobre com qual destas mulheres a sua rotina conversa: Ada Lovelace, Bertha Lutz, Enedina Marques ou Katherine Johnson. Em seguida, encontra comunidades reais para visitar.</p>
-          {isAccountEnabled && <p>Quem quiser cria uma conta para guardar o círculo, ver vagas da sua área e conhecer mulheres com interesses parecidos.</p>}
-          <p>Não é teste vocacional: não há nota, e um empate mostra todos os círculos empatados.</p>
+          <p>O STEMatch começa pelo que ela já fez: 8 cards sobre hobbies, séries e rotina, com só duas respostas, "Já fiz" e "Não fiz".</p>
+          <p>Cada resposta desenha um pedaço de um círculo. Quando ele se fecha, ela descobre o que combina com ela, quem já faz isso, quanto ganha e onde entrar.</p>
+          <p>Aparecem uma destas mulheres (Ada Lovelace, Bertha Lutz, Enedina Marques ou Katherine Johnson), outras seis de uma lista de 200, três trabalhos inesperados com faixa salarial e as comunidades da área.</p>
+          {isAccountEnabled && <p>Depois de entrar, ela diz em que momento está. O portal mostra vagas, freelas, bolsas e estudo fora, e apresenta mulheres do mesmo círculo que vivem o mesmo momento. O contato só aparece quando as duas querem.</p>}
+          <p>Não é teste vocacional: não há nota e, se houver empate, quem escolhe é ela.</p>
         </Block>
 
         <Block title="Demonstração">
-          <p>Responda aos cards, veja o resultado e chegue às comunidades, vagas e notícias. Não precisa de cadastro.</p>
+          <p>Responda aos cards, veja o resultado, abra um trabalho e chegue às comunidades. Não precisa de cadastro.</p>
           <p className="flex flex-wrap gap-x-7 gap-y-3">
             <a href="../" className="button">Abrir o STEMatch</a>
           </p>

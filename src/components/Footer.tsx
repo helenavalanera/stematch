@@ -1,13 +1,14 @@
 import { TIMELINE } from '../data/circles.ts';
 
-/** `root` é o caminho até o início do site: "./" na página inicial, "../" nas demais. */
-export function Footer({ root }: { root: './' | '../' }) {
+/** `root` é o caminho até o início do site: "./" na página inicial, "../" ou "../../" nas demais. */
+export function Footer({ root }: { root: './' | '../' | '../../' }) {
   return (
     <footer className="bg-marinho px-5 py-16 text-white sm:px-10">
       <div className="mx-auto max-w-7xl">
         <p className="font-display text-3xl font-bold">STEMatch</p>
         <nav aria-label="Rodapé" className="mt-3 flex flex-wrap gap-x-7">
           <a className="link" href={root}>Início</a>
+          <a className="link" href={`${root}carreiras/`}>12 carreiras</a>
           <a className="link" href={`${root}mulheres/`}>200 mulheres</a>
           <a className="link" href={`${root}pitch/`}>Pitch do projeto</a>
           <a className="link" href={`${root}privacidade/`}>Privacidade</a>

@@ -1,31 +1,40 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useRef, useState } from 'react';
+import { Careers } from './components/Careers.tsx';
 import { Communities } from './components/Communities.tsx';
 import { Deck } from './components/Deck.tsx';
 import { Footer } from './components/Footer.tsx';
 import { News } from './components/News.tsx';
+import { Portal } from './components/Portal.tsx';
 import { Result } from './components/Result.tsx';
 import { Stories } from './components/Stories.tsx';
 import { WomenLikeYou } from './components/WomenLikeYou.tsx';
-import { CARDS, type CircleId } from './data/cards.ts';
-import { findCircles } from './lib/match.ts';
-import { useStoredAnswers } from './lib/useStoredAnswers.ts';
+import { CARDS, type Answer, type CircleId } from './data/cards.ts';
+import { findCircle, findCircles } from './lib/match.ts';
+import { NO_ANSWERS, useStoredAnswers } from './lib/useStoredAnswers.ts';
 
 export default function App() {
-  const [answers, setAnswers] = useStoredAnswers();
+  const [{ answers, choice }, setStored] = useStoredAnswers();
   const [chosenArea, setChosenArea] = useState<CircleId | null>(null);
-  const [isResultOpen, setIsResultOpen] = useState(answers.length === CARDS.length);
+  const circleId = findCircle(answers, choice);
+  const isComplete = answers.length === CARDS.length;
+  const tiedCircles = isComplete && !circleId ? findCircles(answers) : [];
+  const [isResultOpen, setIsResultOpen] = useState(isComplete && tiedCircles.length === 0);
   const [isRevealing, setIsRevealing] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const resultHeading = useRef<HTMLHeadingElement>(null);
 
-  const circleIds = isResultOpen ? findCircles(answers) : [];
-  const selectedArea = chosenArea ?? circleIds[0] ?? 'ada';
+  const selectedArea = chosenArea ?? (isResultOpen ? circleId : null) ?? 'ada';
 
   // Links com # antes do React montar a página não encontram a seção.
   useEffect(() => {
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
   }, []);
+
+  const answer = (value: Answer) =>
+    setStored((current) =>
+      current.answers.length < CARDS.length ? { answers: [...current.answers, value], choice: null } : current,
+    );
 
   const openResult = () => {
     setIsResultOpen(true);
@@ -39,12 +48,13 @@ export default function App() {
   };
 
   const undo = () => {
-    setAnswers((current) => current.slice(0, -1));
+    setStored((current) => ({ answers: current.answers.slice(0, -1), choice: null }));
     setIsResultOpen(false);
+    setChosenArea(null);
   };
 
   const restart = () => {
-    setAnswers([]);
+    setStored(NO_ANSWERS);
     setIsResultOpen(false);
     setChosenArea(null);
     document.getElementById('cards')?.scrollIntoView();
@@ -55,17 +65,26 @@ export default function App() {
       <main>
         <Deck
           answers={answers}
-          onAnswer={(answer) => setAnswers((current) => (current.length < CARDS.length ? [...current, answer] : current))}
+          tiedCircles={tiedCircles}
+          onChoose={(id) => {
+            setStored({ answers, choice: id });
+            openResult();
+          }}
+          onAnswer={answer}
           onUndo={undo}
           onSeeResult={openResult}
         />
-        {isResultOpen && (
-          <Result answers={answers} circleIds={circleIds} headingRef={resultHeading} onRestart={restart} />
+        {isResultOpen && <Result answers={answers} circleId={circleId} headingRef={resultHeading} onRestart={restart} />}
+        {isResultOpen && circleId && (
+          <>
+            <WomenLikeYou circleId={circleId} answers={answers} />
+            <Careers circleId={circleId} />
+          </>
         )}
-        {circleIds.length > 0 && <WomenLikeYou answers={answers} />}
         <Communities selected={selectedArea} onSelect={setChosenArea} />
-        <News />
+        <Portal circleId={selectedArea} />
         <Stories />
+        <News />
       </main>
       <Footer root="./" />
 

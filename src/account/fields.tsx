@@ -28,6 +28,25 @@ export function TextArea({ label, ...input }: { label: string } & ComponentProps
   );
 }
 
+interface SelectProps extends ComponentProps<'select'> {
+  label: string;
+  /** Código de cada opção e o texto que aparece. */
+  options: Record<string, string>;
+}
+
+export function Select({ label, options, ...select }: SelectProps) {
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className="font-semibold">{label}</label>
+      <select id={id} className={`${INPUT} min-h-13`} {...select}>
+        <option value="">Escolha uma opção</option>
+        {Object.entries(options).map(([value, text]) => <option key={value} value={value}>{text}</option>)}
+      </select>
+    </div>
+  );
+}
+
 export function Checkbox({ children, ...input }: { children: ReactNode } & ComponentProps<'input'>) {
   return (
     <label className="flex min-h-11 items-start gap-3 py-1">

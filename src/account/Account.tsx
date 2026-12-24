@@ -1,11 +1,12 @@
-import type { Session } from '@supabase/supabase-js';
+import type { Session, User } from '@supabase/supabase-js';
 import { useCallback, useEffect, useState } from 'react';
-import { JobList } from '../components/JobList.tsx';
-import { News } from '../components/News.tsx';
 import { PageHeader } from '../components/PageHeader.tsx';
 import { CIRCLES } from '../data/circles.ts';
+import { MOMENTS } from '../data/profileOptions.ts';
 import { AuthForm } from './AuthForm.tsx';
+import { JobSearch } from './JobSearch.tsx';
 import { NewPasswordForm } from './NewPasswordForm.tsx';
+import { Opportunities } from './Opportunities.tsx';
 import { People } from './People.tsx';
 import { ProfileForm } from './ProfileForm.tsx';
 import { PROFILE_COLUMNS, isRecoveryLink, supabase, type Profile } from './supabase.ts';
@@ -24,8 +25,8 @@ export function Account() {
   if (!session || isRecovering) {
     return (
       <>
-        <PageHeader title="Guarde o seu círculo">
-          <p className="mt-6 max-w-[36rem] text-xl">Com uma conta, você acompanha vagas da sua área e conhece mulheres com interesses parecidos.</p>
+        <PageHeader title="Entre no portal">
+          <p className="mt-6 max-w-[36rem] text-xl">Diga em que momento você está e veja vagas, bolsas e mulheres que vivem o mesmo.</p>
         </PageHeader>
         <main className="mx-auto max-w-7xl px-5 py-14 sm:px-10 sm:py-20">
           {session ? <NewPasswordForm onDone={() => setIsRecovering(false)} /> : <AuthForm />}
@@ -33,10 +34,11 @@ export function Account() {
       </>
     );
   }
-  return <Dashboard key={session.user.id} userId={session.user.id} />;
+  return <Dashboard key={session.user.id} user={session.user} />;
 }
 
-function Dashboard({ userId }: { userId: string }) {
+function Dashboard({ user }: { user: User }) {
+  const userId = user.id;
   const [profile, setProfile] = useState<Profile | null>();
   const [hasError, setHasError] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -72,7 +74,13 @@ function Dashboard({ userId }: { userId: string }) {
       <>
         <PageHeader title={profile ? 'Meu perfil' : 'Boas-vindas'} />
         <main className="mx-auto max-w-7xl px-5 py-14 sm:px-10 sm:py-20">
-          <ProfileForm userId={userId} profile={profile} onSaved={load} onCancel={profile ? () => setIsEditing(false) : undefined} />
+          <ProfileForm
+            userId={userId}
+            suggestedName={user.user_metadata.full_name ?? user.user_metadata.name}
+            profile={profile}
+            onSaved={load}
+            onCancel={profile ? () => setIsEditing(false) : undefined}
+          />
           <AccountActions />
         </main>
       </>
@@ -90,19 +98,15 @@ function Dashboard({ userId }: { userId: string }) {
           </div>
           <div>
             <p className="font-display text-xl font-semibold">{profile.circles.map((id) => CIRCLES[id].area).join(', ')}</p>
+            <p>{MOMENTS[profile.moment]}.</p>
             <button type="button" className="link" onClick={edit}>Editar perfil</button>
           </div>
         </div>
       </PageHeader>
       <main>
+        <Opportunities profile={profile} />
+        <JobSearch profile={profile} />
         <People profile={profile} onEdit={edit} />
-        <section className="bg-marinho px-5 py-16 text-white sm:px-10 sm:py-24">
-          <div className="mx-auto max-w-7xl">
-            <h2 className="text-[clamp(2.25rem,5vw,4.5rem)]">Vagas para você</h2>
-            <JobList circleIds={profile.circles} />
-          </div>
-        </section>
-        <News />
         <div className="mx-auto max-w-7xl px-5 pb-16 sm:px-10">
           <AccountActions />
         </div>

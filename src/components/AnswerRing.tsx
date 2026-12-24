@@ -5,8 +5,8 @@ const RADIUS = 47;
 const SLICE = 360 / CARDS.length;
 const GAP = 5;
 
-/** Espessura do arco: quanto mais presente na vida dela, mais grosso. */
-export const ARC_WIDTH: Record<Answer, number> = { already: 5, explore: 2.4, notyet: 0.9 };
+/** Espessura do arco: mais grosso no que ela já fez. */
+export const ARC_WIDTH: Record<Answer, number> = { yes: 5, no: 0.9 };
 
 function arcPath(index: number) {
   const point = (degrees: number) => {

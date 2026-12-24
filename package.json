@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test src/lib/match.test.ts src/data/jobs.test.ts src/lib/pickWomen.test.ts",
+    "test": "node --test src/lib/match.test.ts src/lib/pickWomen.test.ts src/lib/affinity.test.ts src/data/opportunities.test.ts",
     "test:db": "bash supabase/tests/rules.test.sh"
   },
   "dependencies": {

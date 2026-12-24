@@ -12,12 +12,14 @@ STEM parece um lugar distante, feito só de programadores, gênios da matemátic
 
 O STEMatch começa pelo que ela já vive:
 
-1. **Cards:** 8 situações sobre hobbies, séries e rotina, para arrastar ou tocar. Cada resposta desenha um pedaço de um círculo.
-2. **Resultado:** com quais mulheres a rotina dela conversa. Uma das quatro principais (Ada Lovelace, Bertha Lutz, Enedina Marques ou Katherine Johnson) aparece junto de seis outras, escolhidas em uma lista de 200 para variar lugar, área e momento de carreira. Cada uma tem o que faz, fonte e, quando existe, canal público.
-3. **Comunidades, vagas e notícias:** links reais, separados por área.
-4. **Perfil (opcional):** guarda o círculo e os interesses e mostra pessoas do mesmo círculo.
+1. **Cards:** 8 situações do cotidiano, com duas respostas: "Já fiz" ou "Não fiz". Cada resposta desenha um pedaço de um círculo. Se duas áreas empatam, ela escolhe entre elas.
+2. **Resultado:** o círculo dela, com uma das quatro principais (Ada Lovelace, Bertha Lutz, Enedina Marques ou Katherine Johnson) e seis outras mulheres de uma lista de 200, em lugares e momentos de carreira diferentes.
+3. **Trabalhos:** três cargos por área, por um ângulo inesperado. Ao tocar em um, aparecem o que ela faz, como começar e a faixa salarial com fonte. Cada cargo também tem página própria, em `/carreiras/`.
+4. **Comunidades:** links reais, com indicação de idioma.
+5. **Portal (com conta):** vagas, freelas, bolsas, estudo fora e cursos escolhidos por círculo e momento, além de buscas de vaga prontas.
+6. **Segundo match:** mulheres do mesmo círculo, começando por quem vive o mesmo momento e sente o mesmo. O LinkedIn só aparece quando as duas querem conversar.
 
-Não é teste vocacional: não há nota, e um empate mostra todos os círculos empatados.
+Não é teste vocacional: não há nota nem promessa de talento.
 
 ## Tecnologias
 
@@ -32,12 +34,12 @@ npm install
 npm run dev
 ```
 
-Sem configurar o Supabase, tudo funciona, menos o cadastro, que fica escondido.
+Sem configurar o Supabase, tudo funciona, menos o cadastro, que fica escondido. Nesse caso, as oportunidades aparecem na página inicial.
 
 | Comando | O que faz |
 |---|---|
 | `npm run build` | Confere os tipos e gera o site em `dist/` |
-| `npm test` | Testa o cálculo do resultado e os prazos das vagas |
+| `npm test` | Testa o resultado, o segundo match, os prazos e as páginas de cargo |
 | `npm run test:db` | Testa as regras de acesso do banco (requer Postgres no Linux) |
 
 ## Como ativar o cadastro
@@ -47,7 +49,8 @@ Sem configurar o Supabase, tudo funciona, menos o cadastro, que fica escondido.
 3. Em **Authentication > URL Configuration**, informe o endereço do site em *Site URL* e adicione `https://SEU-DOMINIO/perfil/` em *Redirect URLs*.
 4. Em **Authentication**, mantenha a confirmação de e-mail ligada, defina senha mínima de 8 caracteres e configure um **SMTP próprio**. O envio padrão do Supabase só atende a equipe do projeto.
 5. Copie `.env.example` para `.env` e preencha a URL e a chave **pública**. A chave secreta nunca entra aqui.
-6. Rode `npm run build` de novo e publique.
+6. Opcional: para entrar com Google ou LinkedIn, ative **Google** e **LinkedIn (OIDC)** em **Authentication > Providers** e preencha `VITE_LOGIN_PROVIDERS=google,linkedin_oidc` no `.env`. Sem isso, os botões não aparecem.
+7. Rode `npm run build` de novo e publique.
 
 ## Como publicar na HostGator
 
@@ -56,11 +59,18 @@ Sem configurar o Supabase, tudo funciona, menos o cadastro, que fica escondido.
 3. Envie todo o conteúdo de `dist/`, inclusive o arquivo oculto `.htaccess`.
 4. Confirme que o endereço abre com `https://`.
 
+## Curadoria
+
+Ao conferir as oportunidades, atualize `CHECKED_ON` em `src/data/opportunities.ts`: é a data que aparece no site. Os salários têm a data da consulta em `src/data/careers.ts`.
+
+Para criar um cargo, inclua-o em `careers.ts` e copie uma pasta de `carreiras/`, trocando nome, título e descrição. Os testes avisam se faltar a página.
+
 ## Privacidade
 
 - O perfil começa oculto. Só vê outras pessoas quem também aceita aparecer, e só dentro dos mesmos círculos.
 - Essas regras ficam no banco (`supabase/schema.sql`), não apenas na tela.
 - O e-mail nunca aparece para outras pessoas, e a conta pode ser excluída a qualquer momento.
+- O LinkedIn fica em uma tabela separada (`contacts`) e só é liberado quando as duas pessoas pediram para conversar.
 - Denúncias ficam na tabela `reports`. Para suspender um perfil, marque `is_suspended` no painel do Supabase.
 
 ## Onde editar o conteúdo
@@ -70,11 +80,13 @@ Sem configurar o Supabase, tudo funciona, menos o cadastro, que fica escondido.
 | Cards | `src/data/cards.ts` |
 | Histórias e fontes | `src/data/circles.ts` |
 | 200 mulheres de referência | `src/data/women.ts` |
-| Comunidades e cursos | `src/data/places.ts` |
-| Vagas (somem após o prazo) | `src/data/jobs.ts` |
+| Cargos e salários | `src/data/careers.ts` |
+| Comunidades | `src/data/communities.ts` |
+| Vagas, freelas, bolsas e cursos (somem após o prazo) | `src/data/opportunities.ts` |
+| Opções de momento e sentimento | `src/data/profileOptions.ts` e `supabase/schema.sql` |
 | Notícias | `src/data/news.ts` |
 | Vídeo do pitch | `src/pages/pitch.tsx` |
 
 ## Créditos
 
-As fontes das histórias e os créditos das imagens estão no rodapé do site.
+As fontes das histórias e os créditos das imagens estão no rodapé do site. As fotos das outras mulheres vêm do Wikimedia Commons, com autoria e licença ao lado de cada uma.

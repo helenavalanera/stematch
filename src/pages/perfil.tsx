@@ -9,9 +9,11 @@ renderPage(
     {isAccountEnabled ? (
       <Account />
     ) : (
-      <PageHeader title="O cadastro ainda não abriu">
-        <p className="mt-6 text-xl">Você já pode responder aos cards e conhecer as comunidades.</p>
-      </PageHeader>
+      <main>
+        <PageHeader title="O cadastro ainda não abriu">
+          <p className="mt-6 text-xl">Você já pode responder aos cards, ver os trabalhos e conhecer as comunidades.</p>
+        </PageHeader>
+      </main>
     )}
     <Footer root="../" />
   </>,

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { Checkbox, Field, Message } from './fields.tsx';
+import { LOGIN_PROVIDERS } from '../lib/config.ts';
+import { Field, Message } from './fields.tsx';
 import { authMessage, isBrokenLink, supabase } from './supabase.ts';
 
 type Mode = 'signUp' | 'signIn' | 'forgot';
@@ -9,6 +10,11 @@ const COPY: Record<Mode, { title: string; button: string }> = {
   signIn: { title: 'Entrar', button: 'Entrar' },
   forgot: { title: 'Recuperar senha', button: 'Enviar link' },
 };
+
+const PROVIDERS = [
+  { id: 'google', label: 'Continuar com Google' },
+  { id: 'linkedin_oidc', label: 'Continuar com LinkedIn' },
+] as const;
 
 /** Endereço desta página, para onde os links dos e-mails devem voltar. */
 const pageUrl = () => window.location.origin + window.location.pathname;
@@ -21,6 +27,11 @@ export function AuthForm() {
   const changeMode = (next: Mode) => {
     setMode(next);
     setMessage('');
+  };
+
+  const signInWith = async (provider: (typeof PROVIDERS)[number]['id']) => {
+    const { error } = await supabase.auth.signInWithOAuth({ provider, options: { redirectTo: pageUrl() } });
+    if (error) setMessage(authMessage(error));
   };
 
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -48,6 +59,9 @@ export function AuthForm() {
   return (
     <form key={mode} onSubmit={submit} className="max-w-[30rem] space-y-5">
       <h2 className="text-4xl">{COPY[mode].title}</h2>
+      {mode !== 'forgot' && PROVIDERS.filter(({ id }) => LOGIN_PROVIDERS.includes(id)).map(({ id, label }) => (
+        <button key={id} type="button" className="button button-light w-full" onClick={() => signInWith(id)}>{label}</button>
+      ))}
       <Field label="E-mail" name="email" type="email" autoComplete="email" required />
       {mode !== 'forgot' && (
         <Field
@@ -60,13 +74,11 @@ export function AuthForm() {
           hint={mode === 'signUp' ? 'Pelo menos 8 caracteres.' : undefined}
         />
       )}
-      {mode === 'signUp' && (
-        <Checkbox required>
-          Tenho 18 anos ou mais e li a <a href="../privacidade/" className="underline">política de privacidade</a>.
-        </Checkbox>
-      )}
       <button type="submit" className="button" disabled={isSending}>{COPY[mode].button}</button>
       <Message>{message}</Message>
+      {mode === 'signUp' && (
+        <p className="text-base">O STEMatch é para maiores de 18 anos. Veja a <a href="../privacidade/" className="underline">política de privacidade</a>.</p>
+      )}
       <div className="flex flex-wrap gap-x-6">
         {mode !== 'signUp' && <button type="button" className="link" onClick={() => changeMode('signUp')}>Criar conta</button>}
         {mode !== 'signIn' && <button type="button" className="link" onClick={() => changeMode('signIn')}>Já tenho conta</button>}

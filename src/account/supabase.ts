@@ -1,5 +1,7 @@
 import { createClient, type AuthError } from '@supabase/supabase-js';
 import type { CircleId } from '../data/cards.ts';
+import type { Kind } from '../data/opportunities.ts';
+import type { Feeling, Moment } from '../data/profileOptions.ts';
 import { SUPABASE_KEY, SUPABASE_URL, isAccountEnabled } from '../lib/config.ts';
 
 export interface Profile {
@@ -7,13 +9,17 @@ export interface Profile {
   name: string;
   city: string;
   bio: string;
-  linkedin_url: string;
   circles: CircleId[];
   interests: string[];
+  moment: Moment;
+  feeling: Feeling | null;
+  goals: Kind[];
   is_visible: boolean;
+  /** Fica em outra tabela: o banco só entrega o de outra pessoa quando as duas aceitaram conversar. */
+  contacts: { linkedin_url: string } | null;
 }
 
-export const PROFILE_COLUMNS = 'id, name, city, bio, linkedin_url, circles, interests, is_visible';
+export const PROFILE_COLUMNS = 'id, name, city, bio, circles, interests, moment, feeling, goals, is_visible, contacts(linkedin_url)';
 
 // Lido antes de criar o cliente, que limpa o endereço assim que o processa.
 const emailLink = new URLSearchParams(window.location.hash.slice(1));
