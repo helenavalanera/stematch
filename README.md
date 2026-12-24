@@ -13,8 +13,7 @@ STEM parece um lugar distante, feito só de programadores, gênios da matemátic
 O STEMatch começa pelo que ela já vive:
 
 1. **Cards:** 8 situações sobre hobbies, séries e rotina, para arrastar ou tocar. Cada resposta desenha um pedaço de um círculo.
-2. **Resultado:** com qual mulher a rotina dela conversa: Ada Lovelace, Bertha Lutz, Enedina Marques ou Katherine Johnson.
-   O resultado também mostra outras mulheres do mesmo círculo, de uma lista de 200 com fonte.
+2. **Resultado:** com quais mulheres a rotina dela conversa. Uma das quatro principais (Ada Lovelace, Bertha Lutz, Enedina Marques ou Katherine Johnson) aparece junto de seis outras, escolhidas em uma lista de 200 para variar lugar, área e momento de carreira. Cada uma tem o que faz, fonte e, quando existe, canal público.
 3. **Comunidades, vagas e notícias:** links reais, separados por área.
 4. **Perfil (opcional):** guarda o círculo e os interesses e mostra pessoas do mesmo círculo.
 

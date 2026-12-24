@@ -6,6 +6,7 @@ import { Footer } from './components/Footer.tsx';
 import { News } from './components/News.tsx';
 import { Result } from './components/Result.tsx';
 import { Stories } from './components/Stories.tsx';
+import { WomenLikeYou } from './components/WomenLikeYou.tsx';
 import { CARDS, type CircleId } from './data/cards.ts';
 import { findCircles } from './lib/match.ts';
 import { useStoredAnswers } from './lib/useStoredAnswers.ts';
@@ -61,6 +62,7 @@ export default function App() {
         {isResultOpen && (
           <Result answers={answers} circleIds={circleIds} headingRef={resultHeading} onRestart={restart} />
         )}
+        {circleIds.length > 0 && <WomenLikeYou answers={answers} />}
         <Communities selected={selectedArea} onSelect={setChosenArea} />
         <News />
         <Stories />

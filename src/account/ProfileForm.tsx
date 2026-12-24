@@ -3,7 +3,8 @@ import { CARDS, type CircleId } from '../data/cards.ts';
 import { TIMELINE } from '../data/circles.ts';
 import { findCircles } from '../lib/match.ts';
 import { useStoredAnswers } from '../lib/useStoredAnswers.ts';
-import { Checkbox, Chip, Field, Message, TextArea } from './fields.tsx';
+import { Chip } from '../components/Chip.tsx';
+import { Checkbox, Field, Message, TextArea } from './fields.tsx';
 import { supabase, type Profile } from './supabase.ts';
 
 const LINKEDIN_PATTERN = 'https://((www|br)\\.)?linkedin\\.com/in/[^\\/?#\\s]{3,100}/?';
