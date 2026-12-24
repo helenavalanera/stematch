@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import type { Ref } from 'react';
 import { CARDS, type Answer, type CircleId } from '../data/cards.ts';
 import { CIRCLES } from '../data/circles.ts';
+import { isAccountEnabled } from '../lib/config.ts';
 
 interface ResultProps {
   answers: Answer[];
@@ -41,6 +42,7 @@ export function Result({ answers, circleIds, headingRef, onRestart }: ResultProp
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
             <a href="#comunidades" className="button button-light">Ver comunidades</a>
+            {isAccountEnabled && <a href="./perfil/" className="link">Salvar meu círculo</a>}
             <button type="button" className="link" onClick={onRestart}>Refazer os cards</button>
           </div>
         </div>

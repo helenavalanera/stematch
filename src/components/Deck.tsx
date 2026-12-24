@@ -2,6 +2,7 @@ import { AnimatePresence } from 'motion/react';
 import { useState } from 'react';
 import { ANSWERS, CARDS, type Answer } from '../data/cards.ts';
 import { TIMELINE } from '../data/circles.ts';
+import { isAccountEnabled } from '../lib/config.ts';
 import { AnswerRing, ARC_WIDTH } from './AnswerRing.tsx';
 import { SwipeCard } from './SwipeCard.tsx';
 
@@ -35,7 +36,9 @@ export function Deck({ answers, onAnswer, onUndo, onSeeResult }: DeckProps) {
         <span className="font-display text-2xl font-bold">STEMatch</span>
         <div className="flex gap-x-7 text-base">
           <a href="#comunidades" className="link hidden sm:flex">Comunidades</a>
-          <a href="./pitch/" className="link">Pitch do projeto</a>
+          <a href="#noticias" className="link hidden sm:flex">Notícias</a>
+          <a href="./pitch/" className="link">Pitch</a>
+          {isAccountEnabled && <a href="./perfil/" className="link">Meu perfil</a>}
         </div>
       </nav>
 

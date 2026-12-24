@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Communities } from './components/Communities.tsx';
 import { Deck } from './components/Deck.tsx';
 import { Footer } from './components/Footer.tsx';
+import { News } from './components/News.tsx';
 import { Result } from './components/Result.tsx';
 import { Stories } from './components/Stories.tsx';
 import { CARDS, type CircleId } from './data/cards.ts';
@@ -61,11 +62,10 @@ export default function App() {
           <Result answers={answers} circleIds={circleIds} headingRef={resultHeading} onRestart={restart} />
         )}
         <Communities selected={selectedArea} onSelect={setChosenArea} />
+        <News />
         <Stories />
       </main>
-      <Footer>
-        <a className="link" href="./pitch/">Pitch do projeto</a>
-      </Footer>
+      <Footer root="./" />
 
       {/* O azul-marinho do resultado toma a tela em círculo antes de mostrar a seção. */}
       {isRevealing && (

@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
     rollupOptions: {
-      input: ['index.html', 'pitch/index.html'],
+      input: ['index.html', 'perfil/index.html', 'pitch/index.html', 'privacidade/index.html'],
     },
   },
 });

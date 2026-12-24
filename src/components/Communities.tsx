@@ -2,19 +2,12 @@ import { AnimatePresence, motion } from 'motion/react';
 import type { CircleId } from '../data/cards.ts';
 import { TIMELINE } from '../data/circles.ts';
 import { PLACES } from '../data/places.ts';
+import { ExternalLink } from './ExternalLink.tsx';
+import { JobList } from './JobList.tsx';
 
 interface CommunitiesProps {
   selected: CircleId;
   onSelect: (id: CircleId) => void;
-}
-
-function ExternalLink({ href, children }: { href: string; children: string }) {
-  return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className="link">
-      {children}
-      <span className="sr-only"> (abre em nova aba)</span>
-    </a>
-  );
 }
 
 export function Communities({ selected, onSelect }: CommunitiesProps) {
@@ -68,8 +61,10 @@ export function Communities({ selected, onSelect }: CommunitiesProps) {
             </ul>
 
             <div className="mt-20 rounded-[2rem] bg-marinho p-6 text-white sm:p-12">
-              <h3 className="text-3xl sm:text-4xl">Quando quiser se aprofundar</h3>
-              <p className="mt-3 max-w-[36rem]">Cursos, bolsas e eventos. Datas e regras mudam: confirme no site oficial.</p>
+              <h3 className="text-3xl sm:text-4xl">Vagas abertas</h3>
+              <JobList circleIds={[selected]} />
+              <h3 className="mt-16 text-3xl sm:text-4xl">Cursos, bolsas e eventos</h3>
+              <p className="mt-3 max-w-[36rem]">Datas e regras mudam: confirme no site oficial.</p>
               <ul className="mt-9 grid gap-x-12 gap-y-9 sm:grid-cols-2">
                 {opportunities.map((item) => (
                   <li key={item.name + item.organization}>
