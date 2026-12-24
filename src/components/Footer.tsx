@@ -1,47 +1,30 @@
-export function Footer() {
+import type { ReactNode } from 'react';
+import { TIMELINE } from '../data/circles.ts';
+
+export function Footer({ children }: { children?: ReactNode }) {
   return (
-    <footer className="border-t border-[var(--theme-line)] bg-[var(--theme-canvas)]">
-      <div className="h-[3px] w-full palette-ribbon" aria-hidden="true" />
-      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-[var(--theme-line)]">
-          <div>
-            <a
-              href="#topo"
-              className="font-serif text-xl font-semibold tracking-tight text-[var(--theme-ink)]"
-            >
-              STEMatch
-            </a>
-            <p className="text-sm text-[var(--theme-muted)] mt-1">
-              O ponto de partida é o que você já vive — sem nota, perfil vocacional ou veredito.
-            </p>
-          </div>
-
-          <nav
-            aria-label="Links do rodapé"
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[var(--theme-muted)]"
-          >
-            <a href="#timeline" className="hover:text-[var(--theme-ink)] transition-colors whitespace-nowrap">
-              Timeline
-            </a>
-            <a href="#match" className="hover:text-[var(--theme-ink)] transition-colors whitespace-nowrap">
-              Círculos
-            </a>
-            <a href="#comunidades" className="hover:text-[var(--theme-ink)] transition-colors whitespace-nowrap">
-              Comunidades
-            </a>
-            <a href="#oportunidades" className="hover:text-[var(--theme-ink)] transition-colors whitespace-nowrap">
-              Oportunidades
-            </a>
-          </nav>
+    <footer className="bg-tinta px-5 py-16 text-white sm:px-10">
+      <div className="mx-auto max-w-7xl">
+        <p className="font-display text-3xl font-bold">STEMatch</p>
+        <div className="mt-3 flex flex-wrap gap-x-7">
+          {children}
+          <a className="link" href="https://github.com/helenavalanera/stematch">Código no GitHub</a>
         </div>
-
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[var(--theme-muted)]">
-          <p>
-            Fatos históricos conferidos em Encyclopædia Britannica, Computer History Museum, NASA,
-            UFPR, Crea-PR, ABPN, Museu Nacional (UFRJ), Senado Federal e CNPq.
-          </p>
-          <p className="whitespace-nowrap">STEMatch · E se você já fizer parte?</p>
-        </div>
+        <h2 className="mt-10 text-xl">Fontes das histórias</h2>
+        <ul className="mt-3 grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+          {TIMELINE.map((circle) => (
+            <li key={circle.id}>
+              <p className="font-semibold">{circle.name}</p>
+              {circle.sources.map((source) => (
+                <a key={source.url} href={source.url} className="link flex text-base font-normal">{source.label}</a>
+              ))}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-10 max-w-[44rem] text-base">
+          Os retratos são ilustrações geradas por inteligência artificial, não registros históricos.
+          Suas respostas ficam só neste navegador.
+        </p>
       </div>
     </footer>
   );

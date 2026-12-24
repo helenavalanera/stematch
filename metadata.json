@@ -1,6 +1,0 @@
-{
-  "name": "STEMatch",
-  "description": "Plataforma web para mulheres descobrirem como situações do cotidiano já se conectam a dados, engenharia de processos e produto digital — sem nota, perfil vocacional ou veredito.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
