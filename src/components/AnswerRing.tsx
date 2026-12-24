@@ -1,6 +1,5 @@
 import { motion } from 'motion/react';
 import { CARDS, type Answer } from '../data/cards.ts';
-import { CIRCLES } from '../data/circles.ts';
 
 const RADIUS = 47;
 const SLICE = 360 / CARDS.length;
@@ -21,18 +20,18 @@ function arcPath(index: number) {
 export function AnswerRing({ answers }: { answers: Answer[] }) {
   return (
     <svg viewBox="0 0 100 100" className="absolute inset-0 overflow-visible" aria-hidden="true">
-      {CARDS.map((card, index) => (
+      {CARDS.map((_, index) => (
         <g key={index} fill="none" strokeLinecap="round">
           <path
             d={arcPath(index)}
-            stroke="var(--color-tinta)"
+            stroke="var(--color-marinho)"
             strokeWidth={index === answers.length ? 1.2 : 0.6}
             strokeDasharray="0.1 2.6"
           />
           {answers[index] && (
             <motion.path
               d={arcPath(index)}
-              stroke={CIRCLES[card.circleId].color}
+              stroke="var(--color-marinho)"
               strokeWidth={ARC_WIDTH[answers[index]]}
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}

@@ -11,10 +11,10 @@ export interface Circle {
   area: string;
   years: string;
   place: string;
-  color: string;
   portrait: string;
   portraitAlt: string;
-  /** O que ela gostava ou fazia antes, em destaque na linha do tempo. */
+  photoCredit: string;
+  /** O que ela gostava ou fazia no dia a dia. Completa a frase que começa com o nome dela. */
   everyday: string;
   /** O que ela construiu depois. */
   work: string;
@@ -29,10 +29,10 @@ export const CIRCLES: Record<CircleId, Circle> = {
     area: 'Tecnologia',
     years: '1815 a 1852',
     place: 'Inglaterra',
-    color: 'var(--color-ada)',
     portrait: ada,
-    portraitAlt: 'Ilustração de Ada Lovelace com tranças presas, pérolas e vestido azul com gola de renda',
-    everyday: 'Aos 12 anos, desenhava uma máquina de voar.',
+    portraitAlt: 'Pintura de Ada Lovelace com cabelo preso, flores e véu de renda',
+    photoCredit: 'Aquarela de cerca de 1840, atribuída a Alfred Edward Chalon',
+    everyday: 'desenhava uma máquina de voar aos 12 anos.',
     work: 'Em 1843, publicou notas que mostravam como uma máquina poderia calcular números em sequência. Muita gente considera esse o primeiro programa de computador.',
     sources: [
       { label: 'History', url: 'https://www.history.com/articles/10-things-you-may-not-know-about-ada-lovelace' },
@@ -46,10 +46,10 @@ export const CIRCLES: Record<CircleId, Circle> = {
     area: 'Ciência',
     years: '1894 a 1976',
     place: 'Brasil',
-    color: 'var(--color-bertha)',
     portrait: bertha,
-    portraitAlt: 'Ilustração de Bertha Lutz de camisa clara, observando plantas com uma lupa',
-    everyday: 'Na infância, juntava besouros, formigas e borboletas.',
+    portraitAlt: 'Fotografia de Bertha Lutz ao lado de um microscópio',
+    photoCredit: 'Autoria da fotografia não identificada',
+    everyday: 'juntava besouros, formigas e borboletas na infância.',
     work: 'Entrou por concurso no Museu Nacional em 1919 e se dedicou ao estudo de anfíbios. Em 1945, foi uma das quatro mulheres a assinar a Carta da ONU.',
     sources: [
       { label: 'Karen Sacconi, Editora Patuá', url: 'https://editorapatua.com.br/bertha-lutz-dos-anos-de-formacao-a-conquista-do-voto-de-karen-sacconi/p' },
@@ -63,10 +63,10 @@ export const CIRCLES: Record<CircleId, Circle> = {
     area: 'Engenharia e processos',
     years: '1913 a 1981',
     place: 'Brasil',
-    color: 'var(--color-enedina)',
     portrait: enedina,
-    portraitAlt: 'Ilustração de Enedina Marques, mulher negra de blazer verde e colar de pérolas, diante de um vale',
-    everyday: 'Dava aulas no interior do Paraná e estudava à noite.',
+    portraitAlt: 'Fotografia de Enedina Marques, mulher negra de paletó escuro e camisa clara',
+    photoCredit: 'Autoria da fotografia não identificada',
+    everyday: 'dava aulas no interior do Paraná e estudava à noite.',
     work: 'Em 1945, tornou-se a primeira engenheira negra do Brasil, única mulher da turma. Depois, trabalhou no Plano Hidrelétrico do Paraná.',
     sources: [
       { label: 'Agência Brasil', url: 'https://agenciabrasil.ebc.com.br/educacao/noticia/2023-01/primeira-engenheira-negra-do-brasil-completaria-hoje-110-anos' },
@@ -80,10 +80,10 @@ export const CIRCLES: Record<CircleId, Circle> = {
     area: 'Matemática e dados',
     years: '1918 a 2020',
     place: 'Estados Unidos',
-    color: 'var(--color-katherine)',
     portrait: katherine,
-    portraitAlt: 'Ilustração de Katherine Johnson, mulher negra de óculos e vestido azul, diante de um quadro com órbitas',
-    everyday: 'Jogava cartas e cantava no coral da igreja.',
+    portraitAlt: 'Fotografia de Katherine Johnson, mulher negra de óculos e blusa listrada',
+    photoCredit: 'Fotografia: NASA',
+    everyday: 'jogava cartas e cantava no coral da igreja.',
     work: 'Na NASA, calculou a trajetória do primeiro voo espacial tripulado dos Estados Unidos. Em 1962, o astronauta John Glenn pediu que ela conferisse as contas antes de decolar.',
     sources: [
       { label: 'NASA', url: 'https://www.nasa.gov/centers-and-facilities/langley/katherine-johnson-biography/' },

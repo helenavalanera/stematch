@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react';
 import type { CircleId } from '../data/cards.ts';
-import { TIMELINE, CIRCLES } from '../data/circles.ts';
+import { TIMELINE } from '../data/circles.ts';
 import { PLACES } from '../data/places.ts';
 
 interface CommunitiesProps {
@@ -19,10 +19,9 @@ function ExternalLink({ href, children }: { href: string; children: string }) {
 
 export function Communities({ selected, onSelect }: CommunitiesProps) {
   const { communities, opportunities } = PLACES[selected];
-  const { color } = CIRCLES[selected];
 
   return (
-    <section id="comunidades" className="bg-white px-5 py-20 sm:px-10 sm:py-28">
+    <section id="comunidades" className="bg-rosa-claro px-5 py-20 sm:px-10 sm:py-28">
       <div className="mx-auto max-w-7xl">
         <h2 className="max-w-[14ch] text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold">Tem gente esperando por você</h2>
         <p className="mt-5 max-w-[36rem] text-xl">Comunidades reais, separadas por área. Escolha uma e dê um passo pequeno.</p>
@@ -36,12 +35,9 @@ export function Communities({ selected, onSelect }: CommunitiesProps) {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => onSelect(circle.id)}
-                className="flex min-h-12 items-center gap-3 rounded-full border-2 py-1 pr-5 pl-1.5 font-display text-lg font-semibold transition-colors"
-                style={{
-                  borderColor: circle.color,
-                  background: isSelected ? circle.color : 'white',
-                  color: isSelected ? 'white' : circle.color,
-                }}
+                className={`flex min-h-12 items-center gap-3 rounded-full border-2 border-marinho py-1 pr-5 pl-1.5 font-display text-lg font-semibold transition-colors ${
+                  isSelected ? 'bg-marinho text-white' : 'bg-white'
+                }`}
               >
                 <img src={circle.portrait} alt="" width="40" height="40" loading="lazy" className="size-9 rounded-full" />
                 {circle.area}
@@ -61,7 +57,7 @@ export function Communities({ selected, onSelect }: CommunitiesProps) {
             <ul className="mt-14 space-y-12">
               {communities.map((community) => (
                 <li key={community.name} className="grid gap-x-12 gap-y-3 lg:grid-cols-[1.1fr_1fr]">
-                  <h3 className="text-[clamp(2rem,4vw,3.5rem)]" style={{ color }}>{community.name}</h3>
+                  <h3 className="text-[clamp(2rem,4vw,3.5rem)]">{community.name}</h3>
                   <div className="max-w-[34rem]">
                     <p>{community.description}</p>
                     <p className="mt-2 font-semibold">Para começar: {community.firstStep}</p>
@@ -71,7 +67,7 @@ export function Communities({ selected, onSelect }: CommunitiesProps) {
               ))}
             </ul>
 
-            <div className="mt-20 rounded-[2rem] p-6 text-white sm:p-12" style={{ background: color }}>
+            <div className="mt-20 rounded-[2rem] bg-marinho p-6 text-white sm:p-12">
               <h3 className="text-3xl sm:text-4xl">Quando quiser se aprofundar</h3>
               <p className="mt-3 max-w-[36rem]">Cursos, bolsas e eventos. Datas e regras mudam: confirme no site oficial.</p>
               <ul className="mt-9 grid gap-x-12 gap-y-9 sm:grid-cols-2">

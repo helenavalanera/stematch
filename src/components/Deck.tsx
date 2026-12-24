@@ -1,21 +1,15 @@
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
 import { useState } from 'react';
 import { ANSWERS, CARDS, type Answer } from '../data/cards.ts';
+import { TIMELINE } from '../data/circles.ts';
 import { AnswerRing, ARC_WIDTH } from './AnswerRing.tsx';
+import { SwipeCard } from './SwipeCard.tsx';
 
-const SWIPE_DISTANCE = 80;
-
-/** Direção em que o card sai: esquerda, para cima ou direita. */
-const EXIT: Record<Answer, { x: number; y: number }> = {
-  notyet: { x: -160, y: 0 },
-  explore: { x: 0, y: -120 },
-  already: { x: 160, y: 0 },
-};
-
-const cardVariants = {
-  enter: { opacity: 0, scale: 0.8, x: 0, y: 0 },
-  center: { opacity: 1, scale: 1, x: 0, y: 0 },
-  exit: (answer: Answer) => ({ opacity: 0, ...EXIT[answer] }),
+/** No celular, "Ainda não" e "Eu já faço" ficam lado a lado, como no gesto de arrastar. */
+const BUTTON_POSITION: Record<Answer, string> = {
+  notyet: 'order-1',
+  explore: 'order-3 col-span-2 sm:order-2 sm:col-span-1',
+  already: 'order-2 sm:order-3',
 };
 
 interface DeckProps {
@@ -36,67 +30,80 @@ export function Deck({ answers, onAnswer, onUndo, onSeeResult }: DeckProps) {
   };
 
   return (
-    <section id="cards" className="overflow-hidden bg-voce px-5 py-14 sm:py-20" aria-labelledby="cards-title">
-      <h2 id="cards-title" className="text-center text-3xl sm:text-4xl">Isso parece com você?</h2>
-      <p className="mt-2 text-center">Sem nota e sem resposta certa.</p>
+    <section id="cards" className="overflow-hidden bg-rosa">
+      <nav aria-label="Principal" className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-2 sm:px-10 sm:py-4">
+        <span className="font-display text-2xl font-bold">STEMatch</span>
+        <div className="flex gap-x-7 text-base">
+          <a href="#comunidades" className="link hidden sm:flex">Comunidades</a>
+          <a href="./pitch/" className="link">Pitch do projeto</a>
+        </div>
+      </nav>
 
-      <div className="relative mx-auto mt-8 aspect-square w-[min(100%,36rem,max(20rem,54svh))]">
-        <AnswerRing answers={answers} />
-        <div className="absolute inset-[11%] grid place-items-center" aria-live="polite" aria-atomic="true">
-          <AnimatePresence mode="wait" custom={lastAnswer} initial={false}>
-            <motion.div
-              key={index}
-              custom={lastAnswer}
-              variants={cardVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="w-full touch-pan-y text-center"
-              drag={card ? 'x' : false}
-              dragSnapToOrigin
-              dragElastic={0.6}
-              dragConstraints={{ left: 0, right: 0 }}
-              onDragEnd={(_, { offset }) => {
-                if (offset.x > SWIPE_DISTANCE) answer('already');
-                if (offset.x < -SWIPE_DISTANCE) answer('notyet');
-              }}
-            >
-              {card ? (
-                <>
-                  <p className="text-base">{card.theme}, {index + 1} de {CARDS.length}</p>
-                  <p className="mt-3 font-display text-[clamp(1.375rem,5.6vw,2.125rem)] leading-[1.14] font-semibold text-balance select-none">
-                    {card.statement}
+      <div className="mx-auto grid max-w-7xl items-center gap-x-12 gap-y-5 px-5 pb-6 sm:px-10 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1fr_1.05fr] lg:pb-8">
+        <div className="text-center lg:text-left">
+          <h1 className="text-[clamp(2.25rem,6.6vw,6.25rem)] leading-[0.95] font-extrabold">E se você já fizer parte?</h1>
+          <p className="mx-auto mt-3 max-w-[32rem] lg:mx-0 lg:mt-7 lg:text-xl">
+            Arraste os cards e descubra com qual mulher da ciência a sua rotina conversa.
+          </p>
+          <div className="mt-9 hidden items-center gap-5 lg:flex">
+            <div className="flex">
+              {TIMELINE.map((circle) => (
+                <img key={circle.id} src={circle.portrait} alt="" className="-mr-3 size-16 rounded-full border-4 border-rosa" />
+              ))}
+            </div>
+            <p className="ml-3 max-w-[16rem]">Ada, Bertha, Enedina e Katherine também tinham uma rotina.</p>
+          </div>
+        </div>
+
+        <div>
+          <div className="relative mx-auto aspect-square w-[min(100%,34rem,max(15.5rem,42svh))] lg:w-[min(100%,34rem,60svh)]">
+            <AnswerRing answers={answers} />
+            <div className="absolute inset-[7.5%]">
+              <AnimatePresence custom={lastAnswer} initial={false}>
+                {card && (
+                  <SwipeCard key={index} card={card} index={index} lastAnswer={lastAnswer} onAnswer={answer} />
+                )}
+              </AnimatePresence>
+              {!card && (
+                <div className="absolute inset-0 grid place-content-center justify-items-center gap-6 text-center">
+                  <p className="max-w-[10ch] font-display text-[clamp(1.75rem,6vw,2.75rem)] leading-tight font-bold">
+                    Seu círculo está completo
                   </p>
-                </>
-              ) : (
-                <>
-                  <p className="font-display text-[clamp(1.75rem,6vw,2.75rem)] leading-tight font-bold text-balance">
-                    Seu círculo está completo.
-                  </p>
-                  <button type="button" className="button mt-6" autoFocus onClick={onSeeResult}>Ver resultado</button>
-                </>
+                  <button type="button" className="button" autoFocus onClick={onSeeResult}>Ver resultado</button>
+                </div>
               )}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-      </div>
+            </div>
+          </div>
 
-      {card && (
-        <div className="mx-auto mt-8 grid max-w-[50rem] gap-3 sm:grid-cols-3">
-          {ANSWERS.map(({ id, label }) => (
-            <button key={id} type="button" className="button gap-3 px-4 whitespace-nowrap" onClick={() => answer(id)}>
-              <span aria-hidden="true" className="w-6 rounded-full bg-voce" style={{ height: ARC_WIDTH[id] * 2.2 }} />
-              {label}
-            </button>
-          ))}
-        </div>
-      )}
+          {/* O card que sai continua na tela durante a animação; aqui o leitor de tela ouve só o atual. */}
+          <p className="sr-only" aria-live="polite">
+            {card ? `Card ${index + 1} de ${CARDS.length}: ${card.statement}` : 'Seu círculo está completo.'}
+          </p>
 
-      <div className="mt-4 h-11 text-center">
-        {index > 0 && (
-          <button type="button" className="link" onClick={onUndo}>Voltar um card</button>
-        )}
+          {card && (
+            <div role="group" aria-label="Sua resposta" className="mx-auto mt-5 grid max-w-[42rem] grid-cols-2 gap-2.5 sm:grid-cols-[1fr_1.4fr_1fr]">
+              {ANSWERS.map(({ id, label }) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={`button min-h-13 gap-3 px-3 text-lg whitespace-nowrap ${BUTTON_POSITION[id]}`}
+                  onClick={() => answer(id)}
+                >
+                  <span aria-hidden="true" className="w-5 shrink-0 rounded-full bg-rosa" style={{ height: ARC_WIDTH[id] * 2.2 }} />
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div className="mt-1 flex h-11 items-center justify-center text-base">
+            {index > 0 ? (
+              <button type="button" className="link" onClick={onUndo}>Voltar um card</button>
+            ) : (
+              <p>Sem nota e sem resposta certa.</p>
+            )}
+          </div>
+        </div>
       </div>
     </section>
   );

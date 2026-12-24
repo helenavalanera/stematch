@@ -4,19 +4,16 @@
   --font-display: 'Gabarito Variable', system-ui, sans-serif;
   --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
 
-  /* Amarelo é sempre "você". Cada mulher tem a sua cor. */
-  --color-voce: #ffc629;
-  --color-tinta: #24103d;
-  --color-ada: #1f4fd8;
-  --color-bertha: #b81552;
-  --color-enedina: #0a6b45;
-  --color-katherine: #6b2fb3;
+  /* A paleta inteira sai de duas cores: rosa bebê e azul-marinho. */
+  --color-rosa: #f9cfdc;
+  --color-rosa-claro: #fff1f5;
+  --color-marinho: #14234f;
 }
 
 @layer base {
   body {
-    background: white;
-    color: var(--color-tinta);
+    background: var(--color-rosa-claro);
+    color: var(--color-marinho);
     font-family: var(--font-sans);
     font-size: 1.125rem;
     line-height: 1.55;
@@ -38,7 +35,7 @@
 
   /* Contorno duplo: aparece sobre qualquer uma das cores de fundo. */
   :focus-visible {
-    outline: 3px solid var(--color-tinta);
+    outline: 3px solid var(--color-marinho);
     outline-offset: 3px;
     box-shadow: 0 0 0 3px white;
   }
@@ -57,7 +54,7 @@
     min-height: 3.5rem;
     padding: 0.75rem 1.75rem;
     border-radius: 999px;
-    background: var(--color-tinta);
+    background: var(--color-marinho);
     color: white;
     font-family: var(--font-display);
     font-size: 1.1875rem;
@@ -70,8 +67,8 @@
   }
 
   .button-light {
-    background: white;
-    color: var(--color-tinta);
+    background: var(--color-rosa);
+    color: var(--color-marinho);
   }
 
   .link {

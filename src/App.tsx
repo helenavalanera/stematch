@@ -3,9 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Communities } from './components/Communities.tsx';
 import { Deck } from './components/Deck.tsx';
 import { Footer } from './components/Footer.tsx';
-import { Hero } from './components/Hero.tsx';
-import { Result, resultColor } from './components/Result.tsx';
-import { Timeline } from './components/Timeline.tsx';
+import { Result } from './components/Result.tsx';
+import { Stories } from './components/Stories.tsx';
 import { CARDS, type CircleId } from './data/cards.ts';
 import { findCircles } from './lib/match.ts';
 import { useStoredAnswers } from './lib/useStoredAnswers.ts';
@@ -51,9 +50,7 @@ export default function App() {
 
   return (
     <>
-      <Hero />
       <main>
-        <Timeline />
         <Deck
           answers={answers}
           onAnswer={(answer) => setAnswers((current) => (current.length < CARDS.length ? [...current, answer] : current))}
@@ -64,17 +61,17 @@ export default function App() {
           <Result answers={answers} circleIds={circleIds} headingRef={resultHeading} onRestart={restart} />
         )}
         <Communities selected={selectedArea} onSelect={setChosenArea} />
+        <Stories />
       </main>
       <Footer>
         <a className="link" href="./pitch/">Pitch do projeto</a>
       </Footer>
 
-      {/* A cor do resultado toma a tela em círculo antes de mostrar a seção. */}
+      {/* O azul-marinho do resultado toma a tela em círculo antes de mostrar a seção. */}
       {isRevealing && (
         <motion.div
           aria-hidden="true"
-          className="fixed inset-0 z-50"
-          style={{ background: resultColor(circleIds) }}
+          className="fixed inset-0 z-50 bg-marinho"
           initial={{ clipPath: 'circle(0% at 50% 50%)' }}
           animate={{ clipPath: 'circle(110% at 50% 50%)' }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.65, ease: [0.65, 0, 0.35, 1] }}

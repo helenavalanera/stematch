@@ -8,9 +8,9 @@ import { Footer } from './components/Footer.tsx';
 /** Código do vídeo no YouTube (o trecho depois de "v="). Vazio, a seção não aparece. */
 const YOUTUBE_ID = '';
 
-function Block({ title, color, children }: { title: string; color: string; children: ReactNode }) {
+function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="px-5 py-16 text-white sm:px-10 sm:py-24" style={{ background: color }}>
+    <section className="px-5 py-14 odd:bg-white sm:px-10 sm:py-20">
       <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2 lg:gap-16">
         <h2 className="text-[clamp(2.25rem,5vw,4.5rem)]">{title}</h2>
         <div className="max-w-[38rem] space-y-5 text-xl">{children}</div>
@@ -22,7 +22,7 @@ function Block({ title, color, children }: { title: string; color: string; child
 function Pitch() {
   return (
     <>
-      <header className="bg-voce px-5 pt-4 pb-16 sm:px-10 sm:pb-24">
+      <header className="bg-rosa px-5 pt-4 pb-16 sm:px-10 sm:pb-24">
         <div className="mx-auto max-w-7xl">
           <a href="../" className="link">Voltar ao STEMatch</a>
           <h1 className="mt-14 max-w-[12ch] text-[clamp(3rem,9vw,8rem)] leading-[0.92] font-extrabold">
@@ -38,7 +38,7 @@ function Pitch() {
 
       <main>
         {YOUTUBE_ID && (
-          <section className="bg-tinta px-5 py-16 sm:px-10" aria-label="Vídeo do pitch">
+          <section className="bg-marinho px-5 py-16 sm:px-10" aria-label="Vídeo do pitch">
             <iframe
               className="mx-auto aspect-video w-full max-w-5xl"
               src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}`}
@@ -48,32 +48,31 @@ function Pitch() {
           </section>
         )}
 
-        <Block title="O problema" color="var(--color-bertha)">
+        <Block title="O problema">
           <p>STEM parece um lugar distante, feito só de programadores, gênios da matemática e cientistas.</p>
           <p>Por isso, muitas mulheres nem chegam a considerar essas áreas: elas não se sentem parte.</p>
         </Block>
 
-        <Block title="A solução" color="var(--color-ada)">
-          <p>O STEMatch começa pelo que ela já vive. Primeiro, mostra quatro mulheres da ciência pelo que faziam no dia a dia.</p>
-          <p>Depois, 8 cards sobre hobbies, séries e rotina. Cada resposta desenha um pedaço de um círculo. Quando ele se fecha, ela vê com quem a sua rotina conversa e quais comunidades pode visitar.</p>
+        <Block title="A solução">
+          <p>O STEMatch começa pelo que ela já vive: 8 cards sobre hobbies, séries e rotina, para arrastar ou tocar.</p>
+          <p>Cada resposta desenha um pedaço de um círculo. Quando ele se fecha, ela descobre com qual destas mulheres a sua rotina conversa: Ada Lovelace, Bertha Lutz, Enedina Marques ou Katherine Johnson. Em seguida, encontra comunidades reais para visitar.</p>
           <p>Não é teste vocacional: não há nota, e um empate mostra todos os círculos empatados.</p>
         </Block>
 
-        <Block title="Demonstração" color="var(--color-enedina)">
-          <p>Conheça as quatro histórias, responda aos cards e chegue às comunidades. Não precisa de cadastro.</p>
+        <Block title="Demonstração">
+          <p>Responda aos cards, veja o resultado e chegue às comunidades. Não precisa de cadastro.</p>
           <p className="flex flex-wrap gap-x-7 gap-y-3">
-            <a href="../" className="button button-light">Abrir o STEMatch</a>
-            <a href="../#cards" className="link">Ir direto aos cards</a>
+            <a href="../" className="button">Abrir o STEMatch</a>
           </p>
         </Block>
 
-        <Block title="Tecnologias" color="var(--color-tinta)">
+        <Block title="Tecnologias">
           <p>React e TypeScript na interface, Tailwind CSS no visual, Motion nas transições e Vite na construção.</p>
           <p>É um site estático, sem login nem servidor próprio. As respostas ficam só no navegador de quem usa.</p>
           <p>As animações respeitam a preferência por menos movimento, e o fluxo funciona pelo teclado.</p>
         </Block>
 
-        <Block title="A experiência de criar" color="var(--color-katherine)">
+        <Block title="A experiência de criar">
           <p>Eu cursava engenharia e ainda não sabia se STEM era para mim.</p>
           <p>Pesquisando, entendi que já praticava isso antes da faculdade, por exemplo mexendo com planilhas.</p>
           <p>O STEMatch nasceu dessa descoberta: a pergunta não é se você leva jeito, e sim se você já faz parte.</p>
