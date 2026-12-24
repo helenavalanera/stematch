@@ -14,6 +14,7 @@ O STEMatch começa pelo que ela já vive:
 
 1. **Cards:** 8 situações sobre hobbies, séries e rotina, para arrastar ou tocar. Cada resposta desenha um pedaço de um círculo.
 2. **Resultado:** com qual mulher a rotina dela conversa: Ada Lovelace, Bertha Lutz, Enedina Marques ou Katherine Johnson.
+   O resultado também mostra outras mulheres do mesmo círculo, de uma lista de 200 com fonte.
 3. **Comunidades, vagas e notícias:** links reais, separados por área.
 4. **Perfil (opcional):** guarda o círculo e os interesses e mostra pessoas do mesmo círculo.
 
@@ -69,6 +70,7 @@ Sem configurar o Supabase, tudo funciona, menos o cadastro, que fica escondido.
 |---|---|
 | Cards | `src/data/cards.ts` |
 | Histórias e fontes | `src/data/circles.ts` |
+| 200 mulheres de referência | `src/data/women.ts` |
 | Comunidades e cursos | `src/data/places.ts` |
 | Vagas (somem após o prazo) | `src/data/jobs.ts` |
 | Notícias | `src/data/news.ts` |

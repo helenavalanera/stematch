@@ -36,6 +36,7 @@ export function Deck({ answers, onAnswer, onUndo, onSeeResult }: DeckProps) {
         <span className="font-display text-2xl font-bold">STEMatch</span>
         <div className="flex gap-x-7 text-base">
           <a href="#comunidades" className="link hidden sm:flex">Comunidades</a>
+          <a href="./mulheres/" className="link hidden sm:flex">Mulheres</a>
           <a href="#noticias" className="link hidden sm:flex">Notícias</a>
           <a href="./pitch/" className="link">Pitch</a>
           {isAccountEnabled && <a href="./perfil/" className="link">Meu perfil</a>}

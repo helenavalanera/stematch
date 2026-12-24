@@ -8,6 +8,7 @@ export function Footer({ root }: { root: './' | '../' }) {
         <p className="font-display text-3xl font-bold">STEMatch</p>
         <nav aria-label="Rodapé" className="mt-3 flex flex-wrap gap-x-7">
           <a className="link" href={root}>Início</a>
+          <a className="link" href={`${root}mulheres/`}>200 mulheres</a>
           <a className="link" href={`${root}pitch/`}>Pitch do projeto</a>
           <a className="link" href={`${root}privacidade/`}>Privacidade</a>
           <a className="link" href="https://github.com/helenavalanera/stematch">Código no GitHub</a>

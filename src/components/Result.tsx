@@ -3,6 +3,7 @@ import type { Ref } from 'react';
 import { CARDS, type Answer, type CircleId } from '../data/cards.ts';
 import { CIRCLES } from '../data/circles.ts';
 import { isAccountEnabled } from '../lib/config.ts';
+import { WomenLikeYou } from './WomenLikeYou.tsx';
 
 interface ResultProps {
   answers: Answer[];
@@ -83,6 +84,8 @@ export function Result({ answers, circleIds, headingRef, onRestart }: ResultProp
         </ul>
         </div>
       </div>
+
+      {circleIds.length > 0 && <WomenLikeYou answers={answers} circleIds={circleIds} />}
 
       {connections.length > 0 && (
         <div className="mx-auto mt-16 max-w-7xl sm:mt-24">
