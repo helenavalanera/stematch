@@ -5,12 +5,12 @@ export interface Resource {
   purpose: string;
 }
 
-/** As páginas que aparecem no menu e em "Explore". */
+/** As páginas do menu lateral, do rodapé e de "Explore". */
 export const RESOURCES: Resource[] = [
-  { path: 'vagas/', title: 'Vagas e bolsas', purpose: 'Onde se candidatar agora, com prazo e link oficial.' },
-  { path: 'mapa/', title: 'Mapa de grupos e eventos', purpose: 'Quem já se reúne no seu estado e o que dá para fazer pela internet.' },
-  { path: 'perspectivas/', title: 'Perspectivas profissionais', purpose: 'Onde o mercado está aquecido e quanto ganham as mulheres em cada área.' },
-  { path: 'carreiras/', title: 'Carreiras', purpose: '12 trabalhos por dentro: o que ela faz, quanto ganha e como começar.' },
-  { path: 'dicionario/', title: 'Dicionário', purpose: '100 palavras técnicas explicadas com exemplos do dia a dia.' },
-  { path: 'mulheres/', title: 'Conheça outras mulheres da área', purpose: 'Figuras públicas para você acompanhar e se inspirar.' },
+  { path: 'vagas/', title: 'Vagas e bolsas', purpose: 'Estágio, trainee, bolsa e curso, com o prazo à vista. O que já fechou sai da lista.' },
+  { path: 'mapa/', title: 'Mapa de grupos e eventos', purpose: 'Do Acre ao Rio Grande do Sul, tem mulher se juntando para programar, pesquisar e montar robô. Ache quem está perto de você.' },
+  { path: 'perspectivas/', title: 'Perspectivas profissionais', purpose: 'Antes de responder qual é a sua pretensão salarial, veja quanto as mulheres já ganham em cada área.' },
+  { path: 'carreiras/', title: 'Carreiras', purpose: 'O palco que segura o show, o golpe que não chegou até você. Alguém trabalha nisso: veja o que ela faz, quanto ganha e por onde se começa.' },
+  { path: 'dicionario/', title: 'Dicionário', purpose: 'A vaga pedia back-end, API e UX, e você fechou a aba? Volte lá sabendo o que cada palavra quer dizer.' },
+  { path: 'mulheres/', title: 'Conheça outras mulheres da área', purpose: 'Enedina dava aulas e estudava à noite antes de se tornar a primeira engenheira negra do Brasil. Leia outras histórias como a dela.' },
 ];

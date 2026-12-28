@@ -4,7 +4,6 @@ import { CIRCLES } from '../data/circles.ts';
 import { WOMEN } from '../data/women.ts';
 import { pickWomen } from '../lib/pickWomen.ts';
 import { CareerDetails } from './CareerDetails.tsx';
-import { Explore } from './Explore.tsx';
 import { Footer } from './Footer.tsx';
 import { JoinInvite } from './JoinInvite.tsx';
 import { PageHeader } from './PageHeader.tsx';
@@ -37,7 +36,6 @@ export function CareerPage({ career }: { career: Career }) {
           </p>
         </section>
         <JoinInvite root="../../">Com o cadastro, você vê vagas desta área e conhece mulheres que vivem o mesmo momento.</JoinInvite>
-        <Explore root="../../" current="carreiras/" />
       </main>
       <Footer root="../../" />
     </>

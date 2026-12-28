@@ -71,6 +71,34 @@
     color: var(--color-marinho);
   }
 
+  .side-menu {
+    width: min(27rem, 100%);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    overflow-y: auto;
+    background: var(--color-rosa-claro);
+    color: var(--color-marinho);
+    transition: transform 280ms ease-out;
+  }
+
+  .side-menu::backdrop {
+    background: rgb(20 35 79 / 0.6);
+  }
+
+  @starting-style {
+    .side-menu[open] {
+      transform: translateX(100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .side-menu {
+      transition: none;
+    }
+  }
+
   .link {
     display: inline-flex;
     align-items: center;

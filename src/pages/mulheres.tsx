@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { AreaFilter } from '../components/AreaFilter.tsx';
-import { Explore } from '../components/Explore.tsx';
 import { Footer } from '../components/Footer.tsx';
 import { JoinInvite } from '../components/JoinInvite.tsx';
 import { PageHeader } from '../components/PageHeader.tsx';
@@ -34,7 +33,8 @@ function Women() {
     <>
       <PageHeader title="Conheça outras mulheres da área">
         <p className="mt-6 max-w-[38rem] text-xl">Separamos {WOMEN.length} mulheres para você se inspirar e seguimos buscando novas. Todas são figuras públicas: tem quem está começando, quem mudou de área, quem já chegou longe e quem abriu caminho.</p>
-        <p className="mt-4 max-w-[38rem]">Cada história tem uma fonte e, quando existe, um canal público para você acompanhar. <a href="#sugerir" className="underline">Sugira alguém</a>.</p>
+        <p className="mt-4 max-w-[38rem]">Cada história tem uma fonte e, quando existe, um canal público para você acompanhar.</p>
+        <a href="#sugerir" className="button mt-7">Sugerir uma mulher</a>
       </PageHeader>
       <main>
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-10 sm:py-20">
@@ -58,7 +58,6 @@ function Women() {
       </div>
         <SuggestWoman />
         <JoinInvite>Com o cadastro, você conhece mulheres da sua área que estão no mesmo momento que você.</JoinInvite>
-        <Explore current="mulheres/" />
       </main>
       <Footer root="../" />
     </>

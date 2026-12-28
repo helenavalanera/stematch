@@ -20,9 +20,9 @@ const JOURNEY = [
   { title: 'Ela decide', text: 'Um mapa de calor mostra onde há trabalho e quanto ganham as mulheres, com dados do IBGE.' },
 ];
 
-function Block({ title, children }: { title: string; children: ReactNode }) {
+function Block({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   return (
-    <section className="px-5 py-14 sm:px-10 sm:py-20">
+    <section id={id} className="px-5 py-14 sm:px-10 sm:py-20">
       <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-2 lg:gap-16">
         <h2 className="text-[clamp(2.25rem,5vw,4.5rem)]">{title}</h2>
         <div className="max-w-[38rem] space-y-5 text-xl">{children}</div>
@@ -105,7 +105,7 @@ function Pitch() {
           </div>
         </section>
 
-        <Block title="Como foi feito">
+        <Block id="como-foi-feito" title="Como foi feito">
           <p>React e TypeScript na interface, Tailwind CSS no visual, Motion nas transições e Vite na construção. O mapa do mercado é calculado em Python com os microdados do IBGE.</p>
           {isAccountEnabled ? (
             <p>O site fica na HostGator. Contas e perfis ficam no Supabase, com regras de acesso no próprio banco: só vê outras pessoas quem também aceita aparecer.</p>

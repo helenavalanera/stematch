@@ -104,32 +104,39 @@ export interface OnlineInitiative {
   name: string;
   audience: string;
   description: string;
+  /** Data já confirmada. Aparece em destaque. */
+  date?: string;
   /** O que se sabe sobre a próxima edição. */
-  when: string;
+  note: string;
   url: string;
 }
 
 /** Só o que é gratuito e pode ser feito de qualquer lugar. */
 export const ONLINE: OnlineInitiative[] = [
-  { name: 'Dia das Mulheres e Meninas na Ciência', audience: 'Para todas', description: 'Universidades e institutos fazem palestras e oficinas. Em 2026, a Fiocruz teve programação em várias cidades e transmissão on-line.', when: '11 de fevereiro de 2027. A programação ainda não saiu.', url: 'https://fiocruz.br/noticia/2026/02/fiocruz-promove-programacao-nacional-pelo-dia-internacional-das-mulheres-e-meninas' },
-  { name: 'Encontros da WoMakersCode', audience: 'Para adultas', description: 'Conversas e oficinas de tecnologia, com espaço para quem está começando.', when: 'Sem data confirmada. Acompanhe pelo site e pelas redes.', url: 'https://www.womakerscode.org/eventos' },
-  { name: 'Olimpíada Feminina de Biologia', audience: 'Para meninas na escola', description: 'Prova on-line e gratuita, com minicurso.', when: 'Em 2026, as inscrições foram de 1º de junho a 25 de julho.', url: 'https://olimpiadafemininadebiologia.org/' },
-  { name: 'Quimeninas', audience: 'Para meninas na escola', description: 'Olimpíada on-line de química, do 9º ano ao ensino médio, incluindo a EJA.', when: 'Ainda não encontramos a data de 2027.', url: 'https://obquimica.org/olimpiada' },
-  { name: 'Technovation Girls', audience: 'De 8 a 18 anos', description: 'Equipes criam um aplicativo para resolver um problema da comunidade, com mentoria.', when: 'Uma edição por ano. Veja as regras da atual.', url: 'https://www.technovationbrasil.org/' },
+  { name: 'Dia das Mulheres e Meninas na Ciência', audience: 'Para todas', description: 'Universidades e institutos fazem palestras e oficinas. Em 2026, a Fiocruz teve programação em várias cidades e transmissão on-line.', date: '11 de fevereiro de 2027', note: 'Observação: a programação ainda não saiu.', url: 'https://fiocruz.br/noticia/2026/02/fiocruz-promove-programacao-nacional-pelo-dia-internacional-das-mulheres-e-meninas' },
+  { name: 'Encontros da WoMakersCode', audience: 'Para adultas', description: 'Conversas e oficinas de tecnologia, com espaço para quem está começando.', note: 'Sem data confirmada. Acompanhe pelo site e pelas redes.', url: 'https://www.womakerscode.org/eventos' },
+  { name: 'Olimpíada Feminina de Biologia', audience: 'Para meninas na escola', description: 'Prova on-line e gratuita, com minicurso.', note: 'Em 2026, as inscrições foram de 1º de junho a 25 de julho.', url: 'https://olimpiadafemininadebiologia.org/' },
+  { name: 'Quimeninas', audience: 'Para meninas na escola', description: 'Olimpíada on-line de química, do 9º ano ao ensino médio, incluindo a EJA.', note: 'Ainda não encontramos a data de 2027.', url: 'https://obquimica.org/olimpiada' },
+  { name: 'Technovation Girls', audience: 'De 8 a 18 anos', description: 'Equipes criam um aplicativo para resolver um problema da comunidade, com mentoria.', note: 'Uma edição por ano. Veja as regras da atual.', url: 'https://www.technovationbrasil.org/' },
 ];
 
 export interface YearlyEvent {
   name: string;
   description: string;
-  /** Quando foi em 2026. As datas de 2027 ainda não saíram, salvo as fixas. */
   when: string;
+  /** Mês da última edição, para o calendário. */
+  month: number;
+  /** Só para data fixa ou já confirmada (AAAA-MM-DD). */
+  date?: string;
   url: string;
 }
 
 export const EVENTS: YearlyEvent[] = [
-  { name: 'AWSome Women Community Summit', description: 'Encontro de mulheres que trabalham com computação em nuvem.', when: 'Em 2026, foi em 14 de março, no Recife.', url: 'https://agenda-tech-brasil-site.js.org/' },
-  { name: 'Dia Internacional das Mulheres na Engenharia', description: 'Data mundial, com eventos e histórias de engenheiras.', when: 'Todo ano, em 23 de junho.', url: 'https://www.inwed.org.uk/' },
-  { name: 'Mulher Tech Sim Senhor', description: 'Encontro sobre mulheres na tecnologia.', when: 'Em 2026, foi em 1º de agosto, em João Pessoa.', url: 'https://agenda-tech-brasil-site.js.org/' },
-  { name: 'STEM Women Congress Brasil', description: 'Congresso sobre mulheres em STEM, com edições em 2025 e 2026.', when: 'Em 2026, foi em São Paulo.', url: 'https://www.globalstemwomen.org/pt-br/brazil-chapter' },
-  { name: 'Python Brasil', description: 'Conferência aberta a todas as pessoas que usam ou querem aprender Python.', when: 'Em 2026, começou em 14 de outubro, em Florianópolis.', url: 'https://2026.pythonbrasil.org.br/' },
+  { name: 'Dia das Mulheres e Meninas na Ciência', description: 'Universidades e institutos fazem palestras e oficinas.', when: 'Todo ano, em 11 de fevereiro.', month: 2, date: '2027-02-11', url: 'https://www.un.org/en/observances/women-and-girls-in-science-day' },
+  { name: 'AWSome Women Community Summit', description: 'Encontro de mulheres que trabalham com computação em nuvem.', when: 'Em 2026, foi em 14 de março, no Recife.', month: 3, url: 'https://agenda-tech-brasil-site.js.org/' },
+  { name: 'Olimpíada Feminina de Biologia', description: 'Para meninas na escola, on-line e gratuita.', when: 'Em 2026, as inscrições foram de 1º de junho a 25 de julho.', month: 6, url: 'https://olimpiadafemininadebiologia.org/' },
+  { name: 'Dia Internacional das Mulheres na Engenharia', description: 'Data mundial, com eventos e histórias de engenheiras.', when: 'Todo ano, em 23 de junho.', month: 6, date: '2027-06-23', url: 'https://www.inwed.org.uk/' },
+  { name: 'Mulher Tech Sim Senhor', description: 'Encontro sobre mulheres na tecnologia.', when: 'Em 2026, foi em 1º de agosto, em João Pessoa.', month: 8, url: 'https://agenda-tech-brasil-site.js.org/' },
+  { name: 'STEM Women Congress Brasil', description: 'Congresso sobre mulheres em STEM, presencial e on-line.', when: 'Em 2026, foi em 19 de agosto, em São Paulo.', month: 8, url: 'https://www.globalstemwomen.org/pt-br/brazil-chapter' },
+  { name: 'Python Brasil', description: 'Conferência aberta a todas as pessoas que usam ou querem aprender Python.', when: 'Em 2026, começou em 14 de outubro, em Florianópolis.', month: 10, url: 'https://2026.pythonbrasil.org.br/' },
 ];

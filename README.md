@@ -98,10 +98,10 @@ Para criar um cargo, inclua-o em `careers.ts` e copie uma pasta de `carreiras/`,
 | Vagas, freelas, bolsas e cursos (somem após o prazo) | `src/data/opportunities.ts` |
 | Opções de momento e sentimento | `src/data/profileOptions.ts` e `supabase/schema.sql` |
 | Mercado e salários | `src/data/market.json`, gerado por `dados/mercado.py` |
-| Páginas do menu e de "Explore" | `src/data/resources.ts` |
+| Páginas do menu lateral, do rodapé e de "Explore" | `src/data/resources.ts` |
 | Notícias | `src/data/news.ts` |
 | Vídeo do pitch | `src/pages/pitch.tsx` |
 
 ## Créditos
 
-As fontes das histórias e os créditos das imagens estão no rodapé do site. As fotos das outras mulheres vêm do Wikimedia Commons, com autoria e licença ao lado de cada uma.
+As fontes das histórias e os créditos das imagens estão ao lado de cada foto. As fotos das outras mulheres vêm do Wikimedia Commons, com autoria e licença.

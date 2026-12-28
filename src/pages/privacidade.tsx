@@ -1,4 +1,3 @@
-import { Explore } from '../components/Explore.tsx';
 import { Footer } from '../components/Footer.tsx';
 import { PageHeader } from '../components/PageHeader.tsx';
 import { isAccountEnabled } from '../lib/config.ts';
@@ -45,7 +44,6 @@ renderPage(
       <p>Você pode ver, corrigir e apagar seus dados na página do perfil. "Excluir minha conta" apaga na hora a conta, o perfil, o contato, os convites e as denúncias ligadas a ela. Cópias de segurança do Supabase podem levar mais algum tempo para expirar.</p>
       <p>Para dúvidas, abra uma questão na <a className="underline" href="https://github.com/helenavalanera/stematch/issues">página do projeto no GitHub</a>. Ela é pública: não escreva dados pessoais lá.</p>
       </div>
-      <Explore />
     </main>
     <Footer root="../" />
   </>,

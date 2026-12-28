@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { AreaFilter } from '../components/AreaFilter.tsx';
-import { Explore } from '../components/Explore.tsx';
 import { Footer } from '../components/Footer.tsx';
 import { JoinInvite } from '../components/JoinInvite.tsx';
 import { PageHeader } from '../components/PageHeader.tsx';
@@ -23,7 +22,7 @@ function Dictionary() {
   return (
     <>
       <PageHeader title="Dicionário descomplicado">
-        <p className="mt-6 max-w-[36rem] text-xl">Use esta página quando uma palavra travar a leitura de uma vaga ou de uma aula. Cada uma tem um exemplo do dia a dia.</p>
+        <p className="mt-6 max-w-[36rem] text-xl">Travou em uma palavra da vaga ou da aula? Procure aqui. Cada uma vem com um exemplo do dia a dia.</p>
         <p className="mt-4 max-w-[36rem]">As mais procuradas vêm primeiro. A ordem segue as visitas a cada assunto na Wikipédia em português, em novembro de 2026.</p>
       </PageHeader>
       <main>
@@ -49,7 +48,6 @@ function Dictionary() {
         </dl>
       </div>
         <JoinInvite>Com o cadastro, você vê vagas da sua área já sabendo o que as palavras querem dizer.</JoinInvite>
-        <Explore current="dicionario/" />
       </main>
       <Footer root="../" />
     </>

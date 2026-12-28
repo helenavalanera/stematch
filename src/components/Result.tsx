@@ -69,6 +69,7 @@ export function Result({ answers, circleId, headingRef, onRestart }: ResultProps
             <div className="mx-auto mt-9 max-w-[32rem]">
               <p className="font-display text-xl leading-snug font-semibold">{circle.name} {circle.everyday}</p>
               <p className="mt-3">{circle.work}</p>
+              <p className="mt-3 text-sm">Imagem: {circle.photoCredit}.</p>
             </div>
           )}
         </div>

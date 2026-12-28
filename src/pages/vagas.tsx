@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { AreaFilter } from '../components/AreaFilter.tsx';
-import { Explore } from '../components/Explore.tsx';
 import { Footer } from '../components/Footer.tsx';
 import { JoinInvite } from '../components/JoinInvite.tsx';
 import { OpportunityList } from '../components/OpportunityList.tsx';
@@ -19,7 +18,7 @@ function Jobs() {
   return (
     <>
       <PageHeader title="Vagas, bolsas e cursos">
-        <p className="mt-6 max-w-[38rem] text-xl">Use esta página para dar o próximo passo: escolha a sua área e abra o link oficial. O que tem prazo some daqui quando encerra.</p>
+        <p className="mt-6 max-w-[38rem] text-xl">Escolha a sua área, abra o link oficial e se inscreva. Quando um prazo vence, a vaga sai daqui.</p>
       </PageHeader>
       <main>
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-10 sm:py-20">
@@ -33,7 +32,6 @@ function Jobs() {
           ))}
         </div>
         <JoinInvite>Com o cadastro, as oportunidades da sua área e do seu momento aparecem primeiro.</JoinInvite>
-        <Explore current="vagas/" />
       </main>
       <Footer root="../" />
     </>

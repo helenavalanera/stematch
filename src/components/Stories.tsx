@@ -19,10 +19,17 @@ export function Stories() {
                 <p className="font-display text-lg font-semibold">{circle.years}, {circle.place}</p>
                 <h3 className="mt-2 text-[1.75rem] leading-[1.1] sm:text-[2rem]">{circle.name} {circle.everyday}</h3>
                 <p className="mt-4">{circle.work}</p>
+                <p className="mt-3 text-sm">
+                  {circle.photoCredit}. Fontes:{' '}
+                  {circle.sources.map((source, index) => (
+                    <span key={source.url}>{index > 0 && ', '}<a href={source.url} target="_blank" rel="noopener noreferrer" className="underline">{source.label}</a></span>
+                  ))}.
+                </p>
               </div>
             </li>
           ))}
         </ol>
+        <p className="mt-10 text-sm">As imagens foram recortadas e receberam tons de rosa e azul-marinho.</p>
       </div>
     </section>
   );

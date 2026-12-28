@@ -1,33 +1,44 @@
-import { TIMELINE } from '../data/circles.ts';
 import { RESOURCES } from '../data/resources.ts';
 import { Logo } from './Logo.tsx';
 import type { Root } from './SiteNav.tsx';
 
 export function Footer({ root }: { root: Root }) {
+  const columns = [
+    {
+      title: 'Pitch e hackathon',
+      links: [
+        { title: 'Pitch do projeto', url: root },
+        { title: 'As quatro histórias', url: `${root}#historias` },
+        { title: 'Como foi feito', url: `${root}#como-foi-feito` },
+        { title: 'Código no GitHub', url: 'https://github.com/helenavalanera/stematch' },
+      ],
+    },
+    {
+      title: 'Conheça a plataforma',
+      links: [
+        { title: 'Quiz', url: `${root}descobrir/` },
+        ...RESOURCES.map(({ path, title }) => ({ title, url: root + path })),
+        { title: 'Privacidade', url: `${root}privacidade/` },
+      ],
+    },
+  ];
+
   return (
     <footer className="bg-marinho px-5 py-16 text-white sm:px-10">
       <div className="mx-auto max-w-7xl">
         <Logo />
-        <nav aria-label="Rodapé" className="mt-3 flex flex-wrap gap-x-7">
-          <a className="link" href={root}>Início</a>
-          <a className="link" href={`${root}descobrir/`}>Quiz</a>
-          {RESOURCES.map(({ path, title }) => <a key={path} className="link" href={root + path}>{title}</a>)}
-          <a className="link" href={`${root}privacidade/`}>Privacidade</a>
-          <a className="link" href="https://github.com/helenavalanera/stematch">Código no GitHub</a>
-        </nav>
-        <h2 className="mt-10 text-xl">Imagens e fontes das histórias</h2>
-        <ul className="mt-3 grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
-          {TIMELINE.map((circle) => (
-            <li key={circle.id}>
-              <p className="font-semibold">{circle.name}</p>
-              <p className="text-base">{circle.photoCredit}</p>
-              {circle.sources.map((source) => (
-                <a key={source.url} href={source.url} className="link flex text-base font-normal">{source.label}</a>
-              ))}
-            </li>
+        <nav aria-label="Rodapé" className="mt-8 grid max-w-3xl grid-cols-2 gap-x-6 sm:gap-x-16">
+          {columns.map((column) => (
+            <div key={column.title}>
+              <h2 className="text-xl sm:text-2xl">{column.title}</h2>
+              <ul className="mt-3">
+                {column.links.map(({ title, url }) => (
+                  <li key={url}><a className="link py-1.5 text-base leading-snug font-normal" href={url}>{title}</a></li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
-        <p className="mt-10 max-w-[44rem] text-base">As imagens foram recortadas e receberam tons de rosa e azul-marinho.</p>
+        </nav>
       </div>
     </footer>
   );

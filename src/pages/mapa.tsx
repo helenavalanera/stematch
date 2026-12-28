@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { BrazilMap, StateSelect } from '../components/BrazilMap.tsx';
+import { EventCalendar } from '../components/EventCalendar.tsx';
 import { ExternalLink } from '../components/ExternalLink.tsx';
-import { Explore } from '../components/Explore.tsx';
 import { Footer } from '../components/Footer.tsx';
 import { JoinInvite } from '../components/JoinInvite.tsx';
 import { PageHeader } from '../components/PageHeader.tsx';
-import { EVENTS, INITIATIVES, INITIATIVE_KINDS, ONLINE, STATES, type State } from '../data/initiatives.ts';
+import { INITIATIVES, INITIATIVE_KINDS, ONLINE, STATES, type State } from '../data/initiatives.ts';
 import { NETWORKS } from '../data/networks.ts';
 import { renderPage } from '../lib/renderPage.tsx';
 
@@ -32,7 +32,7 @@ function InitiativeMap() {
   return (
     <>
       <PageHeader title="Tem gente perto de você">
-        <p className="mt-6 max-w-[36rem] text-xl">Use esta página para não começar sozinha: toque no seu estado e veja grupos, clubes de ciências e projetos. Mais abaixo, o que é gratuito e on-line, os eventos do ano e as redes de outros países.</p>
+        <p className="mt-6 max-w-[36rem] text-xl">Começar sozinha é mais difícil. Toque no seu estado e veja quem já se reúne por perto. Mais abaixo, o que dá para fazer de casa e um calendário para se programar.</p>
       </PageHeader>
       <main>
         <section className="mx-auto grid max-w-7xl items-start gap-x-16 gap-y-10 px-5 py-14 sm:px-10 sm:py-20 lg:grid-cols-2">
@@ -78,11 +78,12 @@ function InitiativeMap() {
             <h2 className="text-[clamp(2.25rem,5vw,4rem)]">De qualquer lugar e de graça</h2>
             <ul className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
               {ONLINE.map((item) => (
-                <li key={item.name}>
+                <li key={item.name} className={item.date && 'border-b-2 border-rosa pb-10 md:col-span-2 lg:col-span-3'}>
                   <p className="font-semibold text-rosa">{item.audience}</p>
-                  <h3 className="mt-1 text-2xl">{item.name}</h3>
-                  <p className="mt-2">{item.description}</p>
-                  <p className="mt-2 font-semibold">{item.when}</p>
+                  {item.date && <p className="mt-2 font-display text-[clamp(2.5rem,7vw,5.5rem)] leading-none font-extrabold text-rosa">{item.date}</p>}
+                  <h3 className={item.date ? 'mt-4 text-3xl sm:text-4xl' : 'mt-1 text-2xl'}>{item.name}</h3>
+                  <p className="mt-2 max-w-[40rem]">{item.description}</p>
+                  <p className={item.date ? 'mt-2 text-base italic' : 'mt-2 font-semibold'}>{item.note}</p>
                   <ExternalLink href={item.url}>{`Abrir ${item.name}`}</ExternalLink>
                 </li>
               ))}
@@ -92,17 +93,8 @@ function InitiativeMap() {
 
         <section className="mx-auto max-w-7xl px-5 py-14 sm:px-10 sm:py-20">
           <h2 className="text-[clamp(2.25rem,5vw,4rem)]">Eventos para pôr na agenda</h2>
-          <p className="mt-4 max-w-[36rem]">Use as datas de 2026 para saber a época. Confirme no site antes de se programar.</p>
-          <ul className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
-            {EVENTS.map((event) => (
-              <li key={event.name}>
-                <h3 className="text-2xl">{event.name}</h3>
-                <p className="mt-2">{event.description}</p>
-                <p className="mt-2 font-semibold">{event.when}</p>
-                <ExternalLink href={event.url}>{`Abrir ${event.name}`}</ExternalLink>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-4 max-w-[36rem]">Passe os meses para ver prazos de inscrição e eventos. Quando a data de 2027 ainda não saiu, mostramos a da última edição.</p>
+          <EventCalendar />
 
           <h2 className="mt-20 text-[clamp(2.25rem,5vw,4rem)]">Redes de outros países</h2>
           <p className="mt-4 max-w-[36rem]">Os sites estão em inglês. Algumas atendem só o próprio país: veja antes se aceitam participantes do Brasil.</p>
@@ -120,7 +112,6 @@ function InitiativeMap() {
           </div>
         </section>
         <JoinInvite>Com o cadastro, você também conhece mulheres da sua área que vivem o mesmo momento.</JoinInvite>
-        <Explore current="mapa/" />
       </main>
       <Footer root="../" />
     </>

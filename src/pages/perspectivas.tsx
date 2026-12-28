@@ -1,4 +1,3 @@
-import { Explore } from '../components/Explore.tsx';
 import { ExternalLink } from '../components/ExternalLink.tsx';
 import { Footer } from '../components/Footer.tsx';
 import { JoinInvite } from '../components/JoinInvite.tsx';
@@ -17,7 +16,7 @@ const H2 = 'max-w-[18ch] text-[clamp(2.25rem,5vw,4.5rem)] font-extrabold';
 renderPage(
   <>
     <PageHeader title="Perspectivas profissionais">
-      <p className="mt-6 max-w-[38rem] text-xl">Use esta página para decidir com os pés no chão: onde há mais trabalho em STEM, quantas mulheres já estão lá e quanto elas ganham.</p>
+      <p className="mt-6 max-w-[38rem] text-xl">Onde há mais trabalho em STEM, quantas mulheres já estão lá e quanto elas ganham. Leve estes números para a sua próxima entrevista.</p>
     </PageHeader>
     <main>
       <section className="bg-white px-5 py-16 sm:px-10 sm:py-24">
@@ -85,7 +84,6 @@ renderPage(
 
       <News />
       <JoinInvite>Com o cadastro, você vê primeiro as vagas da sua área e recebe buscas prontas para a sua cidade.</JoinInvite>
-      <Explore current="perspectivas/" />
     </main>
     <Footer root="../" />
   </>,
