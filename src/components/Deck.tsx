@@ -32,10 +32,12 @@ export function Deck({ answers, tiedCircles, onChoose, onAnswer, onUndo, onSeeRe
       <nav aria-label="Principal" className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-2 sm:px-10 sm:py-4">
         <span className="font-display text-2xl font-bold">STEMatch</span>
         <div className="flex gap-x-7 text-base">
-          <a href="#comunidades" className="link hidden sm:flex">Comunidades</a>
+          <a href="#comunidades" className="link hidden md:flex">Comunidades</a>
           <a href="./carreiras/" className="link hidden sm:flex">Carreiras</a>
-          <a href="./mulheres/" className="link hidden sm:flex">Mulheres</a>
-          <a href="./pitch/" className="link">Pitch</a>
+          <a href="./mapa/" className="link">Mapa</a>
+          <a href="./dicionario/" className={isAccountEnabled ? 'link hidden sm:flex' : 'link'}>Dicionário</a>
+          <a href="./mulheres/" className="link hidden md:flex">Mulheres</a>
+          <a href="./pitch/" className="link hidden sm:flex">Pitch</a>
           {isAccountEnabled && <a href="./perfil/" className="link">Meu perfil</a>}
         </div>
       </nav>
@@ -44,7 +46,7 @@ export function Deck({ answers, tiedCircles, onChoose, onAnswer, onUndo, onSeeRe
         <div className="text-center lg:text-left">
           <h1 className="text-[clamp(2.25rem,6.6vw,6.25rem)] leading-[0.95] font-extrabold">E se você já fizer parte?</h1>
           <p className="mx-auto mt-3 max-w-[32rem] lg:mx-0 lg:mt-7 lg:text-xl">
-            Descubra a área que já combina com você. Arraste para a direita o que já fez e para a esquerda o que não fez.
+            Exatas, biológicas, computação ou engenharia? Um quiz de 12 cards sobre o que você já fez mostra por onde começar.
           </p>
           <div className="mt-9 hidden items-center gap-5 lg:flex">
             <div className="flex">
@@ -114,7 +116,7 @@ export function Deck({ answers, tiedCircles, onChoose, onAnswer, onUndo, onSeeRe
             {index > 0 ? (
               <button type="button" className="link" onClick={onUndo}>Voltar um card</button>
             ) : (
-              <p>Sem nota e sem resposta certa.</p>
+              <p>Arraste ou toque. Não há resposta certa.</p>
             )}
           </div>
         </div>

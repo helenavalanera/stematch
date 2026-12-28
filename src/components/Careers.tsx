@@ -27,7 +27,10 @@ export function Careers({ circleId }: { circleId: CircleId }) {
             </details>
           ))}
         </div>
-        <a href="./carreiras/" className="link mt-6">Ver os 12 cargos</a>
+        <p className="mt-6 flex flex-wrap gap-x-7">
+          <a href="./carreiras/" className="link">Ver os 12 cargos</a>
+          <a href="./dicionario/" className="link">Travou em uma palavra? Abra o dicionário</a>
+        </p>
       </div>
     </section>
   );

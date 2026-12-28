@@ -9,6 +9,8 @@ export function Footer({ root }: { root: './' | '../' | '../../' }) {
         <nav aria-label="Rodapé" className="mt-3 flex flex-wrap gap-x-7">
           <a className="link" href={root}>Início</a>
           <a className="link" href={`${root}carreiras/`}>12 carreiras</a>
+          <a className="link" href={`${root}mapa/`}>Mapa de grupos e eventos</a>
+          <a className="link" href={`${root}dicionario/`}>Dicionário</a>
           <a className="link" href={`${root}mulheres/`}>200 mulheres</a>
           <a className="link" href={`${root}pitch/`}>Pitch do projeto</a>
           <a className="link" href={`${root}privacidade/`}>Privacidade</a>

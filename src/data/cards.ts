@@ -82,4 +82,35 @@ export const CARDS: Card[] = [
     interest: 'Documentários',
     bridge: 'Observar o mundo e perguntar por quê é o ponto de partida da ciência.',
   },
+  {
+    circleId: 'ada',
+    theme: 'Rotina',
+    statement: 'Já mexi nas configurações de um aparelho até ele ficar do meu jeito.',
+    interest: 'Inventar o meu jeito',
+    bridge: 'Testar, ver o que muda e tentar de novo é como se aprende computação.',
+  },
+  {
+    circleId: 'katherine',
+    theme: 'Rotina',
+    statement: 'Já comparei preços ou gastos até achar a melhor opção.',
+    interest: 'Conferir números',
+    bridge: 'Comparar opções com números é a rotina de quem trabalha com exatas.',
+  },
+  {
+    circleId: 'enedina',
+    theme: 'Hobby',
+    statement: 'Já olhei para uma ponte ou um brinquedo e quis saber como funciona.',
+    interest: 'Reformas e bastidores',
+    bridge: 'Querer saber como as coisas ficam de pé é o começo da engenharia.',
+  },
+  {
+    circleId: 'bertha',
+    theme: 'Hobby',
+    statement: 'Já cuidei de uma planta ou de um bicho e notei o que fazia bem a ele.',
+    interest: 'Pesquisar a fundo',
+    bridge: 'Observar um ser vivo e anotar o que muda é o começo da biologia.',
+  },
 ];
+
+/** Cada interesse aparece uma vez só, mesmo quando dois cards falam dele. */
+export const INTERESTS = [...new Set(CARDS.map((card) => card.interest))];

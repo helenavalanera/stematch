@@ -47,9 +47,10 @@ function Pitch() {
         </Block>
 
         <Block title="A solução">
-          <p>O STEMatch começa pelo que ela já fez: 8 cards sobre hobbies, séries e rotina, com só duas respostas, "Já fiz" e "Não fiz".</p>
+          <p>O STEMatch é um quiz que começa pelo que ela já fez: 12 cards sobre hobbies, séries e rotina, com só duas respostas, "Já fiz" e "Não fiz". No fim, ela vê sua afinidade com exatas, biológicas, computação e engenharia.</p>
           <p>Cada resposta desenha um pedaço de um círculo. Quando ele se fecha, ela descobre o que combina com ela, quem já faz isso, quanto ganha e onde entrar.</p>
           <p>Aparecem uma destas mulheres (Ada Lovelace, Bertha Lutz, Enedina Marques ou Katherine Johnson), outras seis de uma lista de 200, três trabalhos inesperados com faixa salarial e as comunidades da área.</p>
+          <p>Um mapa reúne grupos, clubes de ciências e projetos por estado, e um dicionário explica 30 termos técnicos com exemplos do dia a dia.</p>
           {isAccountEnabled && <p>Depois de entrar, ela diz em que momento está. O portal mostra vagas, freelas, bolsas e estudo fora, e apresenta mulheres do mesmo círculo que vivem o mesmo momento. O contato só aparece quando as duas querem.</p>}
           <p>Não é teste vocacional: não há nota e, se houver empate, quem escolhe é ela.</p>
         </Block>

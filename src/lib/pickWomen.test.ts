@@ -5,11 +5,11 @@ import { WOMEN } from '../data/women.ts';
 import { circleOf, matchesPreference, pickWomen } from './pickWomen.ts';
 
 const CIRCLES: CircleId[] = ['ada', 'bertha', 'enedina', 'katherine'];
-const answers: Answer[] = ['yes', 'no', 'yes', 'no', 'yes', 'no', 'no', 'yes'];
+const answers: Answer[] = ['yes', 'no', 'yes', 'no', 'yes', 'no', 'no', 'yes', 'no', 'yes', 'no', 'no'];
 const names = (women: { name: string }[]) => women.map((woman) => woman.name);
 
 test('em qualquer combinação, o grupo é variado e do círculo dela', () => {
-  for (let code = 0; code < 2 ** 8; code++) {
+  for (let code = 0; code < 2 ** CARDS.length; code += 5) {
     const combination = CARDS.map((_, index): Answer => ((code >> index) % 2 ? 'yes' : 'no'));
     for (const id of CIRCLES) {
       const picked = pickWomen(WOMEN, id, combination);

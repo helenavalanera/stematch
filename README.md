@@ -12,10 +12,10 @@ STEM parece um lugar distante, feito só de programadores, gênios da matemátic
 
 O STEMatch começa pelo que ela já vive:
 
-1. **Cards:** 8 situações do cotidiano, com duas respostas: "Já fiz" ou "Não fiz". Cada resposta desenha um pedaço de um círculo. Se duas áreas empatam, ela escolhe entre elas.
-2. **Resultado:** o círculo dela, com uma das quatro principais (Ada Lovelace, Bertha Lutz, Enedina Marques ou Katherine Johnson) e seis outras mulheres de uma lista de 200, em lugares e momentos de carreira diferentes.
+1. **Cards:** quiz com 12 situações do cotidiano, três por área, e duas respostas: "Já fiz" ou "Não fiz". Cada resposta desenha um pedaço de um círculo. Se duas áreas empatam, ela escolhe entre elas.
+2. **Resultado:** a afinidade com exatas, biológicas, computação e engenharia. Aparece o círculo dela, com uma das quatro principais (Ada Lovelace, Bertha Lutz, Enedina Marques ou Katherine Johnson) e seis outras mulheres de uma lista de 200, em lugares e momentos de carreira diferentes.
 3. **Trabalhos:** três cargos por área, por um ângulo inesperado. Ao tocar em um, aparecem o que ela faz, como começar e a faixa salarial com fonte. Cada cargo também tem página própria, em `/carreiras/`.
-4. **Comunidades:** links reais, com indicação de idioma.
+4. **Comunidades:** links reais, com indicação de idioma. O mapa (`/mapa/`) reúne grupos, clubes de ciências e projetos por estado, e o que é gratuito e on-line. O dicionário (`/dicionario/`) explica 30 termos técnicos.
 5. **Portal (com conta):** vagas, freelas, bolsas, estudo fora e cursos escolhidos por círculo e momento, além de buscas de vaga prontas.
 6. **Segundo match:** mulheres do mesmo círculo, começando por quem vive o mesmo momento e sente o mesmo. O LinkedIn só aparece quando as duas querem conversar.
 
@@ -82,6 +82,8 @@ Para criar um cargo, inclua-o em `careers.ts` e copie uma pasta de `carreiras/`,
 | 200 mulheres de referência | `src/data/women.ts` |
 | Cargos e salários | `src/data/careers.ts` |
 | Comunidades | `src/data/communities.ts` |
+| Mapa e iniciativas on-line | `src/data/initiatives.ts` |
+| Dicionário | `src/data/terms.ts` |
 | Vagas, freelas, bolsas e cursos (somem após o prazo) | `src/data/opportunities.ts` |
 | Opções de momento e sentimento | `src/data/profileOptions.ts` e `supabase/schema.sql` |
 | Notícias | `src/data/news.ts` |

@@ -11,7 +11,7 @@ export default defineConfig({
     rollupOptions: {
       input: [
         'index.html',
-        ...['carreiras', 'mulheres', 'perfil', 'pitch', 'privacidade'].map((page) => `${page}/index.html`),
+        ...['carreiras', 'dicionario', 'mapa', 'mulheres', 'perfil', 'pitch', 'privacidade'].map((page) => `${page}/index.html`),
         ...CAREERS.map(({ id }) => `carreiras/${id}/index.html`),
       ],
     },

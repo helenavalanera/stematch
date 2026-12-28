@@ -16,6 +16,8 @@ export function Communities({ selected, onSelect }: CommunitiesProps) {
         <h2 className="max-w-[14ch] text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold">Tem gente esperando por você</h2>
         <p className="mt-5 max-w-[36rem] text-xl">Comunidades reais, separadas por área. Escolha uma e dê um passo pequeno.</p>
 
+        <a href="./mapa/" className="button mt-7">Ver o mapa por estado</a>
+
         <div role="group" aria-label="Escolher área" className="mt-9 flex flex-wrap gap-3">
           {TIMELINE.map((circle) => {
             const isSelected = circle.id === selected;

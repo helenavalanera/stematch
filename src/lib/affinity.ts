@@ -1,5 +1,6 @@
 import type { Kind } from '../data/opportunities.ts';
 import type { Feeling, Moment } from '../data/profileOptions.ts';
+import { simplify } from './text.ts';
 
 /** A parte do perfil usada para comparar duas pessoas. */
 export interface AffinityProfile {
@@ -19,8 +20,6 @@ export interface Affinity {
   /** Momento e sentimento pesam mais do que gostos. */
   score: number;
 }
-
-const simplify = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
 
 /** O segundo match: as duas já são do mesmo círculo; aqui vemos o que mais têm em comum. */
 export function compareProfiles(me: AffinityProfile, other: AffinityProfile): Affinity {

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CARDS, type Answer } from '../data/cards.ts';
-import { findCircle, findCircles } from './match.ts';
+import { CARDS_PER_CIRCLE, countByCircle, findCircle, findCircles } from './match.ts';
 
 const answerAll = (answer: Answer) => CARDS.map(() => answer);
 const onlyBertha = CARDS.map((card): Answer => (card.circleId === 'bertha' ? 'yes' : 'no'));
@@ -26,8 +26,12 @@ test('sem nenhum "Já fiz" ou antes do último card, não há círculo', () => {
   assert.equal(findCircle(answerAll('yes').slice(1), 'ada'), null);
 });
 
-test('cada círculo tem dois cards', () => {
+test('conta os "Já fiz" de cada área', () => {
+  assert.deepEqual(countByCircle(onlyBertha), { ada: 0, bertha: CARDS_PER_CIRCLE, enedina: 0, katherine: 0 });
+});
+
+test('todas as áreas têm três cards', () => {
   for (const id of ['ada', 'bertha', 'enedina', 'katherine']) {
-    assert.equal(CARDS.filter((card) => card.circleId === id).length, 2);
+    assert.equal(CARDS.filter((card) => card.circleId === id).length, 3);
   }
 });

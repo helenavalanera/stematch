@@ -3,7 +3,9 @@ import type { Ref } from 'react';
 import type { Answer, CircleId } from '../data/cards.ts';
 import { CIRCLES } from '../data/circles.ts';
 import { WOMEN } from '../data/women.ts';
+import { findCircles } from '../lib/match.ts';
 import { pickWomen } from '../lib/pickWomen.ts';
+import { Affinity } from './Affinity.tsx';
 
 interface ResultProps {
   answers: Answer[];
@@ -18,19 +20,21 @@ export function Result({ answers, circleId, headingRef, onRestart }: ResultProps
   const circle = circleId && CIRCLES[circleId];
   // Uma das quatro principais e as duas primeiras do grupo que aparece logo abaixo.
   const names = circle ? [circle, ...pickWomen(WOMEN, circle.id, answers, { amount: 2 })].map(({ name }) => name) : [];
+  const isTie = findCircles(answers).length > 1;
 
   return (
     <section id="resultado" className="overflow-hidden bg-marinho px-5 py-16 text-white sm:px-10 sm:py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2 ref={headingRef} tabIndex={-1} className="text-[clamp(2.25rem,4.4vw,4rem)] font-extrabold">
-            {circle ? `Você se parece com ${nameList.format(names)}.` : 'Nenhum card pareceu com você. E tudo bem.'}
+            {circle ? `${isTie ? 'Você escolheu começar por' : 'Sua maior afinidade é com'} ${circle.area.toLowerCase()}.` : 'Nenhum card pareceu com você. E tudo bem.'}
           </h2>
           <p className="mt-6 max-w-[34rem] text-xl">
             {circle
-              ? `O que você já fez conversa com ${circle.area.toLowerCase()}. ${circle.firstName} abriu esse caminho, e muitas outras seguem nele hoje.`
-              : 'Oito cards não resumem ninguém. Dê uma olhada nas carreiras e veja se alguma desperta curiosidade.'}
+              ? `Você se parece com ${nameList.format(names)}. É um ponto de partida, não um diagnóstico: as outras áreas continuam abertas.`
+              : 'Doze cards não resumem ninguém. Dê uma olhada nas carreiras e veja se alguma desperta curiosidade.'}
           </p>
+          {circle && <Affinity answers={answers} />}
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
             {circle
               ? <a href="#cargos" className="button button-light">Ver trabalhos para mim</a>

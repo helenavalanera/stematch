@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { CARDS, type CircleId } from '../data/cards.ts';
+import { CARDS, INTERESTS, type CircleId } from '../data/cards.ts';
 import { TIMELINE } from '../data/circles.ts';
 import { KINDS, type Kind } from '../data/opportunities.ts';
 import { FEELINGS, MOMENTS, type Feeling, type Moment } from '../data/profileOptions.ts';
@@ -90,7 +90,7 @@ export function ProfileForm({ userId, suggestedName, profile, onSaved, onCancel 
       <fieldset>
         <legend className="font-semibold">Seus interesses</legend>
         <div className="mt-2 flex flex-wrap gap-2.5">
-          {CARDS.map(({ interest }) => (
+          {INTERESTS.map((interest) => (
             <Chip key={interest} name="interests" value={interest} defaultChecked={suggestedInterests.includes(interest)}>
               {interest}
             </Chip>
