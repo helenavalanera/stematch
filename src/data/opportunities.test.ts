@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { todayInBrasilia } from '../lib/dates.ts';
 import type { CircleId } from './cards.ts';
 import { CAREERS, careersOf } from './careers.ts';
-import { INITIATIVES, ONLINE } from './initiatives.ts';
+import { EVENTS, INITIATIVES, ONLINE, STATES } from './initiatives.ts';
 import { KINDS, OPPORTUNITIES, openOpportunities, type Kind } from './opportunities.ts';
 import { TERMS } from './terms.ts';
 
@@ -50,13 +50,20 @@ test('cada cargo tem a própria página, com o título certo', () => {
   }
 });
 
+test('todo estado tem iniciativa, e nenhuma se repete', () => {
+  const covered = new Set(INITIATIVES.map((item) => item.uf));
+  assert.deepEqual(Object.keys(STATES).filter((uf) => !covered.has(uf as never)), []);
+  const names = INITIATIVES.map((item) => `${item.uf} ${item.name}`);
+  assert.equal(new Set(names).size, names.length);
+});
+
 test('o dia vira à meia-noite de Brasília', () => {
   assert.equal(todayInBrasilia(new Date('2027-01-13T02:59:00Z')), '2027-01-12');
   assert.equal(todayInBrasilia(new Date('2027-01-13T03:00:00Z')), '2027-01-13');
 });
 
 test('os links do mapa são seguros, e o dicionário tem 100 palavras, sem repetir', () => {
-  assert.ok([...INITIATIVES, ...ONLINE].every((item) => item.url.startsWith('https://')));
+  assert.ok([...INITIATIVES, ...ONLINE, ...EVENTS].every((item) => item.url.startsWith('https://')));
   assert.equal(new Set(TERMS.map((term) => term.name)).size, 100);
   assert.equal(TERMS[0].name, 'ChatGPT');
 });

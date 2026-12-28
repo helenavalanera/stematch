@@ -1,3 +1,5 @@
+import { PARTNERS, PARTNERS_URL } from './partners.ts';
+
 export const STATES = {
   AC: 'Acre', AL: 'Alagoas', AM: 'Amazonas', AP: 'Amapá', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal',
   ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão', MG: 'Minas Gerais', MS: 'Mato Grosso do Sul',
@@ -11,7 +13,7 @@ export type State = keyof typeof STATES;
 export const INITIATIVE_KINDS = {
   group: 'Grupo de mulheres',
   club: 'Clube de ciências',
-  project: 'Projeto de universidade',
+  project: 'Projeto para meninas e mulheres',
 };
 
 export interface Initiative {
@@ -26,7 +28,7 @@ const PYLADIES = 'Encontros para mulheres aprenderem Python e análise de dados,
 const R_LADIES = 'Encontros de estatística e dados. A lista de grupos está em inglês.';
 
 /** Conferido em 28/12/2026 nas listas oficiais das redes e nos sites dos projetos. */
-export const INITIATIVES: Initiative[] = [
+const GROUPS: Initiative[] = [
   { uf: 'PA', kind: 'group', name: 'PyLadies Belém', description: PYLADIES, url: 'https://instagram.com/pyladiesbelem' },
   { uf: 'MG', kind: 'group', name: 'PyLadies Belo Horizonte', description: PYLADIES, url: 'https://www.instagram.com/pyladiesbh/' },
   { uf: 'SC', kind: 'group', name: 'PyLadies Blumenau', description: PYLADIES, url: 'https://www.instagram.com/pyladies_blumenau/' },
@@ -86,6 +88,18 @@ export const INITIATIVES: Initiative[] = [
   { uf: 'MG', kind: 'project', name: 'Meninas Digitais UFJF', description: 'Oficinas de computação para meninas, em Juiz de Fora.', url: 'https://www2.ufjf.br/noticias/2023/03/23/por-mais-meninas-no-mundo-digital/' },
 ];
 
+const PROJECTS: Initiative[] = (Object.keys(PARTNERS) as State[]).flatMap((uf) =>
+  PARTNERS[uf]!.map(([name, host, page]) => ({
+    uf,
+    kind: 'project' as const,
+    name,
+    description: `${host}. Parceiro do programa Meninas Digitais, da Sociedade Brasileira de Computação.`,
+    url: `${PARTNERS_URL}${page}/`,
+  })),
+);
+
+export const INITIATIVES = [...GROUPS, ...PROJECTS];
+
 export interface OnlineInitiative {
   name: string;
   audience: string;
@@ -102,4 +116,20 @@ export const ONLINE: OnlineInitiative[] = [
   { name: 'Olimpíada Feminina de Biologia', audience: 'Para meninas na escola', description: 'Prova on-line e gratuita, com minicurso.', when: 'Em 2026, as inscrições foram de 1º de junho a 25 de julho.', url: 'https://olimpiadafemininadebiologia.org/' },
   { name: 'Quimeninas', audience: 'Para meninas na escola', description: 'Olimpíada on-line de química, do 9º ano ao ensino médio, incluindo a EJA.', when: 'Ainda não encontramos a data de 2027.', url: 'https://obquimica.org/olimpiada' },
   { name: 'Technovation Girls', audience: 'De 8 a 18 anos', description: 'Equipes criam um aplicativo para resolver um problema da comunidade, com mentoria.', when: 'Uma edição por ano. Veja as regras da atual.', url: 'https://www.technovationbrasil.org/' },
+];
+
+export interface YearlyEvent {
+  name: string;
+  description: string;
+  /** Quando foi em 2026. As datas de 2027 ainda não saíram, salvo as fixas. */
+  when: string;
+  url: string;
+}
+
+export const EVENTS: YearlyEvent[] = [
+  { name: 'AWSome Women Community Summit', description: 'Encontro de mulheres que trabalham com computação em nuvem.', when: 'Em 2026, foi em 14 de março, no Recife.', url: 'https://agenda-tech-brasil-site.js.org/' },
+  { name: 'Dia Internacional das Mulheres na Engenharia', description: 'Data mundial, com eventos e histórias de engenheiras.', when: 'Todo ano, em 23 de junho.', url: 'https://www.inwed.org.uk/' },
+  { name: 'Mulher Tech Sim Senhor', description: 'Encontro sobre mulheres na tecnologia.', when: 'Em 2026, foi em 1º de agosto, em João Pessoa.', url: 'https://agenda-tech-brasil-site.js.org/' },
+  { name: 'STEM Women Congress Brasil', description: 'Congresso sobre mulheres em STEM, com edições em 2025 e 2026.', when: 'Em 2026, foi em São Paulo.', url: 'https://www.globalstemwomen.org/pt-br/brazil-chapter' },
+  { name: 'Python Brasil', description: 'Conferência aberta a todas as pessoas que usam ou querem aprender Python.', when: 'Em 2026, começou em 14 de outubro, em Florianópolis.', url: 'https://2026.pythonbrasil.org.br/' },
 ];

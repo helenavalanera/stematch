@@ -1,0 +1,56 @@
+type Network = [name: string, url: string];
+
+/** Redes de outros países, com o site no ar em 28/12/2026. */
+export const NETWORKS: Record<string, Network[]> = {
+  'STEM em geral': [
+    ['500 Women Scientists', 'https://500womenscientists.org/'],
+    ['Association for Women in Science', 'https://awis.org/'],
+    ['INWES', 'https://www.inwes.org/'],
+    ['OWSD', 'https://owsd.net/'],
+    ['WISE', 'https://wise.theiet.org/'],
+    ['STEM Women', 'https://www.stemwomen.com/'],
+    ['Earth Science Women’s Network', 'https://eswnonline.org/'],
+    ['Soapbox Science', 'https://soapboxscience.org/'],
+  ],
+  Engenharia: [
+    ['Society of Women Engineers', 'https://swe.org/'],
+    ['Women’s Engineering Society', 'https://www.wes.org.uk/'],
+    ['IEEE Women in Engineering', 'https://wie.ieee.org/'],
+    ['Women in Robotics', 'https://www.womeninrobotics.org/'],
+    ['Women in Aerospace', 'https://www.womeninaerospace.org/'],
+    ['Women in Nuclear', 'https://win-global.org/'],
+  ],
+  'Tecnologia e programação': [
+    ['AnitaB.org', 'https://anitab.org/'],
+    ['ACM-W', 'https://women.acm.org/'],
+    ['Black Girls Code', 'https://www.wearebgc.org/'],
+    ['Code First Girls', 'https://codefirstgirls.com/'],
+    ['Django Girls', 'https://djangogirls.org/en/'],
+    ['Girl Develop It', 'https://girldevelopit.com/'],
+    ['Girl Geek Dinners', 'https://girlgeekdinners.com/'],
+    ['Girls Who Code', 'https://girlswhocode.com/'],
+    ['PyLadies', 'https://pyladies.com/'],
+    ['Rewriting the Code', 'https://rewritingthecode.org/'],
+    ['She Code Africa', 'https://shecodeafrica.org/'],
+    ['SheCanCode', 'https://shecancode.io/'],
+    ['Tech Ladies', 'https://www.hiretechladies.com/'],
+    ['Women in Product', 'https://womenpm.org/'],
+    ['Women in Tech Global', 'https://women-in-tech.org/'],
+    ['Women Techmakers', 'https://www.technovation.org/women-techmakers'],
+  ],
+  'Dados, IA e segurança': [
+    ['R-Ladies', 'https://rladies.org/'],
+    ['Women in AI', 'https://www.womeninai.co/'],
+    ['Women in Big Data', 'https://www.womeninbigdata.org/'],
+    ['Women in Computer Vision', 'https://sites.google.com/view/wicv/home'],
+    ['Women in Cybersecurity', 'https://www.wicys.org/'],
+    ['Women in Data', 'https://www.womenindata.org/'],
+    ['Women in Data Science', 'https://www.widsworldwide.org/'],
+    ['Women in Machine Learning', 'https://www.wiml.org/'],
+  ],
+  Matemática: [
+    ['Association for Women in Mathematics', 'https://awm-math.org/'],
+    ['European Women in Mathematics', 'https://www.europeanwomeninmaths.org/'],
+    ['WomenDoMath', 'https://www.womendomath.org/'],
+  ],
+};

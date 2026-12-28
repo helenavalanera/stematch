@@ -18,7 +18,7 @@ O site abre com o pitch, na página inicial. De lá, ela vai para o quiz, em `/d
 4. **Outras comunidades:** links reais, com indicação de idioma.
 5. **Explore:** seis páginas, cada uma com a sua função:
    - `/vagas/`: vagas, freelas, bolsas, estudo fora e cursos, que somem depois do prazo.
-   - `/mapa/`: grupos, clubes de ciências e projetos por estado, e o que é gratuito e on-line.
+   - `/mapa/`: grupos, clubes de ciências e projetos por estado, o que é gratuito e on-line, eventos do ano e redes de outros países.
    - `/perspectivas/`: mapa de calor do mercado e salário das mulheres por área, com microdados do IBGE.
    - `/carreiras/`: três cargos por área, com o que ela faz, como começar e quanto ganha.
    - `/dicionario/`: 100 termos técnicos com exemplos do dia a dia, dos mais procurados aos menos.
@@ -91,7 +91,9 @@ Para criar um cargo, inclua-o em `careers.ts` e copie uma pasta de `carreiras/`,
 | 200 mulheres de referência | `src/data/women.ts` |
 | Cargos e salários | `src/data/careers.ts` |
 | Comunidades | `src/data/communities.ts` |
-| Mapa e iniciativas on-line | `src/data/initiatives.ts` |
+| Mapa, iniciativas on-line e eventos | `src/data/initiatives.ts` |
+| Projetos parceiros do Meninas Digitais (SBC) | `src/data/partners.ts` |
+| Redes de outros países | `src/data/networks.ts` |
 | Dicionário | `src/data/terms.ts`; a ordem vem de `src/data/termViews.json`, gerado por `dados/termos.py` |
 | Vagas, freelas, bolsas e cursos (somem após o prazo) | `src/data/opportunities.ts` |
 | Opções de momento e sentimento | `src/data/profileOptions.ts` e `supabase/schema.sql` |
