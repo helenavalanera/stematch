@@ -14,10 +14,10 @@ const YOUTUBE_ID = '';
 const { womenShare, womenPay, menPay } = MARKET.brazil;
 
 const JOURNEY = [
-  { title: 'Ela se reconhece', text: 'Um quiz de 12 cards sobre hobbies, séries e rotina, com só duas respostas: "Já fiz" e "Não fiz".' },
-  { title: 'Ela se encontra', text: 'O resultado mostra a afinidade com computação, biológicas, engenharia e exatas, e mulheres reais da mesma área.' },
-  { title: 'Ela se junta', text: `Do resultado, ela vai para a comunidade: vagas da área${isAccountEnabled ? ', mulheres no mesmo momento' : ''} e grupos que já existem.` },
-  { title: 'Ela decide', text: 'Um mapa de calor mostra onde há trabalho e quanto ganham as mulheres, com dados do IBGE.' },
+  { title: '12 cenas do dia a dia', text: 'Comparar gastos, pesquisar por horas, consertar algo em casa. Para cada card, só duas respostas: "Já fiz" e "Não fiz".' },
+  { title: 'O nome técnico do que você já faz', text: 'O resultado mostra quanto disso é computação, biológicas, engenharia ou exatas, e apresenta mulheres que trabalham na área.' },
+  { title: 'Vaga, prazo e gente da área', text: `Dali, dá para se candidatar a uma vaga${isAccountEnabled ? ', conversar com quem está no mesmo momento' : ''} e achar um grupo no seu estado.` },
+  { title: 'Salário na mesa antes da escolha', text: 'Um mapa mostra onde há trabalho e quanto ganham as mulheres em cada área, com dados do IBGE.' },
 ];
 
 function Block({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
@@ -89,7 +89,7 @@ function Pitch() {
 
         <section className="bg-white px-5 py-16 sm:px-10 sm:py-24">
           <div className="mx-auto max-w-7xl">
-            <h2 className="max-w-[16ch] text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold">Da curiosidade à comunidade</h2>
+            <h2 className="max-w-[16ch] text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold">Da planilha de casa à vaga aberta</h2>
             <ol className="mt-12 grid gap-x-16 md:grid-cols-2">
               {JOURNEY.map(({ title, text }, index) => (
                 <li key={title} className="grid grid-cols-[3.5rem_1fr] border-t-2 border-marinho py-8">
@@ -101,7 +101,7 @@ function Pitch() {
                 </li>
               ))}
             </ol>
-            <p className="mt-6 max-w-[42rem]">Não é teste vocacional: não há nota e, se houver empate, quem escolhe é ela.</p>
+            <p className="mt-6 max-w-[42rem]">Não é teste vocacional: não há nota e, se houver empate, quem escolhe é você.</p>
           </div>
         </section>
 

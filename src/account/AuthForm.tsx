@@ -57,7 +57,7 @@ export function AuthForm() {
   };
 
   return (
-    <form key={mode} onSubmit={submit} className="max-w-[30rem] space-y-5">
+    <form key={mode} onSubmit={submit} className="mx-auto max-w-[30rem] space-y-5">
       <h2 className="text-4xl">{COPY[mode].title}</h2>
       {mode !== 'forgot' && PROVIDERS.filter(({ id }) => LOGIN_PROVIDERS.includes(id)).map(({ id, label }) => (
         <button key={id} type="button" className="button button-light w-full" onClick={() => signInWith(id)}>{label}</button>
