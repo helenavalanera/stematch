@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { todayInBrasilia } from '../lib/dates.ts';
 import type { CircleId } from './cards.ts';
 import { CAREERS, careersOf } from './careers.ts';
-import { INITIATIVES, MAP_ROWS, ONLINE, STATES } from './initiatives.ts';
+import { INITIATIVES, ONLINE } from './initiatives.ts';
 import { KINDS, OPPORTUNITIES, openOpportunities, type Kind } from './opportunities.ts';
 import { TERMS } from './terms.ts';
 
@@ -55,8 +55,7 @@ test('o dia vira à meia-noite de Brasília', () => {
   assert.equal(todayInBrasilia(new Date('2027-01-13T03:00:00Z')), '2027-01-13');
 });
 
-test('o mapa tem os 27 estados, e o dicionário não repete palavras', () => {
-  assert.deepEqual(MAP_ROWS.flat().filter((cell) => cell !== '..').sort(), Object.keys(STATES).sort());
+test('os links do mapa são seguros, e o dicionário não repete palavras', () => {
   assert.ok([...INITIATIVES, ...ONLINE].every((item) => item.url.startsWith('https://')));
   assert.equal(new Set(TERMS.map((term) => term.name)).size, 30);
 });

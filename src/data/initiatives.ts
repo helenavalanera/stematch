@@ -8,18 +8,6 @@ export const STATES = {
 
 export type State = keyof typeof STATES;
 
-/** Desenho do mapa: cada linha é uma fileira, e os pontos são espaços vazios. */
-export const MAP_ROWS = [
-  '.. .. RR AP .. .. ..',
-  '.. AM PA MA CE RN ..',
-  'AC RO MT TO PI PB ..',
-  '.. .. GO DF BA PE ..',
-  '.. .. MS MG ES SE AL',
-  '.. .. PR SP RJ .. ..',
-  '.. .. SC .. .. .. ..',
-  '.. .. RS .. .. .. ..',
-].map((row) => row.split(' '));
-
 export const INITIATIVE_KINDS = {
   group: 'Grupo de mulheres',
   club: 'Clube de ciências',

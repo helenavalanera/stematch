@@ -1,10 +1,11 @@
 import { useState } from 'react';
+import { BrazilMap, StateSelect } from '../components/BrazilMap.tsx';
 import { ExternalLink } from '../components/ExternalLink.tsx';
 import { Explore } from '../components/Explore.tsx';
 import { Footer } from '../components/Footer.tsx';
 import { JoinInvite } from '../components/JoinInvite.tsx';
 import { PageHeader } from '../components/PageHeader.tsx';
-import { INITIATIVES, INITIATIVE_KINDS, MAP_ROWS, ONLINE, STATES, type State } from '../data/initiatives.ts';
+import { INITIATIVES, INITIATIVE_KINDS, ONLINE, STATES, type State } from '../data/initiatives.ts';
 import { renderPage } from '../lib/renderPage.tsx';
 
 const inState = (uf: State) => INITIATIVES.filter((item) => item.uf === uf);
@@ -26,20 +27,20 @@ function InitiativeMap() {
       <main>
         <section className="mx-auto grid max-w-7xl items-start gap-x-16 gap-y-10 px-5 py-14 sm:px-10 sm:py-20 lg:grid-cols-2">
           <div>
-            <div role="group" aria-label="Escolher estado" className="grid max-w-[34rem] grid-cols-7 gap-1.5 sm:gap-2">
-              {MAP_ROWS.flat().map((cell, index) =>
-                cell === '..' ? (
-                  <span key={index} aria-hidden="true" />
-                ) : (
-                  <StateButton key={cell} uf={cell as State} isSelected={cell === selected} onSelect={setSelected} />
-                ),
-              )}
-            </div>
-            <p className="mt-5 text-base">Contorno tracejado: ainda não encontramos uma iniciativa.</p>
+            <BrazilMap
+              selected={selected}
+              onSelect={setSelected}
+              label="Mapa do Brasil com as iniciativas. Use a lista desta página para escolher o estado."
+              colorOf={(uf) => (uf === selected ? 'var(--color-marinho)' : inState(uf).length > 0 ? 'var(--color-rosa)' : 'white')}
+              hintOf={countText}
+              border="var(--color-marinho)"
+            />
+            <p className="mt-5 text-base">Toque em um estado. Em rosa, onde já encontramos iniciativas. Em branco, onde ainda não.</p>
           </div>
 
           <div>
-            <div role="status">
+            <StateSelect selected={selected} onSelect={setSelected} />
+            <div role="status" className="mt-8">
               <h2 className="text-[clamp(2.25rem,5vw,4rem)] leading-none">{STATES[selected]}</h2>
               <p className="sr-only">{countText(selected)}</p>
             </div>
@@ -84,29 +85,6 @@ function InitiativeMap() {
       </main>
       <Footer root="../" />
     </>
-  );
-}
-
-interface StateButtonProps {
-  uf: State;
-  isSelected: boolean;
-  onSelect: (uf: State) => void;
-}
-
-function StateButton({ uf, isSelected, onSelect }: StateButtonProps) {
-  const hasInitiative = inState(uf).length > 0;
-  const style = isSelected ? 'bg-marinho text-white' : hasInitiative ? 'bg-rosa' : 'border-dashed bg-transparent';
-
-  return (
-    <button
-      type="button"
-      aria-pressed={isSelected}
-      aria-label={`${uf}, ${STATES[uf]}: ${countText(uf)}`}
-      onClick={() => onSelect(uf)}
-      className={`aspect-square rounded-xl border-2 border-marinho font-display text-lg font-bold transition-colors sm:text-2xl ${style}`}
-    >
-      {uf}
-    </button>
   );
 }
 
