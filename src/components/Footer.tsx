@@ -1,18 +1,17 @@
 import { TIMELINE } from '../data/circles.ts';
+import { RESOURCES } from '../data/resources.ts';
+import { Logo } from './Logo.tsx';
+import type { Root } from './SiteNav.tsx';
 
-/** `root` é o caminho até o início do site: "./" na página inicial, "../" ou "../../" nas demais. */
-export function Footer({ root }: { root: './' | '../' | '../../' }) {
+export function Footer({ root }: { root: Root }) {
   return (
     <footer className="bg-marinho px-5 py-16 text-white sm:px-10">
       <div className="mx-auto max-w-7xl">
-        <p className="font-display text-3xl font-bold">STEMatch</p>
+        <Logo />
         <nav aria-label="Rodapé" className="mt-3 flex flex-wrap gap-x-7">
           <a className="link" href={root}>Início</a>
-          <a className="link" href={`${root}carreiras/`}>12 carreiras</a>
-          <a className="link" href={`${root}mapa/`}>Mapa de grupos e eventos</a>
-          <a className="link" href={`${root}dicionario/`}>Dicionário</a>
-          <a className="link" href={`${root}mulheres/`}>200 mulheres</a>
-          <a className="link" href={`${root}pitch/`}>Pitch do projeto</a>
+          <a className="link" href={`${root}descobrir/`}>Quiz</a>
+          {RESOURCES.map(({ path, title }) => <a key={path} className="link" href={root + path}>{title}</a>)}
           <a className="link" href={`${root}privacidade/`}>Privacidade</a>
           <a className="link" href="https://github.com/helenavalanera/stematch">Código no GitHub</a>
         </nav>

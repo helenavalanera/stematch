@@ -10,20 +10,27 @@ STEM parece um lugar distante, feito só de programadores, gênios da matemátic
 
 ## A solução
 
-O STEMatch começa pelo que ela já vive:
+O site abre com o pitch, na página inicial. De lá, ela vai para o quiz, em `/descobrir/`, e segue esta jornada:
 
 1. **Cards:** quiz com 12 situações do cotidiano, três por área, e duas respostas: "Já fiz" ou "Não fiz". Cada resposta desenha um pedaço de um círculo. Se duas áreas empatam, ela escolhe entre elas.
 2. **Resultado:** a afinidade com exatas, biológicas, computação e engenharia. Aparece o círculo dela, com uma das quatro principais (Ada Lovelace, Bertha Lutz, Enedina Marques ou Katherine Johnson) e seis outras mulheres de uma lista de 200, em lugares e momentos de carreira diferentes.
-3. **Trabalhos:** três cargos por área, por um ângulo inesperado. Ao tocar em um, aparecem o que ela faz, como começar e a faixa salarial com fonte. Cada cargo também tem página própria, em `/carreiras/`.
-4. **Comunidades:** links reais, com indicação de idioma. O mapa (`/mapa/`) reúne grupos, clubes de ciências e projetos por estado, e o que é gratuito e on-line. O dicionário (`/dicionario/`) explica 30 termos técnicos.
-5. **Portal (com conta):** vagas, freelas, bolsas, estudo fora e cursos escolhidos por círculo e momento, além de buscas de vaga prontas.
-6. **Segundo match:** mulheres do mesmo círculo, começando por quem vive o mesmo momento e sente o mesmo. O LinkedIn só aparece quando as duas querem conversar.
+3. **Nossa comunidade:** o convite para o cadastro e as primeiras vagas da área dela.
+4. **Outras comunidades:** links reais, com indicação de idioma.
+5. **Explore:** seis páginas, cada uma com a sua função:
+   - `/vagas/`: vagas, freelas, bolsas, estudo fora e cursos, que somem depois do prazo.
+   - `/mapa/`: grupos, clubes de ciências e projetos por estado, e o que é gratuito e on-line.
+   - `/perspectivas/`: mapa de calor do mercado e faixa salarial de mulheres e homens, com microdados do IBGE.
+   - `/carreiras/`: três cargos por área, com o que ela faz, como começar e quanto ganha.
+   - `/dicionario/`: 30 termos técnicos com exemplos do dia a dia.
+   - `/mulheres/`: 200 mulheres de referência.
+6. **Portal (com conta):** vagas, freelas, bolsas, estudo fora e cursos escolhidos por círculo e momento, além de buscas de vaga prontas.
+7. **Segundo match:** mulheres do mesmo círculo, começando por quem vive o mesmo momento e sente o mesmo. O LinkedIn só aparece quando as duas querem conversar.
 
 Não é teste vocacional: não há nota nem promessa de talento.
 
 ## Tecnologias
 
-React, TypeScript, Vite, Tailwind CSS e Motion. Contas e perfis usam Supabase (autenticação e Postgres). O site é estático e fica na HostGator.
+React, TypeScript, Vite, Tailwind CSS e Motion. Contas e perfis usam Supabase (autenticação e Postgres). O site é estático e fica na HostGator. Os números do mercado são calculados em Python (`dados/mercado.py`); veja [como refazer a conta](dados/LEIA-ME.md).
 
 ## Como rodar
 
@@ -34,7 +41,7 @@ npm install
 npm run dev
 ```
 
-Sem configurar o Supabase, tudo funciona, menos o cadastro, que fica escondido. Nesse caso, as oportunidades aparecem na página inicial.
+Sem configurar o Supabase, tudo funciona, menos o cadastro, que fica escondido. Nesse caso, os convites para o cadastro levam ao quiz.
 
 | Comando | O que faz |
 |---|---|
@@ -50,9 +57,11 @@ Sem configurar o Supabase, tudo funciona, menos o cadastro, que fica escondido. 
 4. Em **Authentication**, mantenha a confirmação de e-mail ligada, defina senha mínima de 8 caracteres e configure um **SMTP próprio**. O envio padrão do Supabase só atende a equipe do projeto.
 5. Copie `.env.example` para `.env` e preencha a URL e a chave **pública**. A chave secreta nunca entra aqui.
 6. Opcional: para entrar com Google ou LinkedIn, ative **Google** e **LinkedIn (OIDC)** em **Authentication > Providers** e preencha `VITE_LOGIN_PROVIDERS=google,linkedin_oidc` no `.env`. Sem isso, os botões não aparecem.
-7. Rode `npm run build` de novo e publique.
+7. No GitHub, em **Settings > Secrets and variables > Actions > Variables**, crie `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` e, se for o caso, `VITE_LOGIN_PROVIDERS`. O deploy automático usa esses valores.
 
 ## Como publicar na HostGator
+
+Todo push na `main` testa, constrói e publica o site (`.github/workflows/deploy.yml`). Para publicar à mão:
 
 1. Rode `npm run build`.
 2. No cPanel, abra o **Gerenciador de Arquivos** e entre em `public_html` (ou na pasta do domínio).
@@ -86,6 +95,8 @@ Para criar um cargo, inclua-o em `careers.ts` e copie uma pasta de `carreiras/`,
 | Dicionário | `src/data/terms.ts` |
 | Vagas, freelas, bolsas e cursos (somem após o prazo) | `src/data/opportunities.ts` |
 | Opções de momento e sentimento | `src/data/profileOptions.ts` e `supabase/schema.sql` |
+| Mercado e salários por sexo | `src/data/market.json`, gerado por `dados/mercado.py` |
+| Páginas do menu e de "Explore" | `src/data/resources.ts` |
 | Notícias | `src/data/news.ts` |
 | Vídeo do pitch | `src/pages/pitch.tsx` |
 

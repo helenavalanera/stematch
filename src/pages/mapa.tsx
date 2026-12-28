@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { ExternalLink } from '../components/ExternalLink.tsx';
+import { Explore } from '../components/Explore.tsx';
 import { Footer } from '../components/Footer.tsx';
+import { JoinInvite } from '../components/JoinInvite.tsx';
 import { PageHeader } from '../components/PageHeader.tsx';
 import { INITIATIVES, INITIATIVE_KINDS, MAP_ROWS, ONLINE, STATES, type State } from '../data/initiatives.ts';
 import { renderPage } from '../lib/renderPage.tsx';
@@ -19,7 +21,7 @@ function InitiativeMap() {
   return (
     <>
       <PageHeader title="Tem gente perto de você">
-        <p className="mt-6 max-w-[36rem] text-xl">Toque no seu estado para ver grupos, clubes de ciências e projetos de universidades.</p>
+        <p className="mt-6 max-w-[36rem] text-xl">Use esta página para não começar sozinha: toque no seu estado e veja grupos, clubes de ciências e projetos de universidades. Mais abaixo, o que é gratuito e on-line.</p>
       </PageHeader>
       <main>
         <section className="mx-auto grid max-w-7xl items-start gap-x-16 gap-y-10 px-5 py-14 sm:px-10 sm:py-20 lg:grid-cols-2">
@@ -77,6 +79,8 @@ function InitiativeMap() {
             </ul>
           </div>
         </section>
+        <JoinInvite>Com o cadastro, você também conhece mulheres da sua área que vivem o mesmo momento.</JoinInvite>
+        <Explore current="mapa/" />
       </main>
       <Footer root="../" />
     </>

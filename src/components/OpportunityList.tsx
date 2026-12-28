@@ -8,12 +8,14 @@ interface OpportunityListProps {
   kind: Kind;
   circleIds: CircleId[];
   moment?: Moment;
+  /** Quantas mostrar. Sem isso, mostra todas. */
+  amount?: number;
 }
 
-export function OpportunityList({ kind, circleIds, moment }: OpportunityListProps) {
+export function OpportunityList({ kind, circleIds, moment, amount }: OpportunityListProps) {
   return (
     <ul className="mt-6 grid gap-x-12 gap-y-9 md:grid-cols-2 lg:grid-cols-3">
-      {openOpportunities(kind, { circleIds, moment }).map((item) => (
+      {openOpportunities(kind, { circleIds, moment }).slice(0, amount).map((item) => (
         <li key={item.organization + item.title}>
           {suitsMoment(item, moment) && <p className="mb-1 font-semibold text-rosa">Para o seu momento</p>}
           <p className="font-display text-2xl leading-tight font-bold">{item.title}, {item.organization}</p>

@@ -1,13 +1,11 @@
 import { motion, useReducedMotion } from 'motion/react';
-import { useEffect, useRef, useState } from 'react';
-import { Careers } from './components/Careers.tsx';
+import { useRef, useState } from 'react';
 import { Communities } from './components/Communities.tsx';
 import { Deck } from './components/Deck.tsx';
+import { Explore } from './components/Explore.tsx';
 import { Footer } from './components/Footer.tsx';
-import { News } from './components/News.tsx';
-import { Portal } from './components/Portal.tsx';
+import { OurCommunity } from './components/OurCommunity.tsx';
 import { Result } from './components/Result.tsx';
-import { Stories } from './components/Stories.tsx';
 import { WomenLikeYou } from './components/WomenLikeYou.tsx';
 import { CARDS, type Answer, type CircleId } from './data/cards.ts';
 import { findCircle, findCircles } from './lib/match.ts';
@@ -25,11 +23,6 @@ export default function App() {
   const resultHeading = useRef<HTMLHeadingElement>(null);
 
   const selectedArea = chosenArea ?? (isResultOpen ? circleId : null) ?? 'ada';
-
-  // Links com # antes do React montar a página não encontram a seção.
-  useEffect(() => {
-    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
-  }, []);
 
   const answer = (value: Answer) =>
     setStored((current) =>
@@ -75,18 +68,16 @@ export default function App() {
           onSeeResult={openResult}
         />
         {isResultOpen && <Result answers={answers} circleId={circleId} headingRef={resultHeading} onRestart={restart} />}
-        {isResultOpen && circleId && (
+        {isResultOpen && circleId && <WomenLikeYou circleId={circleId} answers={answers} />}
+        {isResultOpen && (
           <>
-            <WomenLikeYou circleId={circleId} answers={answers} />
-            <Careers circleId={circleId} />
+            <OurCommunity circleId={circleId ?? selectedArea} />
+            <Communities selected={selectedArea} onSelect={setChosenArea} />
           </>
         )}
-        <Communities selected={selectedArea} onSelect={setChosenArea} />
-        <Portal circleId={selectedArea} />
-        <Stories />
-        <News />
+        <Explore />
       </main>
-      <Footer root="./" />
+      <Footer root="../" />
 
       {/* O azul-marinho do resultado toma a tela em círculo antes de mostrar a seção. */}
       {isRevealing && (

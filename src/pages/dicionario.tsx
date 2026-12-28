@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { AreaFilter } from '../components/AreaFilter.tsx';
+import { Explore } from '../components/Explore.tsx';
 import { Footer } from '../components/Footer.tsx';
+import { JoinInvite } from '../components/JoinInvite.tsx';
 import { PageHeader } from '../components/PageHeader.tsx';
 import { SearchField } from '../components/SearchField.tsx';
 import type { CircleId } from '../data/cards.ts';
@@ -23,9 +25,10 @@ function Dictionary() {
   return (
     <>
       <PageHeader title="Dicionário descomplicado">
-        <p className="mt-6 max-w-[36rem] text-xl">Palavras que assustam na vaga ou na aula, com um exemplo do dia a dia.</p>
+        <p className="mt-6 max-w-[36rem] text-xl">Use esta página quando uma palavra travar a leitura de uma vaga ou de uma aula. Cada uma tem um exemplo do dia a dia.</p>
       </PageHeader>
-      <main className="mx-auto max-w-7xl px-5 py-14 sm:px-10 sm:py-20">
+      <main>
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:px-10 sm:py-20">
         <div className="max-w-[32rem]"><SearchField label="Buscar uma palavra" value={search} onChange={setSearch} /></div>
         <AreaFilter selected={circleIds} onChange={setCircleIds} />
         <p role="status" className="mt-8 font-semibold">{found.length === 1 ? '1 palavra' : `${found.length} palavras`}</p>
@@ -45,6 +48,9 @@ function Dictionary() {
             </div>
           ))}
         </dl>
+      </div>
+        <JoinInvite>Com o cadastro, você vê vagas da sua área já sabendo o que as palavras querem dizer.</JoinInvite>
+        <Explore current="dicionario/" />
       </main>
       <Footer root="../" />
     </>

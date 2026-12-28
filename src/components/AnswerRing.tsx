@@ -16,7 +16,7 @@ function arcPath(index: number) {
   return `M ${point(index * SLICE + GAP / 2)} A ${RADIUS} ${RADIUS} 0 0 1 ${point((index + 1) * SLICE - GAP / 2)}`;
 }
 
-/** Cada resposta desenha um arco. Com as 8, o círculo se fecha. */
+/** Cada resposta desenha um arco. Com todas, o círculo se fecha. */
 export function AnswerRing({ answers }: { answers: Answer[] }) {
   return (
     <svg viewBox="0 0 100 100" className="absolute inset-0 overflow-visible" aria-hidden="true">

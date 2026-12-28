@@ -25,7 +25,13 @@ jobs:
 
       - run: npm ci
       - run: npm test
+      # Com estas variáveis vazias, o site é publicado sem o cadastro.
+      # Preencha em Settings > Secrets and variables > Actions > Variables.
       - run: npm run build
+        env:
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_LOGIN_PROVIDERS: ${{ vars.VITE_LOGIN_PROVIDERS }}
 
       - name: Enviar dist/ por FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

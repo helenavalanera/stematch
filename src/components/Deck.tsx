@@ -2,8 +2,8 @@ import { AnimatePresence } from 'motion/react';
 import { useState } from 'react';
 import { ANSWERS, CARDS, TIEBREAK, type Answer, type CircleId } from '../data/cards.ts';
 import { TIMELINE } from '../data/circles.ts';
-import { isAccountEnabled } from '../lib/config.ts';
 import { AnswerRing, ARC_WIDTH } from './AnswerRing.tsx';
+import { SiteNav } from './SiteNav.tsx';
 import { SwipeCard } from './SwipeCard.tsx';
 
 interface DeckProps {
@@ -29,18 +29,7 @@ export function Deck({ answers, tiedCircles, onChoose, onAnswer, onUndo, onSeeRe
 
   return (
     <section id="cards" className="overflow-hidden bg-rosa">
-      <nav aria-label="Principal" className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-2 sm:px-10 sm:py-4">
-        <span className="font-display text-2xl font-bold">STEMatch</span>
-        <div className="flex gap-x-7 text-base">
-          <a href="#comunidades" className="link hidden md:flex">Comunidades</a>
-          <a href="./carreiras/" className="link hidden sm:flex">Carreiras</a>
-          <a href="./mapa/" className="link">Mapa</a>
-          <a href="./dicionario/" className={isAccountEnabled ? 'link hidden sm:flex' : 'link'}>Dicionário</a>
-          <a href="./mulheres/" className="link hidden md:flex">Mulheres</a>
-          <a href="./pitch/" className="link hidden sm:flex">Pitch</a>
-          {isAccountEnabled && <a href="./perfil/" className="link">Meu perfil</a>}
-        </div>
-      </nav>
+      <div className="px-5 pt-2 pb-2 sm:px-10 sm:pt-3"><SiteNav root="../" /></div>
 
       <div className="mx-auto grid max-w-7xl items-center gap-x-12 gap-y-5 px-5 pb-6 sm:px-10 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[1fr_1.05fr] lg:pb-8">
         <div className="text-center lg:text-left">

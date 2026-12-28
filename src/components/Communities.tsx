@@ -13,10 +13,10 @@ export function Communities({ selected, onSelect }: CommunitiesProps) {
   return (
     <section id="comunidades" className="bg-rosa-claro px-5 py-20 sm:px-10 sm:py-28">
       <div className="mx-auto max-w-7xl">
-        <h2 className="max-w-[14ch] text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold">Tem gente esperando por você</h2>
-        <p className="mt-5 max-w-[36rem] text-xl">Comunidades reais, separadas por área. Escolha uma e dê um passo pequeno.</p>
+        <h2 className="max-w-[14ch] text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold">Outras comunidades para você</h2>
+        <p className="mt-5 max-w-[36rem] text-xl">Você pode fazer parte de mais de uma. Escolha a área e dê um passo pequeno.</p>
 
-        <a href="./mapa/" className="button mt-7">Ver o mapa por estado</a>
+        <a href="../mapa/" className="button mt-7">Ver o mapa por estado</a>
 
         <div role="group" aria-label="Escolher área" className="mt-9 flex flex-wrap gap-3">
           {TIMELINE.map((circle) => {
