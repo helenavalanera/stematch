@@ -96,3 +96,9 @@ select set_config('request.uid', '', false) \g /dev/null
 select check_that('sem login não lê perfis', is_refused($$select * from profiles$$));
 select check_that('sem login não lê contatos', is_refused($$select * from contacts$$));
 select check_that('sem login não exclui contas', is_refused($$select delete_my_account()$$));
+insert into suggestions (name, link, reason) values ('Maria Exemplo', 'https://example.com', 'Pesquisa sobre rios da região.');
+select check_that('sem login não lê sugestões', is_refused($$select * from suggestions$$));
+select check_that('sugestão precisa de link', is_refused($$insert into suggestions (name, link, reason) values ('Maria', 'javascript:alert(1)', 'Pesquisa sobre rios.')$$));
+
+set role authenticated;
+select check_that('com login também não lê sugestões', is_refused($$select * from suggestions$$));

@@ -6,7 +6,7 @@ interface WomenFilterProps {
   onChange: (value: Preference | undefined) => void;
 }
 
-/** Escolha de um lugar ou momento de carreira, usada no resultado e na página das 200. */
+/** Escolha de um lugar ou momento de carreira, usada no resultado e na página de mulheres. */
 export function WomenFilter({ value, onChange }: WomenFilterProps) {
   return (
     <label className="block font-semibold">

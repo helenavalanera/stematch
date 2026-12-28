@@ -1,49 +1,26 @@
-import type { PayComparison, PayRange } from '../data/market.ts';
+import { PAY_SCALE, type PayRange } from '../data/market.ts';
 import { formatMoney } from '../lib/money.ts';
 
-/** O fim da régua, em reais. */
-const SCALE = 16000;
 const TICKS = [0, 5000, 10000, 15000];
-const position = (value: number) => `${(100 * value) / SCALE}%`;
+const position = (value: number) => `${(100 * value) / PAY_SCALE}%`;
 
-/** Faixa salarial de mulheres e homens na mesma régua. O traço marca a mediana. */
-export function PayChart({ pay }: { pay: PayComparison }) {
+/** Faixa salarial das mulheres. A régua é a mesma em todos os gráficos, e o traço marca a mediana. */
+export function PayChart({ pay }: { pay: PayRange }) {
   return (
     <div>
-      <p className="font-display text-xl font-semibold">
-        {pay.isClear ? `Elas ganham ${Math.abs(pay.gap)}% ${pay.gap > 0 ? 'a menos' : 'a mais'}` : 'Sem diferença clara entre elas e eles'}
-      </p>
-      <dl className="mt-4 space-y-4">
-        <PayRow label="Mulheres" range={pay.women} barStyle="bg-rosa" middleStyle="bg-marinho" />
-        <PayRow label="Homens" range={pay.men} barStyle="bg-marinho" middleStyle="bg-white" />
-      </dl>
-      <div aria-hidden="true" className="relative mt-2 h-6 border-t-2 border-marinho/30 text-sm">
-        {TICKS.map((tick) => (
-          <span key={tick} className={`absolute top-1 whitespace-nowrap ${tick > 0 ? '-translate-x-1/2' : ''}`} style={{ left: position(tick) }}>{tick / 1000}{tick > 0 && ' mil'}</span>
-        ))}
+      <p className="font-display text-2xl leading-tight font-bold">Uma em cada quatro ganha {formatMoney(pay.high)} ou mais</p>
+      <p className="mt-2">Metade ganha a partir de <strong>{formatMoney(pay.middle)}</strong>. A faixa começa em {formatMoney(pay.low)}.</p>
+      <div aria-hidden="true" className="mr-5 mt-4">
+        <div className="relative h-9">
+          <span className="absolute inset-y-0 rounded-lg border-2 border-marinho bg-rosa" style={{ left: position(pay.low), width: position(pay.high - pay.low) }} />
+          <span className="absolute inset-y-0 w-1.5 -translate-x-1/2 bg-marinho" style={{ left: position(pay.middle) }} />
+        </div>
+        <div className="relative mt-2 h-7 border-t-2 border-marinho/30 text-sm">
+          {TICKS.map((tick) => (
+            <span key={tick} className={`absolute top-1 whitespace-nowrap ${tick > 0 ? '-translate-x-1/2' : ''}`} style={{ left: position(tick) }}>{tick / 1000}{tick > 0 && ' mil'}</span>
+          ))}
+        </div>
       </div>
-    </div>
-  );
-}
-
-interface PayRowProps {
-  label: string;
-  range: PayRange;
-  barStyle: string;
-  middleStyle: string;
-}
-
-function PayRow({ label, range, barStyle, middleStyle }: PayRowProps) {
-  return (
-    <div>
-      <dt className="font-semibold">{label}</dt>
-      <dd>
-        <span className="block text-base">De {formatMoney(range.low)} a {formatMoney(range.high)}. Metade ganha até <strong>{formatMoney(range.middle)}</strong>.</span>
-        <span aria-hidden="true" className="relative mt-1.5 block h-6">
-          <span className={`absolute inset-y-0 rounded-md border-2 border-marinho ${barStyle}`} style={{ left: position(range.low), width: position(range.high - range.low) }} />
-          <span className={`absolute inset-y-0.5 w-1 -translate-x-1/2 ${middleStyle}`} style={{ left: position(range.middle) }} />
-        </span>
-      </dd>
     </div>
   );
 }

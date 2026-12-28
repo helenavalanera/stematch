@@ -1,12 +1,13 @@
 import { Explore } from '../components/Explore.tsx';
 import { Footer } from '../components/Footer.tsx';
 import { PageHeader } from '../components/PageHeader.tsx';
+import { isAccountEnabled } from '../lib/config.ts';
 import { renderPage } from '../lib/renderPage.tsx';
 
 renderPage(
   <>
     <PageHeader title="Privacidade">
-      <p className="mt-6 text-xl">Atualizada em 24 de dezembro de 2026.</p>
+      <p className="mt-6 text-xl">Atualizada em 28 de dezembro de 2026.</p>
     </PageHeader>
     <main>
       <div className="mx-auto max-w-[46rem] space-y-5 px-5 py-14 sm:py-20 [&_h2]:pt-7 [&_h2]:text-3xl [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6">
@@ -14,6 +15,9 @@ renderPage(
 
       <h2>Sem conta</h2>
       <p>Suas respostas aos cards ficam só no seu navegador. O STEMatch não usa cookies de publicidade nem ferramentas de rastreamento.</p>
+
+      <h2>Quando você sugere uma mulher</h2>
+      <p>Guardamos o nome, o link público e o motivo que você escreveu, sem registrar quem enviou. Só a pessoa responsável pelo projeto lê. Sugira apenas figuras públicas.{!isAccountEnabled && ' Enquanto o cadastro não abre, a sugestão vai para a página do projeto no GitHub, que é pública e mostra a sua conta de lá.'}</p>
 
       <h2>Com conta</h2>
       <p>Com o seu consentimento, guardamos:</p>

@@ -9,40 +9,31 @@ export interface PayRange {
   high: number;
 }
 
-export interface PayComparison {
-  women: PayRange;
-  men: PayRange;
-  /** Quanto a mediana delas fica abaixo da deles, em %. */
-  gap: number;
-  /** Falso quando a diferença cabe na margem de erro da pesquisa. */
-  isClear: boolean;
-}
-
 interface Market {
-  workers: number;
+  /** Quantas mulheres trabalham na área. */
+  women: number;
   /** De cada cem pessoas, quantas são mulheres. */
   womenShare: number;
-  /** Cargos que costumam pedir faculdade. Vazio quando houve poucas entrevistas. */
-  higherPay: PayComparison | null;
+  /** Salário delas em cargos que costumam pedir faculdade. Vazio quando houve poucas entrevistas. */
+  womenPay: PayRange | null;
 }
 
 interface Growth {
-  /** Variação do número de pessoas trabalhando em um ano, em %. */
+  /** Variação do número de mulheres trabalhando em um ano, em %. */
   growth: number;
   growthMargin: number;
 }
 
-interface Density {
-  /** De cada mil pessoas trabalhando, quantas estão em STEM. */
-  density: number;
-}
-
 /** Gerado por dados/mercado.py com os microdados do IBGE. Não edite o JSON à mão. */
 export const MARKET = data as {
-  brazil: Market & Growth & Density & { technicalPay: PayComparison };
-  areas: Record<CircleId, Market & Growth>;
-  states: Record<State, Market & Density & { shape: string }>;
+  brazil: Market & Growth & { womenPay: PayRange; womenTechnicalPay: PayRange; menPay: PayRange };
+  areas: Record<CircleId, Market & Growth & { womenPay: PayRange }>;
+  /** `density`: de cada mil pessoas trabalhando, quantas estão em STEM. `shape`: contorno no mapa. */
+  states: Record<State, Market & { density: number; shape: string }>;
 };
+
+/** O fim da régua dos gráficos de salário, em reais. */
+export const PAY_SCALE = 15000;
 
 /** Do menos aquecido ao mais aquecido. `from` é o menor valor de cada cor. */
 export const HEAT = [
@@ -56,6 +47,7 @@ export const HEAT = [
 export const heatOf = (density: number) => HEAT.filter((step) => density >= step.from).at(-1)!;
 
 export function growthText({ growth, growthMargin }: Growth): string {
-  if (Math.abs(growth) <= growthMargin) return 'O número ficou estável em um ano, dentro da margem de erro';
-  return `${growth > 0 ? 'Cresceu' : 'Encolheu'} ${Math.abs(Math.round(growth))}% em um ano`;
+  if (growthMargin > 10) return 'A amostra é pequena demais para dizer se o número delas mudou em um ano';
+  if (Math.abs(growth) <= growthMargin) return 'O número delas ficou estável em um ano, dentro da margem de erro';
+  return `O número delas ${growth > 0 ? 'cresceu' : 'encolheu'} ${Math.abs(Math.round(growth))}% em um ano`;
 }

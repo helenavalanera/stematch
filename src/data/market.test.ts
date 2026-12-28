@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import { STATES } from './initiatives.ts';
-import { MARKET, growthText, heatOf } from './market.ts';
+import { MARKET, PAY_SCALE, growthText, heatOf } from './market.ts';
 import { RESOURCES } from './resources.ts';
 
 test('o mercado tem os 27 estados, com contorno', () => {
@@ -10,12 +10,11 @@ test('o mercado tem os 27 estados, com contorno', () => {
   assert.ok(Object.values(MARKET.states).every(({ shape }) => /^M.+Z$/.test(shape)));
 });
 
-test('toda faixa salarial está em ordem', () => {
+test('toda faixa salarial está em ordem e cabe na régua', () => {
   const { brazil, areas, states } = MARKET;
-  const pays = [brazil.technicalPay, ...[brazil, ...Object.values(areas), ...Object.values(states)].map(({ higherPay }) => higherPay)];
+  const pays = [brazil.womenTechnicalPay, brazil.menPay, ...[brazil, ...Object.values(areas), ...Object.values(states)].map(({ womenPay }) => womenPay)];
   for (const pay of pays) {
-    if (!pay) continue;
-    for (const { low, middle, high } of [pay.women, pay.men]) assert.ok(low < middle && middle < high);
+    if (pay) assert.ok(pay.low < pay.middle && pay.middle < pay.high && pay.high <= PAY_SCALE);
   }
 });
 
@@ -26,8 +25,9 @@ test('a cor muda no valor certo', () => {
 });
 
 test('só fala em crescimento quando ele passa da margem de erro', () => {
-  assert.equal(growthText({ growth: 7.2, growthMargin: 4.5 }), 'Cresceu 7% em um ano');
-  assert.match(growthText({ growth: -8.5, growthMargin: 17.3 }), /estável/);
+  assert.equal(growthText({ growth: 7.2, growthMargin: 4.5 }), 'O número delas cresceu 7% em um ano');
+  assert.match(growthText({ growth: 5, growthMargin: 6 }), /estável/);
+  assert.match(growthText({ growth: -31.6, growthMargin: 18.9 }), /pequena demais/);
 });
 
 test('todas as páginas do menu existem', () => {

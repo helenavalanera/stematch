@@ -1,4 +1,5 @@
 import type { CircleId } from './cards.ts';
+import views from './termViews.json' with { type: 'json' };
 
 export interface Term {
   name: string;
@@ -10,7 +11,7 @@ export interface Term {
 }
 
 /** Explicações nossas, simplificadas de propósito. */
-export const TERMS: Term[] = [
+const ALL: Term[] = [
   { name: 'Algoritmo', circleId: 'ada', meaning: 'Uma sequência de passos para chegar a um resultado.', example: 'Uma receita de bolo é um algoritmo. O que escolhe os vídeos que aparecem para você também.' },
   { name: 'API', circleId: 'ada', meaning: 'Um jeito combinado de um programa pedir algo a outro.', example: 'O app de entrega mostra um mapa que não é dele: ele pede o mapa a outro serviço.' },
   { name: 'Back-end', circleId: 'ada', meaning: 'A parte do site ou app que você não vê: guarda, calcula e confere.', example: 'Você toca em "comprar". Quem confere o estoque é o back-end.' },
@@ -20,6 +21,28 @@ export const TERMS: Term[] = [
   { name: 'Inteligência artificial (IA)', circleId: 'ada', meaning: 'Programas que fazem tarefas que costumam exigir raciocínio humano, como reconhecer imagens ou escrever. Muitos aprendem com exemplos, e podem errar.', example: 'O celular que agrupa as fotos da mesma pessoa.' },
   { name: 'Nuvem', circleId: 'ada', meaning: 'Computadores de outra empresa que você usa pela internet.', example: 'Suas fotos continuam lá mesmo se o celular quebrar.' },
   { name: 'UX', circleId: 'ada', meaning: 'Sigla em inglês para experiência de quem usa. É o trabalho de deixar algo fácil e agradável.', example: 'Achar o botão de cancelar sem precisar procurar.' },
+  { name: 'ChatGPT', circleId: 'ada', meaning: 'Um programa de inteligência artificial que conversa por escrito. Ele monta frases prováveis, então pode errar com muita segurança.', example: 'Pedir uma ideia de cardápio e conferir se os ingredientes fazem sentido.' },
+  { name: 'Aprendizado de máquina', circleId: 'ada', meaning: 'Ensinar o computador com muitos exemplos, em vez de escrever cada regra.', example: 'O e-mail que aprendeu a separar propaganda de mensagem de verdade.' },
+  { name: 'Software', circleId: 'ada', meaning: 'A parte do computador que não dá para tocar: os programas.', example: 'O aplicativo do banco é software. O celular onde ele roda, não.' },
+  { name: 'Hardware', circleId: 'ada', meaning: 'A parte do computador que dá para tocar.', example: 'A tela, o teclado e o carregador.' },
+  { name: 'Sistema operacional', circleId: 'ada', meaning: 'O programa principal, que faz os outros funcionarem no aparelho.', example: 'Android, iOS e Windows.' },
+  { name: 'Wi-Fi', circleId: 'ada', meaning: 'Internet sem fio em uma área pequena.', example: 'O sinal que fica fraco no quarto mais longe do aparelho.' },
+  { name: 'HTML', circleId: 'ada', meaning: 'A linguagem que monta a estrutura de uma página: título, texto, imagem e link.', example: 'É como a planta da casa, antes da pintura.' },
+  { name: 'JavaScript', circleId: 'ada', meaning: 'A linguagem que faz uma página reagir ao que você faz.', example: 'O card que se move quando você arrasta.' },
+  { name: 'Linguagem de programação', circleId: 'ada', meaning: 'Um conjunto de palavras e regras para dar instruções ao computador.', example: 'Como um idioma: existem vários, e cada um é mais usado em um lugar.' },
+  { name: 'GitHub', circleId: 'ada', meaning: 'Um site onde pessoas guardam programas, veem o histórico de mudanças e trabalham juntas.', example: 'Um documento compartilhado que lembra de todas as versões.' },
+  { name: 'Endereço IP', circleId: 'ada', meaning: 'O número que identifica um aparelho em uma rede.', example: 'Funciona como o endereço da entrega: sem ele, a página não sabe para onde ir.' },
+  { name: 'Metadados', circleId: 'ada', meaning: 'Informações sobre uma informação.', example: 'A foto é o dado. A data e o lugar em que você tirou são os metadados.' },
+  { name: 'Phishing', circleId: 'ada', meaning: 'Golpe que imita uma empresa ou pessoa para você entregar senha ou dinheiro.', example: 'A mensagem de "entrega retida" com um link estranho.' },
+  { name: 'Malware', circleId: 'ada', meaning: 'Programa feito para causar dano ou roubar informações.', example: 'O aplicativo falso que copia as senhas do celular.' },
+  { name: 'Blockchain', circleId: 'ada', meaning: 'Um registro compartilhado por muitos computadores, difícil de alterar depois de escrito.', example: 'Um caderno de contas com cópia na casa de todo mundo: rasurar um só não adianta.' },
+  { name: 'Internet das coisas', circleId: 'ada', meaning: 'Objetos comuns ligados à internet, que enviam dados ou recebem ordens.', example: 'A lâmpada que você apaga pelo celular.' },
+  { name: 'Chatbot', circleId: 'ada', meaning: 'Programa que responde mensagens no lugar de uma pessoa.', example: 'O atendimento que pede para você digitar 1, 2 ou 3.' },
+  { name: 'Realidade virtual', circleId: 'ada', meaning: 'Imagens e sons que fazem você se sentir em outro lugar, em geral com óculos especiais.', example: 'Visitar um museu de outro país sem sair da sala.' },
+  { name: 'Rede neural artificial', circleId: 'ada', meaning: 'Um jeito de o computador aprender com exemplos, inspirado de longe nas ligações do cérebro.', example: 'Está por trás do teclado que tenta adivinhar a próxima palavra.' },
+  { name: 'Deepfake', circleId: 'ada', meaning: 'Vídeo, foto ou voz falsa feita com inteligência artificial para parecer real.', example: 'O áudio com a voz de um parente pedindo dinheiro. Vale ligar para conferir.' },
+  { name: 'Servidor', circleId: 'ada', meaning: 'Computador que fica ligado para entregar páginas e arquivos a outros.', example: 'Como a cozinha de um restaurante: você pede da mesa, e o prato vem de lá.' },
+  { name: 'Scrum', circleId: 'ada', meaning: 'Um jeito de organizar projetos em etapas curtas, com conversas frequentes para ajustar o caminho.', example: 'Planejar a mudança de casa semana a semana, e não tudo de uma vez.' },
 
   { name: 'Amostra', circleId: 'katherine', meaning: 'Uma parte escolhida para representar o todo.', example: 'Provar uma colher para saber se a panela inteira precisa de sal.' },
   { name: 'Banco de dados', circleId: 'katherine', meaning: 'Informações guardadas de forma organizada, para achar rápido.', example: 'A agenda de contatos do celular.' },
@@ -29,6 +52,22 @@ export const TERMS: Term[] = [
   { name: 'Probabilidade', circleId: 'katherine', meaning: 'O quanto se espera que algo aconteça.', example: 'Com 70% de chance de chuva, vale levar o guarda-chuva.' },
   { name: 'Python', circleId: 'katherine', meaning: 'Uma linguagem para dar instruções ao computador, popular entre iniciantes e em análise de dados.', example: 'Com poucas linhas, dá para renomear centenas de arquivos.' },
   { name: 'SQL', circleId: 'katherine', meaning: 'Linguagem para fazer perguntas a um banco de dados.', example: '"Quais clientes compraram em dezembro?", escrito de um jeito que o computador entende.' },
+  { name: 'Estatística', circleId: 'katherine', meaning: 'A área que coleta, resume e interpreta dados.', example: 'Descobrir em que dia da semana a loja vende mais.' },
+  { name: 'Desvio padrão', circleId: 'katherine', meaning: 'Mostra o quanto os valores se espalham em torno da média.', example: 'Dois ônibus demoram em média 10 minutos. O que varia de 9 a 11 tem desvio menor do que o que varia de 2 a 18.' },
+  { name: 'Logaritmo', circleId: 'katherine', meaning: 'Responde quantas vezes é preciso multiplicar um número por ele mesmo para chegar a outro.', example: 'O logaritmo de 1.000 na base 10 é 3, porque 10 × 10 × 10 dá 1.000.' },
+  { name: 'Derivada', circleId: 'katherine', meaning: 'Mede a rapidez com que algo muda em um instante.', example: 'O velocímetro: ele mostra a velocidade de agora, não a média da viagem.' },
+  { name: 'Integral', circleId: 'katherine', meaning: 'Soma muitas partes pequenas para achar um total.', example: 'Saber quanta água caiu na caixa somando o que entrou a cada instante.' },
+  { name: 'Função', circleId: 'katherine', meaning: 'Uma regra que liga cada entrada a um único resultado.', example: 'O preço da corrida: para cada distância, um valor.' },
+  { name: 'Matriz', circleId: 'katherine', meaning: 'Números organizados em linhas e colunas.', example: 'A tabela de tamanhos e cores de uma loja de roupas.' },
+  { name: 'Regressão linear', circleId: 'katherine', meaning: 'Traçar a reta que melhor resume a relação entre duas medidas.', example: 'Estimar a conta de luz pelo número de dias quentes do mês.' },
+  { name: 'Correlação', circleId: 'katherine', meaning: 'Quando duas coisas variam juntas. Isso não prova que uma causa a outra.', example: 'Sorvete e ventilador vendem mais juntos. A causa é o calor.' },
+  { name: 'GPS', circleId: 'katherine', meaning: 'Sistema que usa satélites para descobrir onde você está.', example: 'O ponto azul no mapa do celular.' },
+  { name: 'Átomo', circleId: 'katherine', meaning: 'A menor parte de um elemento que ainda guarda as características dele.', example: 'Tudo o que você toca é feito de átomos, inclusive você.' },
+  { name: 'Tabela periódica', circleId: 'katherine', meaning: 'O quadro que organiza os elementos químicos por características parecidas.', example: 'Como uma despensa arrumada: quem está na mesma coluna costuma se comportar de um jeito parecido.' },
+  { name: 'Entropia', circleId: 'katherine', meaning: 'Mede de quantos jeitos as partes de algo podem se arrumar. Costuma ser explicada como desordem.', example: 'O perfume que se espalha pelo quarto e não volta sozinho para o frasco.' },
+  { name: 'Radioatividade', circleId: 'katherine', meaning: 'Energia ou partículas que alguns átomos soltam ao se transformar.', example: 'É usada em exames e tratamentos, com dose controlada.' },
+  { name: 'Nanotecnologia', circleId: 'katherine', meaning: 'Criar materiais mexendo em partes milhares de vezes mais finas que um fio de cabelo.', example: 'Tecidos que repelem água podem usar essa técnica.' },
+  { name: 'pH', circleId: 'katherine', meaning: 'Uma escala que mostra se algo é ácido ou básico.', example: 'O limão tem pH baixo. O sabão em barra, alto.' },
 
   { name: 'Automação', circleId: 'enedina', meaning: 'Fazer uma tarefa repetida acontecer sozinha.', example: 'A máquina de lavar que enxágua e centrifuga sem você por perto.' },
   { name: 'Eficiência energética', circleId: 'enedina', meaning: 'Fazer o mesmo gastando menos energia.', example: 'A etiqueta de A a G na geladeira.' },
@@ -36,6 +75,22 @@ export const TERMS: Term[] = [
   { name: 'Protótipo', circleId: 'enedina', meaning: 'Uma primeira versão feita para testar.', example: 'Costurar a peça em tecido barato antes de cortar o definitivo.' },
   { name: 'Robótica', circleId: 'enedina', meaning: 'Criar máquinas que percebem o que está em volta e agem.', example: 'O aspirador que desvia do sofá.' },
   { name: 'Sensor', circleId: 'enedina', meaning: 'Peça que percebe algo, como luz, calor ou movimento, e avisa o sistema.', example: 'A luz do corredor que acende quando você passa.' },
+  { name: 'Ergonomia', circleId: 'enedina', meaning: 'Adaptar objetos e tarefas ao corpo de quem usa.', example: 'Ajustar a cadeira para os pés tocarem o chão.' },
+  { name: 'Corrente elétrica', circleId: 'enedina', meaning: 'O movimento organizado de cargas elétricas por um caminho.', example: 'Parece a água que corre pelo cano.' },
+  { name: 'Tensão elétrica', circleId: 'enedina', meaning: 'O "empurrão" que faz a corrente elétrica andar. É medida em volts.', example: 'O 127 ou 220 escrito perto da tomada.' },
+  { name: 'Circuito integrado', circleId: 'enedina', meaning: 'Muitas peças eletrônicas minúsculas em uma única pastilha. É o famoso chip.', example: 'Está no cartão do banco, no controle remoto e na máquina de lavar.' },
+  { name: 'Semicondutor', circleId: 'enedina', meaning: 'Material que conduz eletricidade só em certas condições, o que permite controlá-la.', example: 'O silício, usado para fazer chips e painéis solares.' },
+  { name: 'Energia renovável', circleId: 'enedina', meaning: 'Energia de fontes que a natureza repõe.', example: 'Sol, vento e água.' },
+  { name: 'Energia solar', circleId: 'enedina', meaning: 'Energia que vem da luz e do calor do sol.', example: 'A placa no telhado que ajuda a baixar a conta de luz.' },
+  { name: 'Impressão 3D', circleId: 'enedina', meaning: 'Fabricar um objeto camada por camada, a partir de um desenho no computador.', example: 'Parece confeitar um bolo, uma camada sobre a outra.' },
+  { name: 'Arduino', circleId: 'enedina', meaning: 'Uma placa simples e programável para criar aparelhos que sentem e reagem.', example: 'Fazer um vaso avisar quando a terra está seca.' },
+  { name: 'Drone', circleId: 'enedina', meaning: 'Aeronave sem piloto a bordo, controlada a distância ou por programa.', example: 'O que filma a festa do alto ou acompanha uma plantação.' },
+  { name: 'Fibra óptica', circleId: 'enedina', meaning: 'Fio muito fino, de vidro ou plástico, que leva informação em forma de luz.', example: 'A internet que chega em muitas casas.' },
+  { name: 'Fluxograma', circleId: 'enedina', meaning: 'Desenho que mostra as etapas e as decisões de um processo.', example: '"Está chovendo? Se sim, leve guarda-chuva. Se não, pode sair."' },
+  { name: 'Torque', circleId: 'enedina', meaning: 'A força que faz algo girar, considerando a distância até o ponto de giro.', example: 'É mais fácil abrir a porta empurrando longe da dobradiça.' },
+  { name: 'Watt', circleId: 'enedina', meaning: 'A unidade que mede quanta energia algo usa ou entrega a cada segundo.', example: 'O número na embalagem da lâmpada ou do chuveiro.' },
+  { name: 'Satélite artificial', circleId: 'enedina', meaning: 'Objeto que as pessoas colocam para girar em volta da Terra ou de outro astro.', example: 'Ajuda na previsão do tempo e no mapa do celular.' },
+  { name: 'Sustentabilidade', circleId: 'enedina', meaning: 'Atender às necessidades de hoje sem prejudicar quem vem depois.', example: 'Consertar a roupa em vez de jogar fora.' },
 
   { name: 'Biodiversidade', circleId: 'bertha', meaning: 'A variedade de seres vivos de um lugar.', example: 'Um quintal com várias plantas e insetos tem mais do que um só com grama.' },
   { name: 'Bioinformática', circleId: 'bertha', meaning: 'Usar computadores para entender dados de seres vivos.', example: 'Comparar versões de um vírus para saber o que mudou.' },
@@ -44,4 +99,25 @@ export const TERMS: Term[] = [
   { name: 'Enzima', circleId: 'bertha', meaning: 'Substância que acelera transformações nos seres vivos.', example: 'O leite sem lactose costuma ser feito com uma enzima que quebra esse açúcar.' },
   { name: 'Hipótese', circleId: 'bertha', meaning: 'Uma explicação possível, que ainda precisa ser testada.', example: '"A planta murchou por falta de água." Você rega e observa.' },
   { name: 'Iniciação científica', circleId: 'bertha', meaning: 'Participar de uma pesquisa ainda na escola ou na graduação, com orientação e, às vezes, bolsa.', example: 'É o estágio de quem quer conhecer a pesquisa.' },
+  { name: 'Método científico', circleId: 'bertha', meaning: 'Um caminho para investigar: observar, perguntar, testar e conferir o resultado.', example: 'Trocar um ingrediente por vez para descobrir por que o bolo solou.' },
+  { name: 'Fotossíntese', circleId: 'bertha', meaning: 'O processo em que as plantas usam luz, água e gás carbônico para produzir o próprio alimento.', example: 'É por isso que a planta da sala procura a janela.' },
+  { name: 'Ecossistema', circleId: 'bertha', meaning: 'Os seres vivos de um lugar e tudo com que eles se relacionam ali.', example: 'Um aquário com peixes, plantas, água e luz.' },
+  { name: 'Célula', circleId: 'bertha', meaning: 'A menor parte viva de um ser vivo.', example: 'Uma bactéria tem uma só. Você tem trilhões.' },
+  { name: 'Bactéria', circleId: 'bertha', meaning: 'Ser vivo de uma célula só, sem núcleo separado. Muitas são úteis.', example: 'As que transformam leite em iogurte.' },
+  { name: 'Vírus', circleId: 'bertha', meaning: 'Agente muito pequeno, que só consegue se multiplicar dentro de uma célula.', example: 'O da gripe. Antibiótico não funciona contra ele.' },
+  { name: 'Vacina', circleId: 'bertha', meaning: 'Prepara o corpo para reconhecer uma doença antes de ter contato com ela.', example: 'Como um treino antes do jogo.' },
+  { name: 'Proteína', circleId: 'bertha', meaning: 'Molécula que ajuda a construir e a fazer funcionar o corpo.', example: 'Está nos músculos, no cabelo, no ovo e no feijão.' },
+  { name: 'Genética', circleId: 'bertha', meaning: 'O estudo de como as características passam de uma geração para outra.', example: 'Entender por que você tem o cabelo da sua avó.' },
+  { name: 'Genoma', circleId: 'bertha', meaning: 'O conjunto completo das instruções genéticas de um ser vivo.', example: 'Se cada gene fosse uma receita, o genoma seria o livro inteiro.' },
+  { name: 'Antibiótico', circleId: 'bertha', meaning: 'Remédio que combate bactérias. Não age contra vírus.', example: 'Por isso ele não cura gripe e só deve ser usado com receita.' },
+  { name: 'Aquecimento global', circleId: 'bertha', meaning: 'O aumento da temperatura média da Terra, causado principalmente por atividades humanas.', example: 'Um dia frio não o desmente: o que conta é a média de muitos anos.' },
+  { name: 'Efeito estufa', circleId: 'bertha', meaning: 'Gases da atmosfera que seguram parte do calor. Sem ele, a Terra seria gelada; em excesso, ela aquece demais.', example: 'O carro fechado no sol dá uma ideia do calor que não sai.' },
+  { name: 'Placebo', circleId: 'bertha', meaning: 'Tratamento sem substância ativa, usado para comparar com um de verdade.', example: 'Em um estudo, um grupo toma o remédio e outro toma um comprimido igual, sem o remédio.' },
+  { name: 'CRISPR', circleId: 'bertha', meaning: 'Técnica que permite cortar e alterar um trecho escolhido do DNA.', example: 'Lembra o "localizar e substituir" de um editor de texto.' },
+  { name: 'Epidemiologia', circleId: 'bertha', meaning: 'O estudo de como as doenças se espalham e de como evitá-las.', example: 'Descobrir que todo mundo que passou mal comeu na mesma festa.' },
 ];
+
+const viewsOf = (term: Term) => (views as Record<string, number>)[term.name];
+
+/** Das mais procuradas às menos, pelas visitas na Wikipédia em português (dados/termos.py). */
+export const TERMS = ALL.sort((a, b) => viewsOf(b) - viewsOf(a));

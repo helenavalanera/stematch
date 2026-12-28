@@ -1,7 +1,7 @@
 -- Banco do STEMatch. Cole este arquivo inteiro no SQL Editor do Supabase e execute uma vez.
 --
 -- Regras de privacidade, garantidas aqui no banco e não só na tela:
---   1. Sem login, ninguém lê nem grava nada.
+--   1. Sem login, ninguém lê nada. Só dá para enviar a sugestão de uma mulher para a lista.
 --   2. Cada pessoa edita apenas o próprio perfil.
 --   3. Só vê outras pessoas quem também escolheu aparecer, e só dos mesmos círculos.
 --   4. O LinkedIn de alguém só aparece quando as duas pediram para conversar.
@@ -58,6 +58,15 @@ create table public.reports (
 
 create index reports_reported_id_idx on public.reports (reported_id);
 
+-- Sugestões de figuras públicas para a página de mulheres. Quem administra lê pelo painel do Supabase.
+create table public.suggestions (
+  id bigint generated always as identity primary key,
+  name text not null check (char_length(btrim(name)) between 3 and 80),
+  link text not null check (char_length(link) <= 300 and link ~ '^https?://[^[:space:]]+$'),
+  reason text not null check (char_length(btrim(reason)) between 10 and 500),
+  created_at timestamptz not null default now()
+);
+
 -- Funções internas ficam fora do schema exposto pela API.
 create schema private;
 
@@ -88,6 +97,7 @@ alter table public.profiles enable row level security;
 alter table public.contacts enable row level security;
 alter table public.connections enable row level security;
 alter table public.reports enable row level security;
+alter table public.suggestions enable row level security;
 
 create policy "ler o próprio perfil" on public.profiles
   for select to authenticated using (id = (select auth.uid()));
@@ -137,8 +147,11 @@ create policy "denunciar uma pessoa visível" on public.reports
     and exists (select 1 from public.profiles p where p.id = reported_id)
   );
 
+create policy "sugerir uma mulher, com ou sem login" on public.suggestions
+  for insert to anon, authenticated with check (true);
+
 -- O Supabase libera tudo por padrão; aqui liberamos só o necessário.
-revoke all on public.profiles, public.contacts, public.connections, public.reports from anon, authenticated;
+revoke all on public.profiles, public.contacts, public.connections, public.reports, public.suggestions from anon, authenticated;
 grant select (id, name, city, bio, circles, interests, moment, feeling, goals, is_visible)
   on public.profiles to authenticated;
 grant insert (id, name, city, bio, circles, interests, moment, feeling, goals, is_visible)
@@ -148,6 +161,7 @@ grant update (id, name, city, bio, circles, interests, moment, feeling, goals, i
 grant select, insert, update on public.contacts to authenticated;
 grant select, insert (to_id), delete on public.connections to authenticated;
 grant insert (reported_id, reason) on public.reports to authenticated;
+grant insert (name, link, reason) on public.suggestions to anon, authenticated;
 
 create function public.delete_my_account()
 returns void

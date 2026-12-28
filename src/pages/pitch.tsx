@@ -11,13 +11,13 @@ import { renderPage } from '../lib/renderPage.tsx';
 /** Código do vídeo no YouTube (o trecho depois de "v="). Vazio, a seção não aparece. */
 const YOUTUBE_ID = '';
 
-const { womenShare, higherPay } = MARKET.brazil;
+const { womenShare, womenPay, menPay } = MARKET.brazil;
 
 const JOURNEY = [
   { title: 'Ela se reconhece', text: 'Um quiz de 12 cards sobre hobbies, séries e rotina, com só duas respostas: "Já fiz" e "Não fiz".' },
   { title: 'Ela se encontra', text: 'O resultado mostra a afinidade com computação, biológicas, engenharia e exatas, e mulheres reais da mesma área.' },
   { title: 'Ela se junta', text: `Do resultado, ela vai para a comunidade: vagas da área${isAccountEnabled ? ', mulheres no mesmo momento' : ''} e grupos que já existem.` },
-  { title: 'Ela decide', text: 'Um mapa de calor mostra onde há trabalho e quanto ganham mulheres e homens, com dados do IBGE.' },
+  { title: 'Ela decide', text: 'Um mapa de calor mostra onde há trabalho e quanto ganham as mulheres, com dados do IBGE.' },
 ];
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
@@ -67,7 +67,7 @@ function Pitch() {
             <div>
               <h2 className="text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold">De cada 100 pessoas em STEM, {womenShare} são mulheres</h2>
               <p className="mt-6 max-w-[34rem] text-xl">STEM parece um lugar distante, feito só de programadores, gênios da matemática e cientistas. Muitas mulheres nem chegam a considerar essas áreas, porque não se sentem parte.</p>
-              <p className="mt-4 max-w-[34rem] text-xl">E quem entra ainda encontra distância: em cargos de nível superior, metade delas ganha até {formatMoney(higherPay!.women.middle)}. Entre eles, a metade vai até {formatMoney(higherPay!.men.middle)}.</p>
+              <p className="mt-4 max-w-[34rem] text-xl">E quem entra ainda encontra distância: em cargos de nível superior, metade delas ganha até {formatMoney(womenPay.middle)}. Entre eles, a metade vai até {formatMoney(menPay.middle)}.</p>
               <p className="mt-5 text-base">Brasil, outubro de 2025 a setembro de 2026. Cálculo nosso com dados do IBGE. <a href="./perspectivas/" className="underline">Veja como foi feito</a>.</p>
             </div>
             <div aria-hidden="true" className="grid grid-cols-10 gap-2 sm:gap-3">

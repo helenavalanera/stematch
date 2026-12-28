@@ -55,7 +55,8 @@ test('o dia vira à meia-noite de Brasília', () => {
   assert.equal(todayInBrasilia(new Date('2027-01-13T03:00:00Z')), '2027-01-13');
 });
 
-test('os links do mapa são seguros, e o dicionário não repete palavras', () => {
+test('os links do mapa são seguros, e o dicionário tem 100 palavras, sem repetir', () => {
   assert.ok([...INITIATIVES, ...ONLINE].every((item) => item.url.startsWith('https://')));
-  assert.equal(new Set(TERMS.map((term) => term.name)).size, 30);
+  assert.equal(new Set(TERMS.map((term) => term.name)).size, 100);
+  assert.equal(TERMS[0].name, 'ChatGPT');
 });

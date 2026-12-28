@@ -1,6 +1,6 @@
 # Como refazer os números do mercado
 
-`mercado.py` calcula, por estado, por área e por sexo, quantas pessoas trabalham em STEM e quanto ganham. O resultado é `src/data/market.json`, que a página `/perspectivas/` lê.
+`mercado.py` calcula, por estado e por área, quantas mulheres trabalham em STEM e quanto ganham. O resultado é `src/data/market.json`, que a página `/perspectivas/` lê.
 
 ## Passo a passo
 
@@ -22,10 +22,23 @@ python dados/mercado.py PASTA_COM_OS_ARQUIVOS
 
 ## Limites
 
-- A diferença entre mulheres e homens não desconta função, jornada nem tempo de carreira.
-- Só há salário com pelo menos 100 entrevistas de cada sexo. A mesma pessoa pode ser entrevistada em mais de um trimestre.
+- O salário junta funções, jornadas e tempos de carreira diferentes. Por isso, a distância entre mulheres e homens citada no pitch mostra o tamanho do problema, não a causa.
+- Só há salário com pelo menos 100 entrevistas com mulheres. A mesma pessoa pode ser entrevistada em mais de um trimestre.
 - A margem de erro de 95% usa os 200 pesos replicados do IBGE.
 
 ## Conferência
 
 Com a mesma leitura dos arquivos, o total de pessoas ocupadas no 3º trimestre de 2026 (58.671 mil homens e 44.968 mil mulheres) e o rendimento médio habitual do trabalho principal (R$ 4.038 e R$ 3.197) são iguais aos publicados pelo IBGE nas tabelas [4093](https://sidra.ibge.gov.br/tabela/4093) e [5436](https://sidra.ibge.gov.br/tabela/5436).
+
+# Ordem do dicionário
+
+`termos.py` conta as visitas ao artigo de cada palavra na Wikipédia em português e grava `src/data/termViews.json`. É o nosso indicador público de procura: não é o número de buscas no Google.
+
+1. Baixe o arquivo mensal de visitas feitas por pessoas, como [`pageviews-202611-user.bz2`](https://dumps.wikimedia.org/other/pageview_complete/monthly/2026/2026-11/) (3,9 GB).
+2. Rode:
+
+```bash
+python dados/termos.py pageviews-202611-user.bz2
+```
+
+Para incluir uma palavra, escreva a explicação em `src/data/terms.ts` e o nome do artigo em `dados/termos.py`.

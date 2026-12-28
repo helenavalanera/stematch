@@ -36,10 +36,10 @@ export function MarketMap() {
           <p className="mt-3 text-xl">
             De cada mil pessoas trabalhando, <strong>{state.density}</strong> estão em STEM. É o {RANKING.findIndex((uf) => MARKET.states[uf].density === state.density) + 1}º mercado mais concentrado do país.
           </p>
-          <p className="mt-3">De cada 100 pessoas nessas áreas, <strong>{state.womenShare}</strong> são mulheres.</p>
+          <p className="mt-3">São <strong>{state.women.toLocaleString('pt-BR')} mulheres</strong>, {state.womenShare} a cada 100 pessoas nessas áreas.</p>
         </div>
-        <h4 className="mt-8 mb-3 font-display text-2xl font-bold">Salário em cargos de nível superior</h4>
-        {state.higherPay ? <PayChart pay={state.higherPay} /> : <p>O IBGE entrevistou poucas pessoas dessas áreas aqui. Mostrar um valor seria chute, então preferimos deixar em branco.</p>}
+        <h4 className="mt-8 mb-3 font-display text-2xl font-bold">Quanto elas ganham em cargos de nível superior</h4>
+        {state.womenPay ? <PayChart pay={state.womenPay} /> : <p>O IBGE entrevistou poucas mulheres dessas áreas aqui. Mostrar um valor seria chute, então preferimos deixar em branco.</p>}
       </div>
     </div>
   );

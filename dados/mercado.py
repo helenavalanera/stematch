@@ -110,45 +110,29 @@ def margin(estimate, replicated):
     return 1.96 * math.sqrt(np.mean((np.asarray(replicated) - estimate) ** 2))
 
 
-def compare_pay(table, replicas):
-    """Faixa salarial de mulheres e homens, e quanto a mediana delas fica abaixo da deles, em %."""
-    has_income = table['income'].notna().to_numpy()
-    table, replicas = table[has_income], replicas[has_income]
-    woman = table['woman'].to_numpy()
-    if min(woman.sum(), (~woman).sum()) < MIN_INTERVIEWS:
-        return None
-
-    values = table['income'].to_numpy()
-
-    def gap(weights):
-        women, men = (quantile(values[group], weights[group], 0.5) for group in (woman, ~woman))
-        return 100 * (1 - women / men)
-
-    estimate = gap(table['weight'].to_numpy())
-    error = margin(estimate, [gap(replicas[:, index]) for index in range(REPLICAS)])
-    return {
-        'women': pay_range(table[woman]),
-        'men': pay_range(table[~woman]),
-        'gap': round(estimate),
-        # Falso quando a diferença pode ser só efeito da amostra.
-        'isClear': abs(estimate) > error,
-    }
-
-
-def growth(now, now_replicas, before, before_replicas):
-    """Variação do número de pessoas trabalhando em um ano, em %, e a margem de erro."""
+def women_growth(now, now_replicas, before, before_replicas):
+    """Variação do número de mulheres trabalhando em um ano, em %, e a margem de erro."""
+    now, now_replicas = now[now['woman']], now_replicas[now['woman'].to_numpy()]
+    before, before_replicas = before[before['woman']], before_replicas[before['woman'].to_numpy()]
     change = 100 * (now['weight'].sum() / before['weight'].sum() - 1)
     replicated = 100 * (now_replicas.sum(axis=0) / before_replicas.sum(axis=0) - 1)
     error = margin(change, replicated)
     return {'growth': round(change, 1), 'growthMargin': round(error, 1)}
 
 
-def summarize(table, replicas):
-    higher = table['higher'].to_numpy()
+def pay_of(table):
+    """Faixa salarial do grupo, ou nada quando houve poucas entrevistas."""
+    table = table[table['income'].notna()]
+    return pay_range(table) if len(table) >= MIN_INTERVIEWS else None
+
+
+def summarize(table):
+    women = table[table['woman']]
     return {
-        'workers': int(round(table['weight'].sum(), -2)),
-        'womenShare': round(100 * table['weight'][table['woman']].sum() / table['weight'].sum()),
-        'higherPay': compare_pay(table[higher], replicas[higher]),
+        'women': int(round(women['weight'].sum(), -2)),
+        'womenShare': round(100 * women['weight'].sum() / table['weight'].sum()),
+        # Só cargos de nível superior: misturar com os técnicos engana na comparação entre estados.
+        'womenPay': pay_of(women[women['higher']]),
     }
 
 
@@ -185,7 +169,7 @@ def main():
     for uf in UF.values():
         mine = (now['uf'] == uf).to_numpy()
         states[uf] = {
-            **summarize(now[mine], now_replicas[mine]),
+            **summarize(now[mine]),
             # De cada mil pessoas trabalhando no estado, quantas estão em STEM.
             'density': round(1000 * now['weight'][mine].sum() / employed[uf]),
             'shape': shapes[uf],
@@ -194,14 +178,14 @@ def main():
     areas = {}
     for area in dict.fromkeys(AREAS.values()):
         mine, past = (now['area'] == area).to_numpy(), (before['area'] == area).to_numpy()
-        areas[area] = {**summarize(now[mine], now_replicas[mine]), **growth(now[mine], now_replicas[mine], before[past], before_replicas[past])}
+        areas[area] = {**summarize(now[mine]), **women_growth(now[mine], now_replicas[mine], before[past], before_replicas[past])}
 
-    technical = ~now['higher'].to_numpy()
     brazil = {
-        **summarize(now, now_replicas),
-        **growth(now, now_replicas, before, before_replicas),
-        'technicalPay': compare_pay(now[technical], now_replicas[technical]),
-        'density': round(1000 * now['weight'].sum() / employed.sum()),
+        **summarize(now),
+        **women_growth(now, now_replicas, before, before_replicas),
+        'womenTechnicalPay': pay_of(now[now['woman'] & ~now['higher']]),
+        # Usado só no pitch, para mostrar o tamanho do problema.
+        'menPay': pay_of(now[~now['woman'] & now['higher']]),
     }
     target = Path(__file__).parent.parent / 'src/data/market.json'
     target.write_text(json.dumps({'brazil': brazil, 'areas': areas, 'states': states}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
