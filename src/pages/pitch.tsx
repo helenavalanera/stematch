@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Footer } from '../components/Footer.tsx';
-import { LogoSymbol } from '../components/Logo.tsx';
+import { Logo } from '../components/Logo.tsx';
 import { SiteNav } from '../components/SiteNav.tsx';
 import { Stories } from '../components/Stories.tsx';
 import { MARKET } from '../data/market.ts';
@@ -36,15 +36,16 @@ function Pitch() {
     <>
       <header className="bg-rosa px-5 pt-3 pb-12 sm:px-10 sm:pb-16">
         <SiteNav root="./" />
-        <div className="mx-auto grid max-w-7xl items-center gap-x-16 gap-y-8 pt-8 lg:min-h-[calc(100svh-9rem)] lg:grid-cols-[1.25fr_1fr] lg:pt-0">
-          <LogoSymbol isAnimated className="mx-auto w-[min(58%,17rem)] lg:order-2 lg:w-full lg:max-w-[30rem]" />
-          <div>
-            <h1 className="text-[clamp(3.25rem,10.5vw,8.5rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">STEMatch</h1>
-            <p className="mt-5 font-display text-[clamp(1.5rem,3.4vw,2.75rem)] leading-tight font-semibold">E se você já fizer parte?</p>
-            <p className="mt-4 max-w-[34rem] text-xl">A porta de entrada para mulheres que ainda não se veem em ciência, tecnologia, engenharia e matemática.</p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
-              <a href="#problema" className="button">Ver o pitch</a>
-              <a href="./descobrir/" className="link">Ir direto para o quiz</a>
+        <div className="mx-auto flex max-w-7xl flex-col justify-center gap-y-10 pt-10 lg:min-h-[calc(100svh-9rem)] lg:pt-0">
+          <h1><Logo isAnimated className="w-full lg:max-h-[48svh]" /></h1>
+          <div className="grid gap-x-16 gap-y-4 lg:grid-cols-2">
+            <p className="font-display text-[clamp(1.75rem,3.6vw,3.25rem)] leading-tight font-semibold">E se você já fizer parte?</p>
+            <div>
+              <p className="max-w-[34rem] text-xl">A porta de entrada para mulheres que ainda não se veem em ciência, tecnologia, engenharia e matemática.</p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
+                <a href="#problema" className="button">Ver o pitch</a>
+                <a href="./descobrir/" className="link">Ir direto para o quiz</a>
+              </div>
             </div>
           </div>
         </div>
@@ -117,7 +118,7 @@ function Pitch() {
         </Block>
 
         <section className="bg-marinho px-5 py-20 text-center text-white sm:px-10 sm:py-28">
-          <LogoSymbol className="mx-auto size-24 text-rosa" />
+          <Logo className="mx-auto w-full max-w-[26rem] text-rosa" />
           <h2 className="mx-auto mt-6 max-w-[14ch] text-[clamp(2.5rem,7vw,6rem)] font-extrabold">Falta a sua peça</h2>
           <p className="mx-auto mt-5 max-w-[32rem] text-xl">Responda a 12 cards sobre o que você já fez. Sem cadastro.</p>
           <a href="./descobrir/" className="button button-light mt-9">Conheça o STEMatch</a>

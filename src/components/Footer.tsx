@@ -26,7 +26,7 @@ export function Footer({ root }: { root: Root }) {
   return (
     <footer className="bg-marinho px-5 py-16 text-white sm:px-10">
       <div className="mx-auto max-w-7xl">
-        <Logo />
+        <Logo className="h-20 max-w-full" />
         <nav aria-label="Rodapé" className="mt-8 grid max-w-3xl grid-cols-2 gap-x-6 sm:gap-x-16">
           {columns.map((column) => (
             <div key={column.title}>
