@@ -22,11 +22,17 @@ function Meeting() {
   );
 }
 
-/** Ícone da marca: só o M. */
+/** Ícone da marca: dois círculos se cruzam e o M fica na interseção. Na aba do navegador, só o M (public/favicon.svg). */
 export function LogoIcon({ className }: { className?: string }) {
+  const id = useId();
   return (
-    <svg viewBox={`${CENTER - 70} 0 140 140`} aria-hidden="true" className={className}>
-      <Meeting />
+    <svg viewBox="0 0 188 140" aria-hidden="true" className={className}>
+      {/* Um pouco maior que o círculo de baixo, para não sobrar um fio na borda. */}
+      <clipPath id={id}><circle cx="70" cy="70" r="70.8" /></clipPath>
+      <circle cx="70" cy="70" r="70" fill="currentColor" />
+      <circle cx="118" cy="70" r="62" fill="#fff" clipPath={`url(#${id})`} />
+      <circle cx="118" cy="70" r="66" fill="none" stroke="currentColor" strokeWidth="8" />
+      <path d={M} fill="var(--color-marinho)" transform={`translate(98 70) scale(0.77) translate(${-CENTER} -70)`} />
     </svg>
   );
 }
