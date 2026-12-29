@@ -104,6 +104,6 @@ Para criar um cargo, inclua-o em `careers.ts` e copie uma pasta de `carreiras/`,
 
 ## Créditos
 
-A logo é desenho próprio (`src/components/Logo.tsx`; arquivos para uso fora do site em `logo/`). As letras "atch" partem da fonte Pacifico, de licença livre (SIL OFL).
+A logo é desenho próprio (`src/components/Logo.tsx`; arquivos para uso fora do site em `logo/`). STEM e MATCH dividem o mesmo M. As letras partem da fonte Gabarito, de licença livre (SIL OFL).
 
 As fontes das histórias e os créditos das imagens estão ao lado de cada foto. As fotos das outras mulheres vêm do Wikimedia Commons, com autoria e licença.

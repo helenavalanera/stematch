@@ -12,8 +12,8 @@ export function SiteNav({ root }: { root: Root }) {
   return (
     <nav aria-label="Principal" className="mx-auto flex max-w-7xl items-center justify-between gap-4 text-base">
       <a href={root} aria-label="STEMatch, início" className="inline-flex min-h-11 items-center">
-        <LogoIcon className={isHome ? 'h-14' : 'h-14 sm:hidden'} />
-        {!isHome && <Logo className="hidden h-13 sm:block" />}
+        <LogoIcon className={isHome ? 'h-12' : 'h-12 sm:hidden'} />
+        {!isHome && <Logo className="hidden h-11 sm:block" />}
       </a>
       <div className="flex items-center gap-x-5 lg:gap-x-7">
         <a href={`${root}descobrir/`} className="link hidden sm:inline-flex">Quiz</a>
