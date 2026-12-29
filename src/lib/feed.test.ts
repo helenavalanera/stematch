@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { feedFor, suggestionsFor } from './feed.ts';
+import { activitiesFor, suggestionsFor } from './feed.ts';
 
 const profile = { circles: ['ada' as const], moment: 'first' as const, goals: ['job' as const] };
 const today = '2026-12-29';
@@ -15,9 +15,9 @@ test('sugere só o que está aberto, na área dela, começando pelo que ela proc
   }
 });
 
-test('o feed tem notícias e não repete as sugestões', () => {
-  const suggested = suggestionsFor(profile, today).map(({ item }) => item);
-  const feed = feedFor(profile, today);
-  assert.equal(feed[0].type, 'news');
-  assert.ok(feed.every((entry) => entry.type === 'news' || !suggested.includes(entry.item)));
+test('o feed avisa primeiro sobre o que ela procura, e só onde há algo aberto', () => {
+  const feed = activitiesFor(profile, today);
+  assert.ok(feed[0].type === 'update' && feed[0].kind === 'job');
+  assert.ok(feed.every((entry) => entry.type === 'news' || entry.open > 0));
+  assert.equal(new Set(feed.map((entry) => entry.id)).size, feed.length);
 });

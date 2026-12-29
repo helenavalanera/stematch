@@ -91,13 +91,13 @@ function Dashboard({ user }: { user: User }) {
 
   return (
     <>
-      <PageHeader title={`Olá, ${profile.name.split(' ')[0]}`}>
-        <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-5">
+      <PageHeader compact title={`Olá, ${profile.name.split(' ')[0]}`}>
+        <div className="mt-5 flex items-center gap-x-9">
           <div className="relative">
-            <Avatar name={profile.name} className="size-32 border-4 border-white text-5xl" />
+            <Avatar name={profile.name} className="size-20 border-4 border-white text-3xl sm:size-24" />
             <div className="absolute -right-5 -bottom-2 flex" aria-hidden="true">
               {profile.circles.map((id) => (
-                <img key={id} src={CIRCLES[id].portrait} alt="" className="-ml-5 size-12 max-w-none shrink-0 rounded-full border-2 border-rosa" />
+                <img key={id} src={CIRCLES[id].portrait} alt="" className="-ml-5 size-9 max-w-none shrink-0 rounded-full border-2 border-rosa" />
               ))}
             </div>
           </div>

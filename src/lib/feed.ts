@@ -1,5 +1,5 @@
 import { NEWS, type NewsItem } from '../data/news.ts';
-import { OPPORTUNITIES, suitsMoment, type Kind, type Opportunity } from '../data/opportunities.ts';
+import { CHECKED_ON, KINDS, OPPORTUNITIES, suitsMoment, type Kind, type Opportunity } from '../data/opportunities.ts';
 import type { Moment } from '../data/profileOptions.ts';
 import type { CircleId } from '../data/cards.ts';
 import { todayInBrasilia } from './dates.ts';
@@ -15,8 +15,6 @@ export interface Suggestion {
   /** Por que ela está vendo isto. */
   reasons: string[];
 }
-
-export type FeedEntry = { type: 'news'; item: NewsItem } | { type: 'opportunity'; item: Opportunity };
 
 const byDeadline = (a: Opportunity, b: Opportunity) => (a.deadline ?? '9999').localeCompare(b.deadline ?? '9999');
 
@@ -42,17 +40,33 @@ export function suggestionsFor(profile: Interests, today = todayInBrasilia(), am
     }));
 }
 
-/** Notícias mais recentes, alternadas com as inscrições que fecham primeiro (sem repetir as sugestões). */
-export function feedFor(profile: Interests, today = todayInBrasilia()): FeedEntry[] {
-  const suggested = new Set(suggestionsFor(profile, today).map(({ item }) => item));
-  const news = [...NEWS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
-  const closing = openFor(profile, today)
-    .filter((item) => item.deadline && !suggested.has(item))
-    .sort(byDeadline)
-    .slice(0, 3);
+export type Activity =
+  | { type: 'update'; id: string; date: string; kind: Kind; open: number }
+  | { type: 'news'; id: string; date: string; item: NewsItem };
 
-  return news.flatMap((item, index): FeedEntry[] => [
-    { type: 'news', item },
-    ...(closing[index] ? [{ type: 'opportunity' as const, item: closing[index] }] : []),
-  ]);
+/**
+ * O que mudou desde a última conferência, do mais recente para o mais antigo.
+ * Um aviso por tipo de oportunidade (o que ela procura vem antes) e as últimas notícias.
+ */
+export function activitiesFor(profile: Interests, today = todayInBrasilia()): Activity[] {
+  const open = openFor(profile, today);
+  const wanted = (kind: Kind) => Number(profile.goals.includes(kind));
+
+  const updates = (Object.keys(KINDS) as Kind[])
+    .sort((a, b) => wanted(b) - wanted(a))
+    .map((kind) => ({
+      type: 'update' as const,
+      id: `${kind}-${CHECKED_ON}`,
+      date: CHECKED_ON,
+      kind,
+      open: open.filter((item) => item.kind === kind).length,
+    }))
+    .filter((update) => update.open > 0)
+    .slice(0, 3);
+  const news = [...NEWS]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3)
+    .map((item) => ({ type: 'news' as const, id: item.url, date: item.date, item }));
+
+  return [...updates, ...news].sort((a, b) => b.date.localeCompare(a.date));
 }
