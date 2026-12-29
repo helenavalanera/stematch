@@ -33,6 +33,9 @@ jobs:
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
           VITE_LOGIN_PROVIDERS: ${{ vars.VITE_LOGIN_PROVIDERS }}
 
+      # Marca a versão, para conferir no fim se ela chegou ao site.
+      - run: echo "$GITHUB_SHA" > dist/versao.txt
+
       - name: Enviar dist/ por FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -42,3 +45,18 @@ jobs:
           protocol: ftps
           local-dir: ./dist/
           server-dir: ./
+
+      # O FTP pode dar certo e gravar na pasta errada. Só vale se o site mostrar esta versão.
+      - name: Conferir se o site mostra a versão nova
+        env:
+          SITE_URL: https://helenaovalanera1798497152000.1410095.meusitehostgator.com.br
+        run: |
+          for tentativa in 1 2 3 4 5 6; do
+            if [ "$(curl -s -m 20 "$SITE_URL/versao.txt?v=$GITHUB_RUN_ID-$tentativa")" = "$GITHUB_SHA" ]; then
+              echo "No ar: $SITE_URL"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Os arquivos foram enviados, mas o site não mudou. A pasta da conta de FTP precisa ser a raiz do documento do domínio na HostGator."
+          exit 1

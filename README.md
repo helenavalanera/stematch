@@ -61,7 +61,11 @@ Sem configurar o Supabase, tudo funciona, menos o cadastro, que fica escondido. 
 
 ## Como publicar na HostGator
 
-Todo push na `main` testa, constrói e publica o site (`.github/workflows/deploy.yml`). Para publicar à mão:
+Todo push na `main` testa, constrói e publica o site (`.github/workflows/deploy.yml`). No fim, o GitHub confere se o endereço mostra a versão nova; se não mostrar, a publicação aparece como falha.
+
+O envio usa três segredos em **Settings > Secrets and variables > Actions**: `FTP_SERVER`, `FTP_USERNAME` e `FTP_PASSWORD`. A pasta da conta de FTP precisa ser a raiz do documento do domínio. Se o endereço do site mudar, troque `SITE_URL` no `deploy.yml`.
+
+Para publicar à mão:
 
 1. Rode `npm run build`.
 2. No cPanel, abra o **Gerenciador de Arquivos** e entre em `public_html` (ou na pasta do domínio).
