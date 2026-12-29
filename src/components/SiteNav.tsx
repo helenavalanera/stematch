@@ -7,7 +7,7 @@ export type Root = './' | '../' | '../../';
 
 /** Menu do topo. O botão "Menu" abre a barra lateral com todas as páginas. */
 export function SiteNav({ root }: { root: Root }) {
-  // Na abertura a logo completa já aparece grande, e no celular ela não cabe: nos dois casos, só o ícone.
+  // Na abertura o nome já aparece grande, e no celular a logo completa não cabe: nos dois casos, só o ícone.
   const isHome = root === './';
   return (
     <nav aria-label="Principal" className="mx-auto flex max-w-7xl items-center justify-between gap-4 text-base">

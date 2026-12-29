@@ -37,7 +37,7 @@ function Pitch() {
       <header className="bg-rosa px-5 pt-3 pb-12 sm:px-10 sm:pb-16">
         <SiteNav root="./" />
         <div className="mx-auto flex max-w-7xl flex-col justify-center gap-y-10 pt-10 lg:min-h-[calc(100svh-9rem)] lg:pt-0">
-          <h1><Logo isAnimated className="w-full lg:max-h-[48svh]" /></h1>
+          <h1 className="text-[clamp(3.25rem,15vw,12rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">STEMatch</h1>
           <div className="grid gap-x-16 gap-y-4 lg:grid-cols-2">
             <p className="font-display text-[clamp(1.75rem,3.6vw,3.25rem)] leading-tight font-semibold">E se você já fizer parte?</p>
             <div>
@@ -118,7 +118,7 @@ function Pitch() {
         </Block>
 
         <section className="bg-marinho px-5 py-20 text-center text-white sm:px-10 sm:py-28">
-          <Logo className="mx-auto w-full max-w-[26rem] text-rosa" />
+          <Logo className="mx-auto w-full max-w-[20rem] text-rosa" />
           <h2 className="mx-auto mt-6 max-w-[14ch] text-[clamp(2.5rem,7vw,6rem)] font-extrabold">Falta a sua peça</h2>
           <p className="mx-auto mt-5 max-w-[32rem] text-xl">Responda a 12 cards sobre o que você já fez. Sem cadastro.</p>
           <a href="./descobrir/" className="button button-light mt-9">Conheça o STEMatch</a>
