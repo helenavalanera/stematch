@@ -44,9 +44,10 @@ function Pitch() {
             <div>
               <p className="max-w-[34rem] text-xl">A porta de entrada para mulheres que ainda não se veem em ciência, tecnologia, engenharia e matemática.</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
-                <a href="#problema" className="button">Ver o pitch</a>
-                <a href="./descobrir/" className="link">Ir direto para o quiz</a>
+                <a href="./descobrir/" className="button">Descobrir minha área</a>
+                <a href="#problema" className="link">Ver o pitch</a>
               </div>
+              <p className="mt-3 text-base font-semibold">12 cards, sem cadastro e sem nota. Não é teste vocacional.</p>
             </div>
           </div>
         </div>
@@ -87,8 +88,6 @@ function Pitch() {
           <p className="text-base">Helena de Oliveira Valanera, criadora do STEMatch</p>
         </Block>
 
-        <Stories />
-
         <section className="bg-white px-5 py-16 sm:px-10 sm:py-24">
           <div className="mx-auto max-w-7xl">
             <h2 className="max-w-[16ch] text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold">Da planilha de casa à vaga aberta</h2>
@@ -104,8 +103,11 @@ function Pitch() {
               ))}
             </ol>
             <p className="mt-6 max-w-[42rem]">Não é teste vocacional: não há nota e, se houver empate, quem escolhe é você.</p>
+            <a href="./descobrir/" className="button mt-8">Descobrir minha área</a>
           </div>
         </section>
+
+        <Stories />
 
         <Block id="como-foi-feito" title="Como foi feito">
           <p>React e TypeScript na interface, Tailwind CSS no visual, Motion nas transições e Vite na construção. O mapa do mercado é calculado em Python com os microdados do IBGE.</p>
@@ -122,7 +124,7 @@ function Pitch() {
           <Logo className="mx-auto w-full max-w-[20rem] text-rosa" />
           <h2 className="mx-auto mt-6 max-w-[14ch] text-[clamp(2.5rem,7vw,6rem)] font-extrabold">Falta a sua peça</h2>
           <p className="mx-auto mt-5 max-w-[32rem] text-xl">Responda a 12 cards sobre o que você já fez. Sem cadastro.</p>
-          <a href="./descobrir/" className="button button-light mt-9">Conheça o STEMatch</a>
+          <a href="./descobrir/" className="button button-light mt-9">Descobrir minha área</a>
         </section>
       </main>
       <Footer root="./" />
