@@ -1,9 +1,11 @@
 import type { Session, User } from '@supabase/supabase-js';
 import { useCallback, useEffect, useState } from 'react';
+import { Avatar } from '../components/Avatar.tsx';
 import { PageHeader } from '../components/PageHeader.tsx';
 import { CIRCLES } from '../data/circles.ts';
 import { MOMENTS } from '../data/profileOptions.ts';
 import { AuthForm } from './AuthForm.tsx';
+import { Highlights } from './Highlights.tsx';
 import { JobSearch } from './JobSearch.tsx';
 import { NewPasswordForm } from './NewPasswordForm.tsx';
 import { Opportunities } from './Opportunities.tsx';
@@ -91,19 +93,26 @@ function Dashboard({ user }: { user: User }) {
     <>
       <PageHeader title={`Olá, ${profile.name.split(' ')[0]}`}>
         <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-5">
-          <div className="flex" aria-hidden="true">
-            {profile.circles.map((id) => (
-              <img key={id} src={CIRCLES[id].portrait} alt="" className="-mr-4 size-24 max-w-none shrink-0 rounded-full border-4 border-rosa" />
-            ))}
+          <div className="relative">
+            <Avatar name={profile.name} className="size-32 border-4 border-white text-5xl" />
+            <div className="absolute -right-5 -bottom-2 flex" aria-hidden="true">
+              {profile.circles.map((id) => (
+                <img key={id} src={CIRCLES[id].portrait} alt="" className="-ml-5 size-12 max-w-none shrink-0 rounded-full border-2 border-rosa" />
+              ))}
+            </div>
           </div>
           <div>
             <p className="font-display text-xl font-semibold">{profile.circles.map((id) => CIRCLES[id].area).join(', ')}</p>
             <p>{MOMENTS[profile.moment]}.</p>
-            <button type="button" className="link" onClick={edit}>Editar perfil</button>
+            <div className="flex flex-wrap gap-x-6">
+              <button type="button" className="link" onClick={edit}>Editar perfil</button>
+              <a href="../?sobre" className="link">Sobre o STEMatch</a>
+            </div>
           </div>
         </div>
       </PageHeader>
       <main>
+        <Highlights profile={profile} />
         <Opportunities profile={profile} />
         <JobSearch profile={profile} />
         <People profile={profile} onEdit={edit} />

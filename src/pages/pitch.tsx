@@ -7,6 +7,7 @@ import { MARKET } from '../data/market.ts';
 import { isAccountEnabled } from '../lib/config.ts';
 import { formatMoney } from '../lib/money.ts';
 import { renderPage } from '../lib/renderPage.tsx';
+import { hasStoredSession } from '../lib/session.ts';
 
 /** Código do vídeo no YouTube (o trecho depois de "v="). Vazio, a seção não aparece. */
 const YOUTUBE_ID = '';
@@ -129,4 +130,8 @@ function Pitch() {
   );
 }
 
-renderPage(<Pitch />);
+// Quem já entrou vai direto para a área dela. "?sobre" e os links com âncora continuam abrindo o pitch.
+const wantsPitch = new URLSearchParams(location.search).has('sobre') || location.hash !== '';
+
+if (hasStoredSession() && !wantsPitch) location.replace('./perfil/');
+else renderPage(<Pitch />);

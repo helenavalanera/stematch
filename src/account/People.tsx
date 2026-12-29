@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { Avatar } from '../components/Avatar.tsx';
 import { ExternalLink } from '../components/ExternalLink.tsx';
 import { KINDS } from '../data/opportunities.ts';
 import { FEELINGS, MOMENTS } from '../data/profileOptions.ts';
@@ -116,9 +117,7 @@ function Person({ person, me, wasInvited, invitedMe, onInvite, onCancel, onRepor
 
   return (
     <li className="flex gap-5">
-      <span aria-hidden="true" className="grid size-20 shrink-0 place-items-center rounded-full bg-marinho font-display text-3xl font-bold text-rosa">
-        {person.name.trim().charAt(0).toUpperCase()}
-      </span>
+      <Avatar name={person.name} />
       <div className="min-w-0">
         <h3 className="text-2xl break-words">{person.name}</h3>
         {person.city && <p>{person.city}{common.sameCity && ', como você'}</p>}
