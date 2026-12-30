@@ -54,6 +54,10 @@ Tudo o que entra na `main` vai direto para o site. Por isso, cada mudança é re
 - Telas que funcionam a partir de 320 px de largura, com teclado e com a opção de reduzir movimento.
 - Nenhuma senha ou chave secreta. O arquivo `.env` nunca é enviado.
 
+## Licença
+
+Ao enviar código, você concorda em publicá-lo com a [licença MIT](LICENSE) do projeto.
+
 ## Resposta
 
 Uma pessoa mantém o projeto. Lemos tudo, mas não prometemos prazo.

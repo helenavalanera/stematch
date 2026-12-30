@@ -115,3 +115,13 @@ Você pode sugerir uma mulher, uma vaga ou um grupo, ou avisar sobre um erro, me
 A logo é desenho próprio (`src/components/Logo.tsx`; arquivos para uso fora do site em `logo/`). STEM e MATCH dividem o mesmo M. As letras partem da fonte Gabarito, de licença livre (SIL OFL).
 
 As fontes das histórias e os créditos das imagens estão ao lado de cada foto. As fotos das outras mulheres vêm do Wikimedia Commons, com autoria e licença.
+
+## Licença
+
+O código usa a [licença MIT](LICENSE): você pode usar, mudar e distribuir, desde que mantenha o aviso de autoria.
+
+A licença não cobre:
+
+- o nome STEMatch e a logo;
+- os textos do site, como histórias, biografias, cards e dicionário, que são de Helena de Oliveira Valanera;
+- as fotos e as fontes, que seguem a licença de cada uma.
