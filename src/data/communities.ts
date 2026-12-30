@@ -13,6 +13,7 @@ export const COMMUNITIES: Record<CircleId, Community[]> = {
     { name: 'PrograMaria', description: 'Guias e encontros sobre tecnologia para mulheres.', firstStep: 'Leia um dos guias para quem está começando.', url: 'https://www.programaria.org/' },
     { name: 'WoMakersCode', description: 'Oficinas e mentorias de tecnologia para mulheres, inclusive quem está mudando de carreira.', firstStep: 'Veja as próximas oficinas e mentorias.', url: 'https://womakerscode.org/' },
     { name: 'Feministech', description: 'Coletivo de mulheres e pessoas não binárias que compartilham o que aprendem sobre tecnologia.', firstStep: 'Assista a uma transmissão do coletivo.', url: 'https://feministech.com.br/' },
+    { name: 'Tech Sisters', description: 'Comunidade que promove o hackathon do qual o STEMatch participa.', firstStep: 'Acompanhe as novidades no Instagram.', url: 'https://www.instagram.com/tech.sisterss/' },
   ],
   katherine: [
     { name: 'PyLadies Brasil', description: 'Grupos em várias cidades para aprender Python e análise de dados.', firstStep: 'Procure o grupo mais perto de você.', url: 'https://brasil.pyladies.com/' },

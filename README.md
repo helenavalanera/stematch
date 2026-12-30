@@ -2,7 +2,7 @@
 
 **E se você já fizer parte?**
 
-Projeto individual para o hackathon Tech Sisters, Tema 03: plataforma de incentivo à entrada de mulheres em STEM (ciência, tecnologia, engenharia e matemática).
+Projeto individual para o hackathon [Tech Sisters](https://www.instagram.com/tech.sisterss/), Tema 03: plataforma de incentivo à entrada de mulheres em STEM (ciência, tecnologia, engenharia e matemática).
 
 ## O problema
 

@@ -73,7 +73,7 @@ renderPage(
             <p>É um site estático, hospedado na HostGator. As respostas e o seu espaço ficam só no navegador de quem usa.</p>
           )}
           <p>Tudo funciona pelo teclado, e as animações respeitam a preferência por menos movimento.</p>
-          <p className="text-base">Projeto individual para o hackathon Tech Sisters. Tema 03: plataforma de incentivo à entrada de mulheres em STEM.</p>
+          <p className="text-base">Projeto individual para o hackathon <a href="https://www.instagram.com/tech.sisterss/" target="_blank" rel="noopener noreferrer" className="underline">Tech Sisters<span className="sr-only"> (abre em nova aba)</span></a>. Tema 03: plataforma de incentivo à entrada de mulheres em STEM.</p>
         </Block>
       </main>
       <Footer root="../" />
