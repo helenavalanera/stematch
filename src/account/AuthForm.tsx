@@ -45,13 +45,13 @@ export function AuthForm() {
     if (mode === 'signUp') {
       const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: pageUrl() } });
       if (error) setMessage(authMessage(error));
-      else if (!data.session) setMessage('Enviamos um link para o seu e-mail. Abra-o para confirmar a conta. Se você já tem cadastro, entre com a sua senha.');
+      else if (!data.session) setMessage('Enviamos um link para confirmar a conta. Se não achar o e-mail, olhe a caixa de spam. Se você já tem cadastro, entre com a sua senha.');
     } else if (mode === 'signIn') {
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) setMessage(authMessage(error));
     } else {
       const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: pageUrl() });
-      setMessage(error ? authMessage(error) : 'Se houver uma conta com esse e-mail, o link para trocar a senha chega em instantes.');
+      setMessage(error ? authMessage(error) : 'Se houver uma conta com esse e-mail, o link para trocar a senha chega em instantes. Olhe também a caixa de spam.');
     }
     setIsSending(false);
   };

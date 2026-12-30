@@ -34,7 +34,7 @@ export const supabase = createClient(
 
 const AUTH_MESSAGES: Record<string, string> = {
   invalid_credentials: 'E-mail ou senha não conferem.',
-  email_not_confirmed: 'Confirme seu e-mail pelo link que enviamos antes de entrar.',
+  email_not_confirmed: 'Confirme seu e-mail pelo link que enviamos antes de entrar. Ele pode estar na caixa de spam.',
   weak_password: 'Escolha uma senha mais forte, com pelo menos 8 caracteres.',
   same_password: 'A nova senha precisa ser diferente da atual.',
   email_address_invalid: 'Confira o e-mail: esse endereço não foi aceito.',
