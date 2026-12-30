@@ -67,6 +67,15 @@ export function gapText(uf: State): string {
 /** O fim da régua dos gráficos de salário, em reais. */
 export const PAY_SCALE = 15000;
 
+/** Níveis de cor dentro das barras de salário, em reais. */
+export const PAY_LEVELS = [
+  { from: 0, color: '#fde6ed', label: 'até 3 mil' },
+  { from: 3000, color: '#e6aec4', label: '3 a 6 mil' },
+  { from: 6000, color: '#ad769f', label: '6 a 9 mil' },
+  { from: 9000, color: '#604c80', label: '9 a 12 mil' },
+  { from: 12000, color: '#14234f', label: '12 mil ou mais' },
+];
+
 /** Do menos aquecido ao mais aquecido. `from` é o menor valor de cada cor. */
 export const HEAT = [
   { from: 0, color: '#fde6ed', label: 'até 24' },

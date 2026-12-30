@@ -106,8 +106,9 @@ Para criar um cargo, inclua-o em `careers.ts` e copie uma pasta de `carreiras/`,
 | Comunidades | `src/data/communities.ts` |
 | Mapa, iniciativas on-line e eventos | `src/data/initiatives.ts` |
 | Projetos parceiros do Meninas Digitais (SBC) | `src/data/partners.ts` |
+| Logos das comunidades | `src/data/logos.ts` e `src/assets/logos/` |
 | Redes de outros países | `src/data/networks.ts` |
-| Dicionário | `src/data/terms.ts`; a ordem vem de `src/data/termViews.json`, gerado por `dados/termos.py` |
+| Vocabulário | `src/data/terms.ts`; a ordem vem de `src/data/termViews.json`, gerado por `dados/termos.py` |
 | Vagas, freelas, bolsas e cursos (somem após o prazo) | `src/data/opportunities.ts` |
 | Opções de momento e sentimento | `src/data/profileOptions.ts` e `supabase/schema.sql` |
 | Mercado e salários | `src/data/market.json`, gerado por `dados/mercado.py` |
@@ -133,4 +134,5 @@ A licença não cobre:
 
 - o nome STEMatch e a logo;
 - os textos do site, como histórias, biografias, cards e dicionário, que são de Helena de Oliveira Valanera;
-- as fotos e as fontes, que seguem a licença de cada uma.
+- as fotos e as fontes, que seguem a licença de cada uma;
+- os logos das comunidades, que pertencem a cada uma e só identificam os grupos.

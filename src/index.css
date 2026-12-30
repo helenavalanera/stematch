@@ -77,7 +77,14 @@
     font-size: 1.0625rem;
   }
 
-  /* Bloco de conteúdo da área pessoal. */
+  /* Ação secundária, ao lado de um botão cheio. */
+  .button-outline {
+    border: 2px solid var(--color-marinho);
+    background: transparent;
+    color: var(--color-marinho);
+  }
+
+  /* Bloco de conteúdo que não clica. */
   .panel {
     padding: 1.25rem;
     border: 1px solid rgb(20 35 79 / 0.15);

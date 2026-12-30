@@ -30,13 +30,13 @@ export function SiteNav({ root }: { root: Root }) {
           <LogoIcon className="h-12 sm:hidden" />
           <Logo className="hidden h-11 sm:block" />
         </a>
-        <ul className="hidden items-center gap-x-3 text-[0.9375rem] whitespace-nowrap xl:flex min-[90rem]:gap-x-5">{links}</ul>
+        <ul className="hidden items-center gap-x-3 text-[0.9375rem] whitespace-nowrap min-[88rem]:flex">{links}</ul>
         <div className="flex items-center gap-x-2">
           <a href={`${root}perfil/`} className="button min-h-11 px-5 py-1 text-base whitespace-nowrap">{isAccountEnabled && !hasStoredSession() ? 'Entrar' : 'Meu espaço'}</a>
-          <div className="xl:hidden"><SideMenu root={root} /></div>
+          <div className="min-[88rem]:hidden"><SideMenu root={root} /></div>
         </div>
       </div>
-      <ul className="-mx-5 mt-1 flex gap-x-6 overflow-x-auto px-5 whitespace-nowrap sm:-mx-10 sm:px-10 xl:hidden">{links}</ul>
+      <ul className="-mx-5 mt-1 flex gap-x-6 overflow-x-auto px-5 whitespace-nowrap sm:-mx-10 sm:px-10 min-[88rem]:hidden">{links}</ul>
     </nav>
   );
 }

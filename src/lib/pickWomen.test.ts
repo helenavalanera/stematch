@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { CARDS, type Answer, type CircleId } from '../data/cards.ts';
 import { WOMEN } from '../data/women.ts';
-import { circleOf, matchesPreference, pickWomen } from './pickWomen.ts';
+import { circleOf, matchesPreferences, pickWomen, type WomenPreferences } from './pickWomen.ts';
 
 const CIRCLES: CircleId[] = ['ada', 'bertha', 'enedina', 'katherine'];
 const answers: Answer[] = ['yes', 'no', 'yes', 'no', 'yes', 'no', 'no', 'yes', 'no', 'yes', 'no', 'no'];
@@ -28,11 +28,16 @@ test('"ver outras" não repete ninguém', () => {
   assert.ok(second.every((name) => !first.includes(name)));
 });
 
-test('quando ela escolhe um lugar ou momento, todas atendem', () => {
-  for (const preference of ['Nordeste', 'starting', 'switched'] as const) {
-    const picked = pickWomen(WOMEN, 'bertha', answers, { preference });
+test('quando ela escolhe lugares e momentos, todas atendem', () => {
+  const choices: WomenPreferences[] = [
+    { moments: [], places: ['Nordeste'] },
+    { moments: ['starting', 'switched'], places: [] },
+    { moments: ['building', 'established'], places: ['Nordeste', 'Sudeste'] },
+  ];
+  for (const preferences of choices) {
+    const picked = pickWomen(WOMEN, 'bertha', answers, { preferences });
     assert.ok(picked.length > 0);
-    assert.ok(picked.every((woman) => matchesPreference(woman, preference)));
+    assert.ok(picked.every((woman) => matchesPreferences(woman, preferences)));
   }
 });
 

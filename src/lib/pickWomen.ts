@@ -1,12 +1,21 @@
 import { CARDS, type Answer, type CircleId } from '../data/cards.ts';
 import type { Region, Stage, Woman } from '../data/women.ts';
 
-/** O que ela pode pedir no resultado: um lugar, um momento de carreira ou quem mudou de área. */
-export type Preference = Region | Stage | 'switched';
+export type Moment = Stage | 'switched';
 
-export function matchesPreference(woman: Woman, preference: Preference): boolean {
-  if (preference === 'switched') return woman.switched === true;
-  return woman.region === preference || woman.stage === preference;
+/** O que ela pode pedir: momentos de carreira e lugares. Lista vazia aceita todos. */
+export interface WomenPreferences {
+  moments: Moment[];
+  places: Region[];
+}
+
+export const NO_PREFERENCES: WomenPreferences = { moments: [], places: [] };
+
+export function matchesPreferences(woman: Woman, { moments, places }: WomenPreferences): boolean {
+  return (
+    (places.length === 0 || places.includes(woman.region)) &&
+    (moments.length === 0 || moments.some((moment) => (moment === 'switched' ? woman.switched : woman.stage === moment)))
+  );
 }
 
 const CIRCLE_OF = new Map(CARDS.map((card) => [card.interest, card.circleId]));
@@ -25,14 +34,14 @@ export function pickWomen(
   women: Woman[],
   circleId: CircleId,
   answers: Answer[],
-  { preference, seen = [], amount = 6 }: { preference?: Preference; seen?: string[]; amount?: number } = {},
+  { preferences = NO_PREFERENCES, seen = [], amount = 6 }: { preferences?: WomenPreferences; seen?: string[]; amount?: number } = {},
 ): Woman[] {
   const marked = CARDS.filter((_, index) => answers[index] === 'yes').map((card) => card.interest);
   const options = women.filter(
     (woman) =>
       circleOf(woman) === circleId &&
       !seen.includes(woman.name) &&
-      (!preference || matchesPreference(woman, preference)),
+      matchesPreferences(woman, preferences),
   );
   if (options.length === 0) return [];
 
@@ -54,7 +63,7 @@ export function pickWomen(
   while (picked.length < amount) {
     const hasPioneer = picked.some((woman) => woman.stage === 'pioneer');
     const available = queue.filter(
-      (woman) => !picked.includes(woman) && (preference === 'pioneer' || !hasPioneer || woman.stage !== 'pioneer'),
+      (woman) => !picked.includes(woman) && (preferences.moments.includes('pioneer') || !hasPioneer || woman.stage !== 'pioneer'),
     );
     if (available.length === 0) break;
     picked.push(available.reduce((best, woman) => (score(woman) > score(best) ? woman : best)));

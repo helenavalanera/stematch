@@ -15,5 +15,5 @@ export const RESOURCES: Resource[] = [
   { path: 'vagas/', title: 'Vagas e bolsas', purpose: 'Estágio, trainee, bolsa e curso, com o prazo à vista. O que já fechou sai da lista.' },
   { path: 'mapa/', title: 'Grupos e eventos', purpose: 'Do Acre ao Rio Grande do Sul, tem mulher se juntando para programar, pesquisar e montar robô. Ache quem está perto de você.' },
   { path: 'mulheres/', title: 'Mulheres da área', purpose: 'Enedina dava aulas e estudava à noite antes de se tornar a primeira engenheira negra do Brasil. Leia outras histórias como a dela.' },
-  { path: 'dicionario/', title: 'Dicionário', purpose: 'A vaga pedia back-end, API e UX, e você fechou a aba? Volte lá sabendo o que cada palavra quer dizer.' },
+  { path: 'dicionario/', title: 'Descomplique o vocabulário', purpose: 'A vaga pedia back-end, API e UX, e você fechou a aba? Volte lá sabendo o que cada palavra quer dizer.' },
 ];

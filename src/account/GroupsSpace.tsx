@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { StateSelect } from '../components/BrazilMap.tsx';
+import { CommunityLogo } from '../components/CommunityLogo.tsx';
 import { EventCalendar } from '../components/EventCalendar.tsx';
 import { COMMUNITIES } from '../data/communities.ts';
 import { INITIATIVES, INITIATIVE_KINDS, type State } from '../data/initiatives.ts';
@@ -53,6 +54,7 @@ export function GroupsSpace({ profile }: { profile: Profile }) {
         <ul className="mt-4 grid gap-4 xl:grid-cols-2">
           {(filter === 'online' ? online : near).map(({ name, tag, description, firstStep, url }) => (
             <li key={name} className="panel flex flex-col items-start">
+              <div className="mb-3"><CommunityLogo community={{ name, url }} /></div>
               <span className="rounded-md bg-rosa px-2.5 py-0.5 text-base font-semibold">{tag}</span>
               <h3 className="mt-3 text-2xl">{name}</h3>
               <p className="mt-1 mb-4">{description}{firstStep && <> <strong>Para começar:</strong> {firstStep}</>}</p>

@@ -21,7 +21,7 @@ function Dictionary() {
 
   return (
     <>
-      <PageHeader title="Dicionário descomplicado">
+      <PageHeader title="Descomplique o vocabulário">
         <p className="mt-6 max-w-[36rem] text-xl">Travou em uma palavra da vaga ou da aula? Procure aqui. Cada uma vem com um exemplo do dia a dia.</p>
         <p className="mt-4 max-w-[36rem]">As mais procuradas vêm primeiro. A ordem segue as visitas a cada assunto na Wikipédia em português, em novembro de 2026.</p>
       </PageHeader>
@@ -47,7 +47,7 @@ function Dictionary() {
           ))}
         </dl>
       </div>
-        <JoinInvite>Com o cadastro, você vê vagas da sua área já sabendo o que as palavras querem dizer.</JoinInvite>
+        <JoinInvite>As palavras já fazem sentido. Agora veja as vagas da sua área.</JoinInvite>
       </main>
       <Footer root="../" />
     </>

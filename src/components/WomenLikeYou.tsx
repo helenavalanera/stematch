@@ -1,22 +1,22 @@
 import { useRef, useState } from 'react';
 import type { Answer, CircleId } from '../data/cards.ts';
 import { WOMEN } from '../data/women.ts';
-import { pickWomen, type Preference } from '../lib/pickWomen.ts';
+import { NO_PREFERENCES, pickWomen, type WomenPreferences } from '../lib/pickWomen.ts';
 import { WomanItem } from './WomanItem.tsx';
 import { WomenFilter } from './WomenFilter.tsx';
 
 /** Mulheres reais do mesmo círculo, em lugares e momentos de carreira diferentes. */
 export function WomenLikeYou({ circleId, answers }: { circleId: CircleId; answers: Answer[] }) {
-  const [preference, setPreference] = useState<Preference>();
+  const [preferences, setPreferences] = useState(NO_PREFERENCES);
   const [seen, setSeen] = useState<string[]>([]);
   const list = useRef<HTMLDivElement>(null);
 
-  const women = pickWomen(WOMEN, circleId, answers, { preference, seen });
+  const women = pickWomen(WOMEN, circleId, answers, { preferences, seen });
   const next = [...seen, ...women.map((woman) => woman.name)];
-  const hasMore = pickWomen(WOMEN, circleId, answers, { preference, seen: next, amount: 1 }).length > 0;
+  const hasMore = pickWomen(WOMEN, circleId, answers, { preferences, seen: next, amount: 1 }).length > 0;
 
-  const choose = (value: Preference | undefined) => {
-    setPreference(value);
+  const choose = (value: WomenPreferences) => {
+    setPreferences(value);
     setSeen([]);
   };
 
@@ -31,7 +31,7 @@ export function WomenLikeYou({ circleId, answers }: { circleId: CircleId; answer
         <h2 className="max-w-[18ch] text-[clamp(2.25rem,5vw,4.5rem)] font-extrabold">Elas estão no seu círculo</h2>
         <p className="mt-5 max-w-[36rem] text-xl">Figuras públicas de lugares e momentos diferentes. Procure uma história parecida com a sua e acompanhe o trabalho dela.</p>
 
-        <div className="mt-8 max-w-[22rem]"><WomenFilter value={preference} onChange={choose} /></div>
+        <div className="mt-8 grid max-w-[44rem] gap-5 sm:grid-cols-2"><WomenFilter value={preferences} onChange={choose} /></div>
 
         <div ref={list} tabIndex={-1} role="group" aria-label="Mulheres do seu círculo" className="mt-12">
           {women.length === 0 && <p>Ainda não temos alguém assim no seu círculo. Tente outra opção.</p>}

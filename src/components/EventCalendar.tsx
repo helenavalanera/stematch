@@ -110,7 +110,7 @@ export function EventCalendar() {
               <p className="font-semibold">{item.date ? formatDate(item.date) : 'Data de 2027 a confirmar'}</p>
               <h4 className="mt-1 font-display text-2xl leading-tight font-bold">{item.name}</h4>
               <p className="mt-1">{item.detail}</p>
-              <ExternalLink href={item.url}>{`Abrir ${item.name}`}</ExternalLink>
+              <ExternalLink href={item.url} className="button button-small mt-3">{`Abrir ${item.name}`}</ExternalLink>
             </li>
           ))}
         </ul>
