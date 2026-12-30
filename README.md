@@ -28,7 +28,7 @@ Cada resumo leva a uma página completa:
 - `/dicionario/`: 100 termos técnicos com exemplos do dia a dia.
 - `/sobre/`: por que o projeto existe, as quatro histórias e como foi feito.
 
-**Meu espaço** (`/perfil/`) é a área pessoal, com menu lateral e um assunto por vez: feed de oportunidades e notícias, vagas escolhidas pela área e pelo momento, mercado, grupos e pessoas. Funciona de dois jeitos:
+**Meu espaço** (`/perfil/`) é a área pessoal, com menu lateral e um assunto por vez: "Meu match", com o resultado do quiz e o feed, vagas escolhidas pela área e pelo momento, mercado, grupos e "Minhas GirlMatches". Funciona de dois jeitos:
 
 - **Sem o Supabase:** ela monta o espaço sem conta, e tudo fica só no navegador.
 - **Com o Supabase:** há conta, e ela encontra outras usuárias da mesma área, começando por quem vive o mesmo momento. O LinkedIn só aparece quando as duas querem conversar.

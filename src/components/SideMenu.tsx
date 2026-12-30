@@ -11,7 +11,7 @@ export function SideMenu({ root }: { root: Root }) {
 
   return (
     <>
-      <button type="button" aria-haspopup="dialog" className="min-h-11 rounded-full border-2 border-marinho px-5 py-1 font-display text-base font-semibold" onClick={() => dialog.current?.showModal()}>Menu</button>
+      <button type="button" aria-haspopup="dialog" className="min-h-11 rounded-full border-2 border-marinho px-4 py-1 font-display sm:px-5 text-base font-semibold" onClick={() => dialog.current?.showModal()}>Menu</button>
       <dialog
         ref={dialog}
         aria-label="Menu"

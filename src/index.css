@@ -11,6 +11,11 @@
 }
 
 @layer base {
+  /* Espaço para o menu fixo não cobrir o título de quem chega por uma âncora. */
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
   body {
     background: var(--color-rosa-claro);
     color: var(--color-marinho);
@@ -90,6 +95,7 @@
     border: 1px solid rgb(20 35 79 / 0.15);
     border-radius: 1.25rem;
     background: white;
+    color: var(--color-marinho);
   }
 
   @media (min-width: 40rem) {

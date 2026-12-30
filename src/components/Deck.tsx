@@ -29,9 +29,9 @@ export function Deck({ answers, tiedCircles, onChoose, onAnswer, onUndo, onSeeRe
 
   return (
     <section id="cards" className="overflow-hidden bg-rosa">
-      <div className="px-5 pt-2 pb-2 sm:px-10 sm:pt-3"><SiteNav root="./" /></div>
+      <SiteNav root="./" />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-x-12 gap-y-5 px-5 pb-6 sm:px-10 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[1fr_1.05fr] lg:pb-8">
+      <div className="mx-auto grid max-w-7xl items-center gap-x-12 gap-y-5 px-5 pt-6 pb-6 sm:px-10 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[1fr_1.05fr] lg:pt-0 lg:pb-8">
         <div className="text-center lg:text-left">
           <h1 className="text-[clamp(2.25rem,6.6vw,6.25rem)] leading-[0.95] font-extrabold">Encontre o seu match em STEM</h1>
           <p className="mx-auto mt-3 max-w-[32rem] lg:mx-0 lg:mt-7 lg:text-xl">

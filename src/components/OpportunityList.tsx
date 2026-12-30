@@ -2,6 +2,7 @@ import type { CircleId } from '../data/cards.ts';
 import { openOpportunities, type Kind } from '../data/opportunities.ts';
 import { formatDate } from '../lib/dates.ts';
 import { ExternalLink } from './ExternalLink.tsx';
+import { KindTag } from './KindTag.tsx';
 
 interface OpportunityListProps {
   kind: Kind;
@@ -16,7 +17,10 @@ export function OpportunityList({ kind, circleIds, amount }: OpportunityListProp
     <ul className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {openOpportunities(kind, { circleIds }).slice(0, amount).map((item) => (
         <li key={item.organization + item.title} className="panel flex flex-col items-start">
-          <p className="rounded-md bg-rosa px-2.5 py-0.5 text-base font-semibold">{item.deadline ? `Até ${formatDate(item.deadline)}` : 'Sem prazo'}</p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <KindTag tag={item.tag ?? item.kind} />
+            <span className="text-base font-semibold">{item.deadline ? `Até ${formatDate(item.deadline)}` : 'Sem prazo'}</span>
+          </div>
           <h3 className="mt-3 text-2xl leading-tight">{item.title}</h3>
           <p className="mt-1 font-semibold">{item.organization}</p>
           <p className="mt-2 mb-5">{item.description}{item.inEnglish && ' Site em inglês.'}</p>

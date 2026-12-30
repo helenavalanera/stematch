@@ -16,7 +16,7 @@ export function OpportunityCard({ item, reasons = [], children }: OpportunityCar
   return (
     <>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <KindTag kind={item.kind} />
+        <KindTag tag={item.tag ?? item.kind} />
         <span className="text-base font-semibold">{item.deadline ? `Até ${formatDate(item.deadline)}` : 'Sem prazo'}</span>
       </div>
       <h3 className="mt-3 text-2xl leading-tight">{item.title}</h3>

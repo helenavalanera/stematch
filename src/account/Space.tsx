@@ -7,6 +7,7 @@ import { Feed } from './Feed.tsx';
 import { GroupsSpace } from './GroupsSpace.tsx';
 import { JobsSpace } from './JobsSpace.tsx';
 import { MarketSpace } from './MarketSpace.tsx';
+import { MatchCard } from './MatchCard.tsx';
 import { SPACES, type SpaceId } from './spaces.ts';
 import type { Profile } from './supabase.ts';
 
@@ -16,7 +17,7 @@ const readSpace = (): SpaceId => SPACES.find(({ id }) => `#${id}` === location.h
 
 interface SpaceProps {
   profile: Profile;
-  /** O que aparece em "Pessoas". */
+  /** O que aparece em "Minhas GirlMatches". */
   people: ReactNode;
   /** O que aparece em "Meu perfil". */
   children: ReactNode;
@@ -47,10 +48,7 @@ export function Space({ profile, people, children }: SpaceProps) {
             <LogoIcon className="h-10 sm:hidden" />
             <Logo className="hidden h-9 sm:block" />
           </a>
-          <div className="flex items-center gap-x-5">
-            <a href="../?site" className="link text-base">Voltar ao site</a>
-            <a href="#perfil" aria-label="Meu perfil" className="rounded-full"><Avatar name={profile.name} className="size-11 text-base" /></a>
-          </div>
+          <a href="#perfil" aria-label="Meu perfil" className="rounded-full"><Avatar name={profile.name} className="size-11 text-base" /></a>
         </div>
       </header>
 
@@ -82,7 +80,7 @@ export function Space({ profile, people, children }: SpaceProps) {
             <p className="mt-1">{profile.circles.map((id) => CIRCLES[id].area).join(', ')}. {MOMENTS[profile.moment]}. <a href="#perfil" className="underline">Mudar</a></p>
           )}
           <div className="mt-6">
-            {current === 'inicio' && <Feed profile={profile} />}
+            {current === 'inicio' && <><MatchCard /><Feed profile={profile} /></>}
             {current === 'vagas' && <JobsSpace profile={profile} />}
             {current === 'mercado' && <MarketSpace profile={profile} />}
             {current === 'grupos' && <GroupsSpace profile={profile} />}
@@ -100,7 +98,7 @@ export function Space({ profile, people, children }: SpaceProps) {
               <a
                 href={`#${id}`}
                 aria-current={id === current ? 'page' : undefined}
-                className="group flex min-h-16 flex-col items-center justify-center gap-0.5 text-[0.8125rem] font-semibold"
+                className="group flex min-h-16 flex-col items-center justify-center gap-0.5 text-xs font-semibold tracking-tight"
               >
                 <span className="rounded-full px-3.5 py-0.5 group-aria-[current=page]:bg-rosa"><Icon path={icon} /></span>{short}
               </a>

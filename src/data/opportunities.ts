@@ -12,8 +12,13 @@ export const KINDS = {
 
 export type Kind = keyof typeof KINDS;
 
+/** O que aparece na etiqueta. Mentoria, evento e projeto ficam no grupo dos cursos, mas têm nome e cor próprios. */
+export type Tag = Kind | 'mentoring' | 'event' | 'project';
+
 export interface Opportunity {
   kind: Kind;
+  /** Só quando a etiqueta é diferente do grupo. */
+  tag?: Tag;
   title: string;
   organization: string;
   description: string;
@@ -62,10 +67,10 @@ export const OPPORTUNITIES: Opportunity[] = [
   { kind: 'course', title: 'Lições e desafios de dados', organization: 'Kaggle', description: 'Aulas curtas para praticar e montar portfólio.', circleIds: ['katherine'], url: 'https://www.kaggle.com/learn', inEnglish: true },
   { kind: 'course', title: 'Excel, projetos e IA', organization: 'Fundação Bradesco', description: 'Cursos introdutórios, gratuitos e on-line.', circleIds: ['katherine', 'enedina'], url: 'https://www.ev.org.br/cursos' },
   { kind: 'course', title: 'Cursos on-line gratuitos', organization: 'Escola Virtual Gov (Enap)', description: 'Análise de informações e gestão, no seu ritmo.', circleIds: ['katherine', 'enedina', 'bertha'], url: 'https://www.escolavirtual.gov.br/' },
-  { kind: 'course', title: 'Mentoria gratuita', organization: 'Mulheres de Produto', description: 'Para crescer, mudar de área ou começar. O último ciclo de 2026 encerrou: acompanhe o próximo.', circleIds: ['enedina', 'ada'], moments: ['switch', 'growing', 'return'], url: 'https://www.mulheresdeproduto.com/mentoria' },
-  { kind: 'course', title: 'Programas estudantis', organization: 'SAE Brasil', description: 'Equipes universitárias projetam veículos e competem entre si.', circleIds: ['enedina'], moments: ['first'], url: 'https://saebrasil.org.br/programas-estudantis/' },
-  { kind: 'course', title: 'Ciência cidadã', organization: 'Zooniverse', description: 'Ajude em pesquisas de verdade, sem formação na área.', circleIds: ['bertha'], url: 'https://www.zooniverse.org/projects', inEnglish: true },
-  { kind: 'course', title: 'Simpósios e editais', organization: 'Parent in Science', description: 'Apoio a mães na carreira científica.', circleIds: ['bertha'], url: 'https://www.parentinscience.com/' },
+  { kind: 'course', tag: 'mentoring', title: 'Mentoria gratuita', organization: 'Mulheres de Produto', description: 'Para crescer, mudar de área ou começar. O último ciclo de 2026 encerrou: acompanhe o próximo.', circleIds: ['enedina', 'ada'], moments: ['switch', 'growing', 'return'], url: 'https://www.mulheresdeproduto.com/mentoria' },
+  { kind: 'course', tag: 'project', title: 'Programas estudantis', organization: 'SAE Brasil', description: 'Equipes universitárias projetam veículos e competem entre si.', circleIds: ['enedina'], moments: ['first'], url: 'https://saebrasil.org.br/programas-estudantis/' },
+  { kind: 'course', tag: 'project', title: 'Ciência cidadã', organization: 'Zooniverse', description: 'Ajude em pesquisas de verdade, sem formação na área.', circleIds: ['bertha'], url: 'https://www.zooniverse.org/projects', inEnglish: true },
+  { kind: 'course', tag: 'event', title: 'Simpósios e editais', organization: 'Parent in Science', description: 'Apoio a mães na carreira científica.', circleIds: ['bertha'], url: 'https://www.parentinscience.com/' },
 ];
 
 interface Filter {

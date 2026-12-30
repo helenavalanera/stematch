@@ -64,7 +64,7 @@ export function LocalAccount() {
   );
 }
 
-/** Enquanto não há contas, a aba Pessoas mostra figuras públicas da área dela. */
+/** Enquanto não há contas, "Minhas GirlMatches" mostra figuras públicas da área dela. */
 function PublicWomen({ profile }: { profile: Profile }) {
   const women = profile.circles.flatMap((id) => pickWomen(WOMEN, id, [], { amount: profile.circles.length > 1 ? 3 : 6 }));
 

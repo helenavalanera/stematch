@@ -109,7 +109,7 @@ function Women({ profile }: { profile: Profile }) {
           <li key={woman.name}><strong className="block">{woman.name}</strong>{woman.place}</li>
         ))}
       </ul>
-      <a href="#pessoas" className="link mt-2 text-base">Ver pessoas</a>
+      <a href="#pessoas" className="link mt-2 text-base">Ver mais mulheres</a>
     </section>
   );
 }
