@@ -31,7 +31,7 @@ function Jobs() {
             </section>
           ))}
         </div>
-        <JoinInvite>Com o cadastro, as oportunidades da sua área e do seu momento aparecem primeiro.</JoinInvite>
+        <JoinInvite>Diga a sua área e o seu momento. As oportunidades certas aparecem primeiro, com o motivo.</JoinInvite>
       </main>
       <Footer root="../" />
     </>

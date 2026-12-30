@@ -1,14 +1,14 @@
 import { Footer } from '../components/Footer.tsx';
 import { JoinInvite } from '../components/JoinInvite.tsx';
 import { PageHeader } from '../components/PageHeader.tsx';
-import { careersOf } from '../data/careers.ts';
+import { CAREERS, careersOf } from '../data/careers.ts';
 import { TIMELINE } from '../data/circles.ts';
 import { formatMoney } from '../lib/money.ts';
 import { renderPage } from '../lib/renderPage.tsx';
 
 renderPage(
   <>
-    <PageHeader title="12 trabalhos que você talvez não chamasse de STEM">
+    <PageHeader title={`${CAREERS.length} trabalhos que você talvez não chamasse de STEM`}>
       <p className="mt-6 max-w-[36rem] text-xl">Abra um trabalho e veja como é o dia dela, quanto ela ganha e qual pode ser o seu primeiro passo.</p>
     </PageHeader>
     <main>
@@ -28,7 +28,7 @@ renderPage(
         </section>
       ))}
     </div>
-        <JoinInvite>Com o cadastro, você recebe buscas de vaga prontas para a sua área e a sua cidade.</JoinInvite>
+        <JoinInvite>Você recebe buscas de vaga prontas para a sua área e a sua cidade.</JoinInvite>
       </main>
     <Footer root="../" />
   </>,

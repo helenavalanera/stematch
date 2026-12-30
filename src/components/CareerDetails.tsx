@@ -7,7 +7,7 @@ interface CareerDetailsProps {
   heading: 'h2' | 'h4';
 }
 
-/** O que ela faz, quanto ganha e como começar. Usado na página inicial e na página de cada cargo. */
+/** O que ela faz, quanto ganha e como começar. Usado na página de cada cargo. */
 export function CareerDetails({ career, heading: Heading }: CareerDetailsProps) {
   const { salary, example } = career;
 

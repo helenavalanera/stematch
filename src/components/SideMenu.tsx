@@ -1,8 +1,8 @@
 import { useRef } from 'react';
-import { RESOURCES } from '../data/resources.ts';
+import { MATCH_TITLE, RESOURCES } from '../data/resources.ts';
 import type { Root } from './SiteNav.tsx';
 
-const QUIZ = { path: 'descobrir/', title: 'Quiz', purpose: '12 cards sobre o que você já fez. Leva poucos minutos e não pede cadastro.' };
+const MATCH = { path: '', title: MATCH_TITLE, purpose: '12 cards sobre o que você já fez. Leva poucos minutos e não pede cadastro.' };
 
 /** Barra lateral. O <dialog> do navegador já cuida do foco e da tecla Esc. */
 export function SideMenu({ root }: { root: Root }) {
@@ -11,7 +11,7 @@ export function SideMenu({ root }: { root: Root }) {
 
   return (
     <>
-      <button type="button" aria-haspopup="dialog" className="button min-h-11 px-5 py-1 text-base" onClick={() => dialog.current?.showModal()}>Menu</button>
+      <button type="button" aria-haspopup="dialog" className="min-h-11 rounded-full border-2 border-marinho px-5 py-1 font-display text-base font-semibold" onClick={() => dialog.current?.showModal()}>Menu</button>
       <dialog
         ref={dialog}
         aria-label="Menu"
@@ -24,7 +24,7 @@ export function SideMenu({ root }: { root: Root }) {
             <button type="button" className="link" onClick={close}>Fechar</button>
           </div>
           <ul className="mt-2 border-b-2 border-marinho">
-            {[QUIZ, ...RESOURCES].map(({ path, title, purpose }) => (
+            {[MATCH, ...RESOURCES].map(({ path, title, purpose }) => (
               <li key={path} className="border-t-2 border-marinho">
                 <a href={root + path} onClick={close} className="group block py-4">
                   <span className="font-display text-2xl leading-tight font-bold group-hover:underline">{title}</span>

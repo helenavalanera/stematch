@@ -10,21 +10,28 @@ STEM parece um lugar distante, feito só de programadores, gênios da matemátic
 
 ## A solução
 
-O site abre com o pitch, na página inicial. De lá, ela vai para o quiz, em `/descobrir/`, e segue estes passos:
+A página inicial segue a ordem das dúvidas de quem ainda não se vê na área: isso é para mim, que trabalho é esse, há vaga e quanto paga.
 
-1. **Cards:** quiz com 12 situações do cotidiano, três por área, e duas respostas: "Já fiz" ou "Não fiz". Cada resposta desenha um pedaço de um círculo. Se duas áreas empatam, ela escolhe entre elas.
-2. **Resultado:** a afinidade com exatas, biológicas, computação e engenharia. Aparece o círculo dela, com uma das quatro principais (Ada Lovelace, Bertha Lutz, Enedina Marques ou Katherine Johnson) e seis outras mulheres de uma lista de 200, em lugares e momentos de carreira diferentes.
-3. **Nossa comunidade:** o convite para o cadastro e as primeiras vagas da área dela.
-4. **Outras comunidades:** links reais, com indicação de idioma.
-5. **Explore:** seis páginas, cada uma com a sua função:
-   - `/vagas/`: vagas, freelas, bolsas, estudo fora e cursos, que somem depois do prazo.
-   - `/mapa/`: grupos, clubes de ciências e projetos por estado, o que é gratuito e on-line, eventos do ano e redes de outros países.
-   - `/perspectivas/`: mapa de calor do mercado e salário das mulheres por área, com microdados do IBGE.
-   - `/carreiras/`: três cargos por área, com o que ela faz, como começar e quanto ganha.
-   - `/dicionario/`: 100 termos técnicos com exemplos do dia a dia, dos mais procurados aos menos.
-   - `/mulheres/`: figuras públicas de STEM, com busca, ordem alfabética e formulário para sugerir outras.
-6. **Portal (com conta):** vagas, freelas, bolsas, estudo fora e cursos escolhidos por círculo e momento, além de buscas de vaga prontas.
-7. **Segundo match:** mulheres do mesmo círculo, começando por quem vive o mesmo momento e sente o mesmo. O LinkedIn só aparece quando as duas querem conversar.
+1. **Encontre o seu match:** 12 situações do cotidiano, três por área, e duas respostas: "Já fiz" ou "Não fiz". Se duas áreas empatam, ela escolhe entre elas.
+2. **Resultado:** a afinidade com exatas, biológicas, computação e engenharia, seis mulheres da área (de uma lista de 200) e comunidades para participar.
+3. **Carreiras do dia a dia:** do app que ela abriu ao raio-x que ela fez, cada cena leva a um cargo.
+4. **Mercado e salários:** os cinco estados mais aquecidos, onde elas ganham mais e onde a diferença para eles é menor.
+5. **Próximos passos:** vagas e bolsas, grupos e eventos, mulheres da área.
+
+Cada resumo leva a uma página completa:
+
+- `/carreiras/`: 14 cargos, com o que ela faz, como começar e quanto ganha.
+- `/perspectivas/`: mapa do mercado, contratação por cargo, empresas com programas para mulheres e mapa de salários, com microdados do IBGE.
+- `/vagas/`: vagas, freelas, bolsas, estudo fora e cursos, que somem depois do prazo.
+- `/mapa/`: grupos e projetos por estado, o que é gratuito e on-line, e eventos do ano.
+- `/mulheres/`: figuras públicas de STEM, com busca e formulário para sugerir outras.
+- `/dicionario/`: 100 termos técnicos com exemplos do dia a dia.
+- `/sobre/`: por que o projeto existe, as quatro histórias e como foi feito.
+
+**Meu espaço** (`/perfil/`) é a área pessoal, com menu lateral e um assunto por vez: feed de oportunidades e notícias, vagas escolhidas pela área e pelo momento, mercado, grupos e pessoas. Funciona de dois jeitos:
+
+- **Sem o Supabase:** ela monta o espaço sem conta, e tudo fica só no navegador.
+- **Com o Supabase:** há conta, e ela encontra outras usuárias da mesma área, começando por quem vive o mesmo momento. O LinkedIn só aparece quando as duas querem conversar.
 
 Não é teste vocacional: não há nota nem promessa de talento.
 
@@ -41,7 +48,7 @@ npm install
 npm run dev
 ```
 
-Sem configurar o Supabase, tudo funciona, menos o cadastro, que fica escondido. Nesse caso, os convites para o cadastro levam ao quiz.
+Sem configurar o Supabase, tudo funciona, menos a conta e a conversa entre usuárias.
 
 | Comando | O que faz |
 |---|---|
@@ -93,7 +100,9 @@ Para criar um cargo, inclua-o em `careers.ts` e copie uma pasta de `carreiras/`,
 | Cards | `src/data/cards.ts` |
 | Histórias e fontes | `src/data/circles.ts` |
 | 200 mulheres de referência | `src/data/women.ts` |
-| Cargos e salários | `src/data/careers.ts` |
+| Cargos, salários e contratação | `src/data/careers.ts` |
+| Cenas do dia a dia da página inicial | `src/data/everyday.ts` |
+| Empresas com programas para mulheres | `src/data/companies.ts` |
 | Comunidades | `src/data/communities.ts` |
 | Mapa, iniciativas on-line e eventos | `src/data/initiatives.ts` |
 | Projetos parceiros do Meninas Digitais (SBC) | `src/data/partners.ts` |
@@ -102,9 +111,9 @@ Para criar um cargo, inclua-o em `careers.ts` e copie uma pasta de `carreiras/`,
 | Vagas, freelas, bolsas e cursos (somem após o prazo) | `src/data/opportunities.ts` |
 | Opções de momento e sentimento | `src/data/profileOptions.ts` e `supabase/schema.sql` |
 | Mercado e salários | `src/data/market.json`, gerado por `dados/mercado.py` |
-| Páginas do menu lateral, do rodapé e de "Explore" | `src/data/resources.ts` |
+| Páginas do menu e do rodapé | `src/data/resources.ts` |
 | Notícias | `src/data/news.ts` |
-| Vídeo do pitch | `src/pages/pitch.tsx` |
+| Vídeo do projeto | `src/pages/sobre.tsx` |
 
 ## Como participar
 

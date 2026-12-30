@@ -36,8 +36,8 @@ export function Result({ answers, circleId, headingRef, onRestart }: ResultProps
           </p>
           {circle && <Affinity answers={answers} />}
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-            <a href="#comunidade" className="button button-light">Conheça a nossa comunidade</a>
-            <a href={`../carreiras/${circle ? `#${circle.id}` : ''}`} className="link">{circle ? 'Ver trabalhos da minha área' : 'Ver as carreiras'}</a>
+            <a href={circle ? '#parecidas' : '#comunidades'} className="button button-light">{circle ? 'Conhecer mulheres da área' : 'Ver comunidades'}</a>
+            <a href={`./carreiras/${circle ? `#${circle.id}` : ''}`} className="link">{circle ? 'Ver trabalhos da minha área' : 'Ver as carreiras'}</a>
             <button type="button" className="link" onClick={onRestart}>Refazer os cards</button>
           </div>
         </div>

@@ -1,24 +1,23 @@
-import { RESOURCES } from '../data/resources.ts';
+import { MATCH_TITLE, RESOURCES } from '../data/resources.ts';
 import { Logo } from './Logo.tsx';
 import type { Root } from './SiteNav.tsx';
 
 export function Footer({ root }: { root: Root }) {
   const columns = [
     {
-      title: 'Pitch e hackathon',
+      title: 'Sobre',
       links: [
-        { title: 'Pitch do projeto', url: root },
-        { title: 'As quatro histórias', url: `${root}#historias` },
-        { title: 'Como foi feito', url: `${root}#como-foi-feito` },
+        { title: 'Por que o STEMatch existe', url: `${root}sobre/` },
+        { title: 'As quatro histórias', url: `${root}sobre/#historias` },
+        { title: 'Privacidade', url: `${root}privacidade/` },
         { title: 'Código no GitHub', url: 'https://github.com/helenavalanera/stematch' },
       ],
     },
     {
       title: 'Conheça a plataforma',
       links: [
-        { title: 'Quiz', url: `${root}descobrir/` },
+        { title: MATCH_TITLE, url: root },
         ...RESOURCES.map(({ path, title }) => ({ title, url: root + path })),
-        { title: 'Privacidade', url: `${root}privacidade/` },
       ],
     },
   ];

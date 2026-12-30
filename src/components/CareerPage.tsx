@@ -18,7 +18,7 @@ export function CareerPage({ career }: { career: Career }) {
     <>
       <PageHeader title={career.title} root="../../">
         <p className="mt-6 max-w-[36rem] text-xl">{career.hook}: também é aí que ela trabalha.</p>
-        <a href="../../descobrir/" className="button mt-8">Descobrir se combina comigo</a>
+        <a href="../../" className="button mt-8">Descobrir se combina comigo</a>
       </PageHeader>
       <main>
         <section className="bg-white px-5 py-14 sm:px-10 sm:py-20">
@@ -35,7 +35,7 @@ export function CareerPage({ career }: { career: Career }) {
             <a href="../../carreiras/" className="link">Todos os cargos</a>
           </p>
         </section>
-        <JoinInvite root="../../">Com o cadastro, você vê vagas desta área e conhece mulheres que vivem o mesmo momento.</JoinInvite>
+        <JoinInvite root="../../">Diga o seu momento e veja vagas, grupos e buscas prontas para esta área.</JoinInvite>
       </main>
       <Footer root="../../" />
     </>

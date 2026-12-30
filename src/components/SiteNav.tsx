@@ -1,3 +1,4 @@
+import { MATCH_TITLE, RESOURCES } from '../data/resources.ts';
 import { isAccountEnabled } from '../lib/config.ts';
 import { hasStoredSession } from '../lib/session.ts';
 import { Logo, LogoIcon } from './Logo.tsx';
@@ -7,24 +8,16 @@ import { SideMenu } from './SideMenu.tsx';
 export type Root = './' | '../' | '../../';
 
 // Na ordem da jornada: descobrir, entender a área e, então, agir.
-const PAGES = [
-  { path: 'descobrir/', title: 'Quiz' },
-  { path: 'mulheres/', title: 'Mulheres da área' },
-  { path: 'carreiras/', title: 'Carreiras' },
-  { path: 'dicionario/', title: 'Dicionário' },
-  { path: 'perspectivas/', title: 'Perspectivas' },
-  { path: 'vagas/', title: 'Vagas e bolsas' },
-  { path: 'mapa/', title: 'Grupos e eventos' },
-];
+const PAGES = [{ path: '', title: MATCH_TITLE }, ...RESOURCES];
+
+/** A página inicial é a única que usa './'. */
+const isCurrent = (path: string, root: Root) => (path ? location.pathname.endsWith(`/${path}`) : root === './');
 
 /** Menu do topo. Em telas largas as páginas ficam na mesma linha; nas menores, numa faixa que desliza. */
 export function SiteNav({ root }: { root: Root }) {
-  // Na abertura o nome já aparece grande, e no celular a logo completa não cabe: nos dois casos, só o ícone.
-  const isHome = root === './';
-
   const links = PAGES.map(({ path, title }) => (
     <li key={path} className="shrink-0">
-      <a href={root + path} aria-current={location.pathname.endsWith(`/${path}`) ? 'page' : undefined} className="link aria-[current=page]:decoration-4">
+      <a href={root + path} aria-current={isCurrent(path, root) ? 'page' : undefined} className="link aria-[current=page]:decoration-4">
         {title}
       </a>
     </li>
@@ -34,12 +27,12 @@ export function SiteNav({ root }: { root: Root }) {
     <nav aria-label="Principal" className="mx-auto max-w-7xl text-base">
       <div className="flex items-center justify-between gap-4">
         <a href={root} aria-label="STEMatch, início" className="inline-flex min-h-11 shrink-0 items-center">
-          <LogoIcon className={isHome ? 'h-12' : 'h-12 sm:hidden'} />
-          {!isHome && <Logo className="hidden h-11 sm:block" />}
+          <LogoIcon className="h-12 sm:hidden" />
+          <Logo className="hidden h-11 sm:block" />
         </a>
-        <ul className="hidden items-center gap-x-5 whitespace-nowrap xl:flex">{links}</ul>
-        <div className="flex items-center gap-x-5">
-          {isAccountEnabled && <a href={`${root}perfil/`} className="link whitespace-nowrap">{hasStoredSession() ? 'Meu perfil' : 'Entrar'}</a>}
+        <ul className="hidden items-center gap-x-3 text-[0.9375rem] whitespace-nowrap xl:flex min-[90rem]:gap-x-5">{links}</ul>
+        <div className="flex items-center gap-x-2">
+          <a href={`${root}perfil/`} className="button min-h-11 px-5 py-1 text-base whitespace-nowrap">{isAccountEnabled && !hasStoredSession() ? 'Entrar' : 'Meu espaço'}</a>
           <div className="xl:hidden"><SideMenu root={root} /></div>
         </div>
       </div>

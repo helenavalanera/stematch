@@ -111,7 +111,7 @@ function InitiativeMap() {
             ))}
           </div>
         </section>
-        <JoinInvite>Com o cadastro, você também conhece mulheres da sua área que vivem o mesmo momento.</JoinInvite>
+        <JoinInvite title="Descubra quais grupos combinam com você">Escolha a sua área e o seu estado e veja só os grupos e eventos que servem para você.</JoinInvite>
       </main>
       <Footer root="../" />
     </>

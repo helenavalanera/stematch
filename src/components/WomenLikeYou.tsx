@@ -42,7 +42,8 @@ export function WomenLikeYou({ circleId, answers }: { circleId: CircleId; answer
 
         <div className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-3">
           {women.length > 0 && <button type="button" className="button" onClick={showNext}>{hasMore ? 'Ver outras mulheres' : 'Voltar ao começo'}</button>}
-          <a href="../mulheres/" className="link">Conhecer outras mulheres da área</a>
+          <a href="./mulheres/" className="link">Conhecer outras mulheres da área</a>
+          <a href="#comunidades" className="link">Encontrar comunidades</a>
         </div>
       </div>
     </section>

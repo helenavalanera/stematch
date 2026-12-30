@@ -1,7 +1,8 @@
 Options -Indexes
 ErrorDocument 404 "Página não encontrada. Volte ao início do STEMatch."
-# O pitch virou a página inicial.
-RedirectMatch 301 ^/pitch/?$ /
+# Endereços antigos: o quiz é a página inicial, e a apresentação virou "Sobre".
+RedirectMatch 301 ^/descobrir/?$ /
+RedirectMatch 301 ^/pitch/?$ /sobre/
 
 AddType image/webp .webp
 AddType font/woff2 .woff2

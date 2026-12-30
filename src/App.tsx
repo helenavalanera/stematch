@@ -2,11 +2,13 @@ import { motion, useReducedMotion } from 'motion/react';
 import { useRef, useState } from 'react';
 import { Communities } from './components/Communities.tsx';
 import { Deck } from './components/Deck.tsx';
-import { Explore } from './components/Explore.tsx';
 import { Footer } from './components/Footer.tsx';
-import { OurCommunity } from './components/OurCommunity.tsx';
 import { Result } from './components/Result.tsx';
 import { WomenLikeYou } from './components/WomenLikeYou.tsx';
+import { CareerScenes } from './home/CareerScenes.tsx';
+import { MarketStrip } from './home/MarketStrip.tsx';
+import { NextSteps } from './home/NextSteps.tsx';
+import { PayHighlights } from './home/PayHighlights.tsx';
 import { CARDS, type Answer, type CircleId } from './data/cards.ts';
 import { findCircle, findCircles } from './lib/match.ts';
 import { NO_ANSWERS, useStoredAnswers } from './lib/useStoredAnswers.ts';
@@ -69,15 +71,13 @@ export default function App() {
         />
         {isResultOpen && <Result answers={answers} circleId={circleId} headingRef={resultHeading} onRestart={restart} />}
         {isResultOpen && circleId && <WomenLikeYou circleId={circleId} answers={answers} />}
-        {isResultOpen && (
-          <>
-            <OurCommunity circleId={circleId ?? selectedArea} />
-            <Communities selected={selectedArea} onSelect={setChosenArea} />
-          </>
-        )}
-        <Explore />
+        {isResultOpen && <Communities selected={selectedArea} onSelect={setChosenArea} />}
+        <CareerScenes />
+        <MarketStrip />
+        <PayHighlights />
+        <NextSteps />
       </main>
-      <Footer root="../" />
+      <Footer root="./" />
 
       {/* O azul-marinho do resultado toma a tela em círculo antes de mostrar a seção. */}
       {isRevealing && (
