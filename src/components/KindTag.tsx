@@ -11,5 +11,5 @@ const TAGS: Record<Kind, { label: string; color: string }> = {
 
 export function KindTag({ kind }: { kind: Kind }) {
   const { label, color } = TAGS[kind];
-  return <span className={`inline-block rounded-full px-3 py-0.5 text-base font-semibold text-marinho ${color}`}>{label}</span>;
+  return <span className={`inline-block rounded-md px-2.5 py-0.5 text-base font-semibold text-marinho ${color}`}>{label}</span>;
 }

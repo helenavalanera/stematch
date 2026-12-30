@@ -1,10 +1,10 @@
 import { NEWS, type NewsItem } from '../data/news.ts';
-import { CHECKED_ON, KINDS, OPPORTUNITIES, suitsMoment, type Kind, type Opportunity } from '../data/opportunities.ts';
+import { CHECKED_ON, OPPORTUNITIES, suitsMoment, type Kind, type Opportunity } from '../data/opportunities.ts';
 import type { Moment } from '../data/profileOptions.ts';
 import type { CircleId } from '../data/cards.ts';
 import { todayInBrasilia } from './dates.ts';
 
-interface Interests {
+export interface Interests {
   circles: CircleId[];
   moment: Moment;
   goals: Kind[];
@@ -33,40 +33,31 @@ export function suggestionsFor(profile: Interests, today = todayInBrasilia(), am
     .map((item) => ({
       item,
       reasons: [
-        'da sua área',
+        'é da sua área',
         ...(profile.goals.includes(item.kind) ? ['é o que você procura'] : []),
         ...(suitsMoment(item, profile.moment) ? ['combina com o seu momento'] : []),
       ],
     }));
 }
 
-export type Activity =
-  | { type: 'update'; id: string; date: string; kind: Kind; open: number }
+/** As inscrições que vencem primeiro. */
+export const deadlinesFor = (profile: Interests, today = todayInBrasilia(), amount = 3) =>
+  openFor(profile, today).filter(({ deadline }) => deadline).sort(byDeadline).slice(0, amount);
+
+export type Post =
+  | { type: 'opportunity'; id: string; date: string; item: Opportunity; reasons: string[] }
   | { type: 'news'; id: string; date: string; item: NewsItem };
 
-/**
- * O que mudou desde a última conferência, do mais recente para o mais antigo.
- * Um aviso por tipo de oportunidade (o que ela procura vem antes) e as últimas notícias.
- */
-export function activitiesFor(profile: Interests, today = todayInBrasilia()): Activity[] {
-  const open = openFor(profile, today);
-  const wanted = (kind: Kind) => Number(profile.goals.includes(kind));
-
-  const updates = (Object.keys(KINDS) as Kind[])
-    .sort((a, b) => wanted(b) - wanted(a))
-    .map((kind) => ({
-      type: 'update' as const,
-      id: `${kind}-${CHECKED_ON}`,
-      date: CHECKED_ON,
-      kind,
-      open: open.filter((item) => item.kind === kind).length,
-    }))
-    .filter((update) => update.open > 0)
-    .slice(0, 3);
+/** O feed: as oportunidades que mais combinam com ela, com uma notícia a cada duas. */
+export function feedFor(profile: Interests, today = todayInBrasilia()): Post[] {
   const news = [...NEWS]
     .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, 3)
     .map((item) => ({ type: 'news' as const, id: item.url, date: item.date, item }));
+  const opportunities = suggestionsFor(profile, today, 2 * news.length)
+    .map(({ item, reasons }) => ({ type: 'opportunity' as const, id: item.organization + item.title, date: CHECKED_ON, item, reasons }));
 
-  return [...updates, ...news].sort((a, b) => b.date.localeCompare(a.date));
+  return [
+    ...opportunities.flatMap((post, index) => (index % 2 === 1 && news[(index - 1) / 2] ? [post, news[(index - 1) / 2]] : [post])),
+    ...news.slice(Math.floor(opportunities.length / 2)),
+  ];
 }

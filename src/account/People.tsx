@@ -16,10 +16,9 @@ interface Invite {
 
 interface PeopleProps {
   profile: Profile;
-  onEdit: () => void;
 }
 
-export function People({ profile, onEdit }: PeopleProps) {
+export function People({ profile }: PeopleProps) {
   const [people, setPeople] = useState<Profile[] | null>(null);
   const [invites, setInvites] = useState<Invite[]>([]);
   const [message, setMessage] = useState('');
@@ -63,25 +62,23 @@ export function People({ profile, onEdit }: PeopleProps) {
   };
 
   return (
-    <section aria-labelledby="pessoas" className="bg-rosa px-5 py-16 sm:px-10 sm:py-24">
-      <div className="mx-auto max-w-7xl">
-        <h2 id="pessoas" className="max-w-[16ch] text-[clamp(2.25rem,5vw,4.5rem)]">Quem está no mesmo momento</h2>
+    <>
         {profile.is_visible ? (
-          <p className="mt-5 max-w-[36rem]">Mulheres do seu círculo, começando por quem tem mais em comum com você. O LinkedIn só aparece quando as duas querem conversar.</p>
+          <p className="max-w-[40rem]">Mulheres do seu círculo, começando por quem tem mais em comum com você. O LinkedIn só aparece quando as duas querem conversar.</p>
         ) : (
-          <div className="mt-5 max-w-[36rem] space-y-5">
+          <div className="panel space-y-4">
             <p>Seu perfil está oculto. Para conhecer outras mulheres, você também precisa aparecer para elas.</p>
-            <button type="button" className="button" onClick={onEdit}>Mudar no perfil</button>
+            <a href="#perfil" className="button button-small">Mudar no perfil</a>
           </div>
         )}
         {people?.length === 0 && (
-          <p className="mt-5 max-w-[36rem]">
+          <p className="panel mt-4">
             Você é a primeira por aqui. Convide uma amiga para responder aos cards: quando ela entrar no mesmo círculo, vocês aparecem uma para a outra.
           </p>
         )}
         <Message>{message}</Message>
         {people && people.length > 0 && (
-          <ul className="mt-6 grid gap-x-16 gap-y-12 md:grid-cols-2">
+          <ul className="mt-4 grid gap-4 xl:grid-cols-2">
             {people.map((person) => (
               <Person
                 key={person.id}
@@ -96,8 +93,7 @@ export function People({ profile, onEdit }: PeopleProps) {
             ))}
           </ul>
         )}
-      </div>
-    </section>
+    </>
   );
 }
 
@@ -116,10 +112,10 @@ function Person({ person, me, wasInvited, invitedMe, onInvite, onCancel, onRepor
   const tastes = [...common.goals.map((goal) => KINDS[goal]), ...common.interests];
 
   return (
-    <li className="flex gap-5">
+    <li className="panel flex gap-5">
       <Avatar name={person.name} />
       <div className="min-w-0">
-        <h3 className="text-2xl break-words">{person.name}</h3>
+        <h2 className="text-2xl break-words">{person.name}</h2>
         {person.city && <p>{person.city}{common.sameCity && ', como você'}</p>}
         <p className={common.sameMoment ? 'mt-2 font-semibold' : 'mt-2'}>{MOMENTS[person.moment]}{common.sameMoment && ', como você'}.</p>
         {person.feeling && (
@@ -141,7 +137,7 @@ function Person({ person, me, wasInvited, invitedMe, onInvite, onCancel, onRepor
           {!wasInvited && (
             <>
               {invitedMe && <p className="mb-2 font-semibold">Ela quer conversar com você.</p>}
-              <button type="button" className="button" onClick={onInvite}>{invitedMe ? 'Aceitar' : 'Quero conversar'}</button>
+              <button type="button" className="button button-small" onClick={onInvite}>{invitedMe ? 'Aceitar' : 'Quero conversar'}</button>
             </>
           )}
           {wasInvited && <div><button type="button" className="link" onClick={onCancel}>Desfazer</button></div>}

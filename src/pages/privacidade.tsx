@@ -6,14 +6,14 @@ import { renderPage } from '../lib/renderPage.tsx';
 renderPage(
   <>
     <PageHeader title="Privacidade">
-      <p className="mt-6 text-xl">Atualizada em 28 de dezembro de 2026.</p>
+      <p className="mt-6 text-xl">Atualizada em 30 de dezembro de 2026.</p>
     </PageHeader>
     <main>
       <div className="mx-auto max-w-[46rem] space-y-5 px-5 py-14 sm:py-20 [&_h2]:pt-7 [&_h2]:text-3xl [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6">
       <p>O STEMatch é um projeto individual de Helena de Oliveira Valanera, criado para um hackathon. Você pode usar os cards, as vagas, o mapa, as carreiras e as comunidades sem criar conta.</p>
 
       <h2>Sem conta</h2>
-      <p>Suas respostas aos cards ficam só no seu navegador. O STEMatch não usa cookies de publicidade nem ferramentas de rastreamento.</p>
+      <p>Suas respostas aos cards, as curtidas e o estado que você escolhe ficam só no seu navegador. O mesmo vale para o espaço montado sem conta: nada é enviado, e você pode apagar tudo na aba "Meu perfil". O STEMatch não usa cookies de publicidade nem ferramentas de rastreamento.</p>
 
       <h2>Quando você sugere uma mulher</h2>
       <p>Guardamos o nome, o link público e o motivo que você escreveu, sem registrar quem enviou. Só a pessoa responsável pelo projeto lê. Sugira apenas figuras públicas.{!isAccountEnabled && ' Enquanto o cadastro não abre, a sugestão vai para a página do projeto no GitHub, que é pública e mostra a sua conta de lá.'}</p>

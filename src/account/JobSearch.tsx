@@ -20,10 +20,9 @@ export function JobSearch({ profile }: { profile: Profile }) {
   const careers = profile.circles.flatMap(careersOf);
 
   return (
-    <section aria-labelledby="busca" className="bg-white px-5 py-16 sm:px-10 sm:py-24">
-      <div className="mx-auto max-w-7xl">
-        <h2 id="busca" className="max-w-[16ch] text-[clamp(2.25rem,5vw,4.5rem)]">Como procurar vaga sem se perder</h2>
-        <div className="mt-10 grid gap-x-16 gap-y-12 lg:grid-cols-2">
+    <div className="mt-4 grid items-start gap-4 xl:grid-cols-2">
+          <section className="panel">
+            <h2 className="mb-4 text-2xl">Como procurar vaga sem se perder</h2>
           <ol className="list-decimal space-y-4 pl-6">
             <li><strong>Leia três vagas antes de se candidatar.</strong> Anote as palavras que se repetem e use as que são verdade no seu currículo.</li>
             <li><strong>Separe o que é obrigatório do que é desejável.</strong> Faltar um item desejável não elimina você.</li>
@@ -31,8 +30,9 @@ export function JobSearch({ profile }: { profile: Profile }) {
             <li><strong>Fale com alguém da área antes de enviar.</strong> Uma pergunta curta e específica funciona melhor do que pedir emprego.</li>
             <li><strong>Desconfie de vaga que cobra taxa ou pede dados bancários no início.</strong> Confira o endereço da empresa antes de responder.</li>
           </ol>
-          <div>
-            <h3 className="text-3xl">Buscas prontas{profile.city && ` em ${profile.city}`}</h3>
+          </section>
+          <section className="panel">
+            <h2 className="text-2xl">Buscas prontas{profile.city && ` em ${profile.city}`}</h2>
             <p className="mt-2 text-base">A busca da Gupy abre com vagas de todo o país.</p>
             <ul className="mt-4 border-b-2 border-marinho">
               {careers.map(({ id, title, searchTerms: [term] }) => (
@@ -45,9 +45,7 @@ export function JobSearch({ profile }: { profile: Profile }) {
                 </li>
               ))}
             </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+          </section>
+    </div>
   );
 }

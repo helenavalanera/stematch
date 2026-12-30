@@ -1,16 +1,12 @@
 import type { Session, User } from '@supabase/supabase-js';
 import { useCallback, useEffect, useState } from 'react';
-import { Avatar } from '../components/Avatar.tsx';
+import { Footer } from '../components/Footer.tsx';
 import { PageHeader } from '../components/PageHeader.tsx';
-import { CIRCLES } from '../data/circles.ts';
-import { MOMENTS } from '../data/profileOptions.ts';
 import { AuthForm } from './AuthForm.tsx';
-import { Highlights } from './Highlights.tsx';
-import { JobSearch } from './JobSearch.tsx';
 import { NewPasswordForm } from './NewPasswordForm.tsx';
-import { Opportunities } from './Opportunities.tsx';
 import { People } from './People.tsx';
-import { ProfileForm } from './ProfileForm.tsx';
+import { ProfileForm, type ProfileData } from './ProfileForm.tsx';
+import { Space } from './Space.tsx';
 import { PROFILE_COLUMNS, isRecoveryLink, supabase, type Profile } from './supabase.ts';
 
 export function Account() {
@@ -22,17 +18,18 @@ export function Account() {
     return () => data.subscription.unsubscribe();
   }, []);
 
-  if (session === undefined) return <PageHeader title="Meu perfil" />;
+  if (session === undefined) return <PageHeader title="Meu espaço" />;
 
   if (!session || isRecovering) {
     return (
       <>
-        <PageHeader title="Entre no portal">
-          <p className="mt-6 max-w-[36rem] text-xl">Diga em que momento você está e veja vagas, bolsas e mulheres que vivem o mesmo.</p>
+        <PageHeader title="Entre no seu espaço">
+          <p className="mt-6 max-w-[36rem] text-xl">Notícias, vagas e grupos escolhidos para você, e mulheres que vivem o mesmo momento.</p>
         </PageHeader>
         <main className="mx-auto max-w-7xl px-5 py-14 sm:px-10 sm:py-20">
           {session ? <NewPasswordForm onDone={() => setIsRecovering(false)} /> : <AuthForm />}
         </main>
+        <Footer root="../" />
       </>
     );
   }
@@ -43,23 +40,25 @@ function Dashboard({ user }: { user: User }) {
   const userId = user.id;
   const [profile, setProfile] = useState<Profile | null>();
   const [hasError, setHasError] = useState(false);
-  const [isEditing, setIsEditing] = useState(false);
 
   const load = useCallback(async () => {
     const { data, error } = await supabase.from('profiles').select(PROFILE_COLUMNS).eq('id', userId).maybeSingle<Profile>();
     setHasError(error !== null);
     if (!error) setProfile(data);
-    setIsEditing(false);
-    window.scrollTo(0, 0);
   }, [userId]);
 
   useEffect(() => {
     void load();
   }, [load]);
 
-  const edit = () => {
-    setIsEditing(true);
-    window.scrollTo(0, 0);
+  const save = async ({ contacts, ...data }: ProfileData) => {
+    const saved = await supabase.from('profiles').upsert({ id: userId, ...data });
+    const { error } = saved.error
+      ? saved
+      : await supabase.from('contacts').upsert({ profile_id: userId, linkedin_url: contacts?.linkedin_url ?? '' });
+    if (error) return false;
+    await load();
+    return true;
   };
 
   if (hasError) {
@@ -69,58 +68,27 @@ function Dashboard({ user }: { user: User }) {
       </PageHeader>
     );
   }
-  if (profile === undefined) return <PageHeader title="Meu perfil" />;
+  if (profile === undefined) return <PageHeader title="Meu espaço" />;
 
-  if (!profile || isEditing) {
+  if (!profile) {
     return (
       <>
-        <PageHeader title={profile ? 'Meu perfil' : 'Boas-vindas'} />
+        <PageHeader title="Boas-vindas" />
         <main className="mx-auto max-w-7xl px-5 py-14 sm:px-10 sm:py-20">
-          <ProfileForm
-            userId={userId}
-            suggestedName={user.user_metadata.full_name ?? user.user_metadata.name}
-            profile={profile}
-            onSaved={load}
-            onCancel={profile ? () => setIsEditing(false) : undefined}
-          />
+          <ProfileForm suggestedName={user.user_metadata.full_name ?? user.user_metadata.name} profile={null} onSave={save} />
           <AccountActions />
         </main>
+        <Footer root="../" />
       </>
     );
   }
 
   return (
-    <>
-      <PageHeader compact title={`Olá, ${profile.name.split(' ')[0]}`}>
-        <div className="mt-5 flex items-center gap-x-9">
-          <div className="relative">
-            <Avatar name={profile.name} className="size-20 border-4 border-white text-3xl sm:size-24" />
-            <div className="absolute -right-5 -bottom-2 flex" aria-hidden="true">
-              {profile.circles.map((id) => (
-                <img key={id} src={CIRCLES[id].portrait} alt="" className="-ml-5 size-9 max-w-none shrink-0 rounded-full border-2 border-rosa" />
-              ))}
-            </div>
-          </div>
-          <div>
-            <p className="font-display text-xl font-semibold">{profile.circles.map((id) => CIRCLES[id].area).join(', ')}</p>
-            <p>{MOMENTS[profile.moment]}.</p>
-            <div className="flex flex-wrap gap-x-6">
-              <button type="button" className="link" onClick={edit}>Editar perfil</button>
-              <a href="../?sobre" className="link">Sobre o STEMatch</a>
-            </div>
-          </div>
-        </div>
-      </PageHeader>
-      <main>
-        <Highlights profile={profile} />
-        <Opportunities profile={profile} />
-        <JobSearch profile={profile} />
-        <People profile={profile} onEdit={edit} />
-        <div className="mx-auto max-w-7xl px-5 pb-16 sm:px-10">
-          <AccountActions />
-        </div>
-      </main>
-    </>
+    <Space profile={profile} people={<People profile={profile} />}>
+      {/* A chave refaz o formulário com o que foi salvo. */}
+      <ProfileForm key={JSON.stringify(profile)} profile={profile} onSave={save} />
+      <AccountActions />
+    </Space>
   );
 }
 
