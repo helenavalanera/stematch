@@ -17,8 +17,8 @@ const { womenShare, womenPay, menPay } = MARKET.brazil;
 const JOURNEY = [
   { title: '12 cenas do dia a dia', text: 'Comparar gastos, pesquisar por horas, consertar algo em casa. Para cada card, só duas respostas: "Já fiz" e "Não fiz".' },
   { title: 'O nome técnico do que você já faz', text: 'O resultado mostra quanto disso é computação, biológicas, engenharia ou exatas, e apresenta mulheres que trabalham na área.' },
-  { title: 'Vaga, prazo e gente da área', text: `Dali, dá para se candidatar a uma vaga${isAccountEnabled ? ', conversar com quem está no mesmo momento' : ''} e achar um grupo no seu estado.` },
-  { title: 'Salário na mesa antes da escolha', text: 'Um mapa mostra onde há trabalho e quanto ganham as mulheres em cada área, com dados do IBGE.' },
+  { title: 'Vagas abertas e gente da área', text: `Dali, dá para se candidatar a uma vaga${isAccountEnabled ? ', conversar com quem está no mesmo momento' : ''} e achar um grupo no seu estado.` },
+  { title: 'Quanto se ganha em cada área', text: 'Um mapa mostra onde há trabalho e quanto ganham as mulheres em cada área, com dados do IBGE.' },
 ];
 
 function Block({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
@@ -42,7 +42,7 @@ function Pitch() {
           <div className="grid gap-x-16 gap-y-4 lg:grid-cols-2">
             <p className="font-display text-[clamp(1.75rem,3.6vw,3.25rem)] leading-tight font-semibold">E se você já fizer parte?</p>
             <div>
-              <p className="max-w-[34rem] text-xl">A porta de entrada para mulheres que ainda não se veem em ciência, tecnologia, engenharia e matemática.</p>
+              <p className="max-w-[34rem] text-xl">Para mulheres que ainda não se veem em ciência, tecnologia, engenharia e matemática.</p>
               <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-2">
                 <a href="./descobrir/" className="button">Descobrir minha área</a>
                 <a href="#problema" className="link">Ver o pitch</a>
@@ -70,7 +70,7 @@ function Pitch() {
             <div>
               <h2 className="text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold">De cada 100 pessoas em STEM, {womenShare} são mulheres</h2>
               <p className="mt-6 max-w-[34rem] text-xl">STEM parece um lugar distante, feito só de programadores, gênios da matemática e cientistas. Muitas mulheres nem chegam a considerar essas áreas, porque não se sentem parte.</p>
-              <p className="mt-4 max-w-[34rem] text-xl">E quem entra ainda encontra distância: em cargos de nível superior, metade delas ganha até {formatMoney(womenPay.middle)}. Entre eles, a metade vai até {formatMoney(menPay.middle)}.</p>
+              <p className="mt-4 max-w-[34rem] text-xl">E quem entra ganha menos: em cargos de nível superior, metade delas ganha até {formatMoney(womenPay.middle)}. Entre eles, a metade vai até {formatMoney(menPay.middle)}.</p>
               <p className="mt-5 text-base">Brasil, outubro de 2025 a setembro de 2026. Cálculo nosso com dados do IBGE. <a href="./perspectivas/" className="underline">Veja como foi feito</a>.</p>
             </div>
             <div aria-hidden="true" className="grid grid-cols-10 gap-2 sm:gap-3">
@@ -81,16 +81,16 @@ function Pitch() {
           </div>
         </section>
 
-        <Block title="A virada">
+        <Block title="Por que criei o STEMatch">
           <p>Eu cursava engenharia e ainda não sabia se STEM era para mim.</p>
           <p>Pesquisando, entendi que já praticava isso antes da faculdade, por exemplo mexendo com planilhas.</p>
-          <p>O STEMatch nasceu dessa descoberta: a pergunta não é se você leva jeito, e sim se você já faz parte.</p>
+          <p>O STEMatch nasceu daí. Em vez de perguntar se você leva jeito, ele pergunta o que você já fez.</p>
           <p className="text-base">Helena de Oliveira Valanera, criadora do STEMatch</p>
         </Block>
 
         <section className="bg-white px-5 py-16 sm:px-10 sm:py-24">
           <div className="mx-auto max-w-7xl">
-            <h2 className="max-w-[16ch] text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold">Da planilha de casa à vaga aberta</h2>
+            <h2 className="max-w-[16ch] text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold">Do quiz até a vaga</h2>
             <ol className="mt-12 grid gap-x-16 md:grid-cols-2">
               {JOURNEY.map(({ title, text }, index) => (
                 <li key={title} className="grid grid-cols-[3.5rem_1fr] border-t-2 border-marinho py-8">
@@ -122,7 +122,7 @@ function Pitch() {
 
         <section className="bg-marinho px-5 py-20 text-center text-white sm:px-10 sm:py-28">
           <Logo className="mx-auto w-full max-w-[20rem] text-rosa" />
-          <h2 className="mx-auto mt-6 max-w-[14ch] text-[clamp(2.5rem,7vw,6rem)] font-extrabold">Falta a sua peça</h2>
+          <h2 className="mx-auto mt-6 max-w-[14ch] text-[clamp(2.5rem,7vw,6rem)] font-extrabold">Veja qual é a sua área</h2>
           <p className="mx-auto mt-5 max-w-[32rem] text-xl">Responda a 12 cards sobre o que você já fez. Sem cadastro.</p>
           <a href="./descobrir/" className="button button-light mt-9">Descobrir minha área</a>
         </section>

@@ -10,16 +10,16 @@ export function OurCommunity({ circleId }: { circleId: CircleId }) {
         <h2 className="max-w-[16ch] text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold">Conheça a nossa comunidade</h2>
         {isAccountEnabled ? (
           <>
-            <p className="mt-5 max-w-[38rem] text-xl">Ninguém precisa entrar em STEM sozinha. Aqui, a sua área vira um ponto de encontro:</p>
+            <p className="mt-5 max-w-[38rem] text-xl">Com a sua conta, você encontra:</p>
             <ul className="mt-8 grid gap-x-12 gap-y-7 md:grid-cols-3">
               <li><strong className="font-display text-2xl">Pessoas</strong><p className="mt-1">Mulheres da sua área que vivem o mesmo momento. O contato só aparece quando as duas querem.</p></li>
               <li><strong className="font-display text-2xl">Oportunidades</strong><p className="mt-1">Vagas, freelas, bolsas e estudo fora, começando pelo que serve para você.</p></li>
-              <li><strong className="font-display text-2xl">Direção</strong><p className="mt-1">Buscas de vaga prontas para a sua cidade.</p></li>
+              <li><strong className="font-display text-2xl">Buscas</strong><p className="mt-1">Links prontos para procurar vaga na sua cidade.</p></li>
             </ul>
             <a href="../perfil/" className="button button-light mt-10">Entre para a nossa comunidade</a>
           </>
         ) : (
-          <p className="mt-5 max-w-[38rem] text-xl">Ninguém precisa entrar em STEM sozinha. O cadastro ainda não abriu, mas as vagas da sua área e as comunidades abaixo já estão abertas, sem conta.</p>
+          <p className="mt-5 max-w-[38rem] text-xl">O cadastro ainda não abriu, mas você já pode ver as vagas da sua área e as comunidades abaixo, sem conta.</p>
         )}
 
         <h3 className="mt-16 text-3xl sm:text-4xl">Vagas da sua área</h3>

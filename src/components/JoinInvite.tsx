@@ -13,7 +13,7 @@ export function JoinInvite({ root = '../', children }: JoinInviteProps) {
     <section className="bg-marinho px-5 py-16 text-white sm:px-10 sm:py-20">
       <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-x-12 gap-y-8">
         <div className="max-w-[38rem]">
-          <h2 className="text-[clamp(2.25rem,5vw,4rem)] font-extrabold">{isAccountEnabled ? 'Fique por dentro' : 'Ainda não sabe a sua área?'}</h2>
+          <h2 className="text-[clamp(2.25rem,5vw,4rem)] font-extrabold">{isAccountEnabled ? 'Crie a sua conta' : 'Ainda não sabe a sua área?'}</h2>
           <p className="mt-4 text-xl">{isAccountEnabled ? children : 'Responda a 12 cards sobre o que você já fez e veja por onde começar.'}</p>
         </div>
         <a href={root + (isAccountEnabled ? 'perfil/' : 'descobrir/')} className="button button-light">{isAccountEnabled ? 'Criar meu cadastro' : 'Fazer o quiz'}</a>

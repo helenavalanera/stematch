@@ -52,14 +52,14 @@ export const CARDS: Card[] = [
     theme: 'Hobby',
     statement: 'Já passei horas pesquisando um assunto só por curiosidade.',
     interest: 'Pesquisar a fundo',
-    bridge: 'Toda pesquisa começa com alguém que não se contentou com o resumo.',
+    bridge: 'Passar horas atrás de uma resposta é boa parte do trabalho de pesquisa.',
   },
   {
     circleId: 'ada',
     theme: 'Séries',
     statement: 'Já adivinhei o final de uma série juntando os detalhes.',
     interest: 'Séries de mistério',
-    bridge: 'Entender como partes pequenas se conectam é a base de qualquer sistema.',
+    bridge: 'Quem programa também junta pistas pequenas para entender por que algo deu errado.',
   },
   {
     circleId: 'katherine',
@@ -73,14 +73,14 @@ export const CARDS: Card[] = [
     theme: 'Séries',
     statement: 'Já montei, consertei ou reformei alguma coisa em casa.',
     interest: 'Reformas e bastidores',
-    bridge: 'Tempo, material e ordem certa: é assim que uma obra acontece.',
+    bridge: 'Uma obra também depende de tempo, material e ordem certa.',
   },
   {
     circleId: 'bertha',
     theme: 'Séries',
     statement: 'Já terminei um documentário e fui procurar mais sobre o tema.',
     interest: 'Documentários',
-    bridge: 'Observar o mundo e perguntar por quê é o ponto de partida da ciência.',
+    bridge: 'Um estudo costuma começar assim, com uma pergunta que sobrou de outro.',
   },
   {
     circleId: 'ada',
@@ -101,14 +101,14 @@ export const CARDS: Card[] = [
     theme: 'Hobby',
     statement: 'Já olhei para uma ponte ou um brinquedo e quis saber como funciona.',
     interest: 'Reformas e bastidores',
-    bridge: 'Querer saber como as coisas ficam de pé é o começo da engenharia.',
+    bridge: 'Engenheiras calculam por que uma ponte fica de pé e o que a faria cair.',
   },
   {
     circleId: 'bertha',
     theme: 'Hobby',
     statement: 'Já cuidei de uma planta ou de um bicho e notei o que fazia bem a ele.',
     interest: 'Pesquisar a fundo',
-    bridge: 'Observar um ser vivo e anotar o que muda é o começo da biologia.',
+    bridge: 'Biólogas também observam um ser vivo e anotam o que muda.',
   },
 ];
 

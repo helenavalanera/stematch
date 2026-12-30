@@ -10,7 +10,7 @@ STEM parece um lugar distante, feito só de programadores, gênios da matemátic
 
 ## A solução
 
-O site abre com o pitch, na página inicial. De lá, ela vai para o quiz, em `/descobrir/`, e segue esta jornada:
+O site abre com o pitch, na página inicial. De lá, ela vai para o quiz, em `/descobrir/`, e segue estes passos:
 
 1. **Cards:** quiz com 12 situações do cotidiano, três por área, e duas respostas: "Já fiz" ou "Não fiz". Cada resposta desenha um pedaço de um círculo. Se duas áreas empatam, ela escolhe entre elas.
 2. **Resultado:** a afinidade com exatas, biológicas, computação e engenharia. Aparece o círculo dela, com uma das quatro principais (Ada Lovelace, Bertha Lutz, Enedina Marques ou Katherine Johnson) e seis outras mulheres de uma lista de 200, em lugares e momentos de carreira diferentes.

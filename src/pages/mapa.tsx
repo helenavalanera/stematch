@@ -32,7 +32,7 @@ function InitiativeMap() {
   return (
     <>
       <PageHeader title="Tem gente perto de você">
-        <p className="mt-6 max-w-[36rem] text-xl">Começar sozinha é mais difícil. Toque no seu estado e veja quem já se reúne por perto. Mais abaixo, o que dá para fazer de casa e um calendário para se programar.</p>
+        <p className="mt-6 max-w-[36rem] text-xl">Toque no seu estado e veja quem já se reúne por perto. Mais abaixo, tem o que dá para fazer de casa e um calendário de eventos.</p>
       </PageHeader>
       <main>
         <section className="mx-auto grid max-w-7xl items-start gap-x-16 gap-y-10 px-5 py-14 sm:px-10 sm:py-20 lg:grid-cols-2">

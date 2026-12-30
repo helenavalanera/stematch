@@ -11,7 +11,7 @@ export interface NewsItem {
 export const NEWS: NewsItem[] = [
   {
     title: 'Empresa de tecnologia de MS fecha o ano com 57% de mulheres',
-    summary: 'A Digix, fundada por Suely Almoas, vai na contramão do setor: no ritmo atual, o país só chegaria ao equilíbrio entre especialistas em TI por volta de 2110.',
+    summary: 'A Digix, fundada por Suely Almoas, é exceção no setor: no ritmo atual, o país só chegaria ao equilíbrio entre especialistas em TI por volta de 2110.',
     source: 'O Jacaré',
     date: '2026-12-22',
     url: 'https://www.ojacare.com.br/2026/12/22/na-contramao-do-pais-empresa-de-tecnologia-de-ms-fecha-2026-com-57-de-mulheres-na-equipe/',

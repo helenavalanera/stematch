@@ -29,7 +29,7 @@ export function WomenLikeYou({ circleId, answers }: { circleId: CircleId; answer
     <section id="parecidas" className="bg-rosa px-5 py-16 sm:px-10 sm:py-24">
       <div className="mx-auto max-w-7xl">
         <h2 className="max-w-[18ch] text-[clamp(2.25rem,5vw,4.5rem)] font-extrabold">Elas estão no seu círculo</h2>
-        <p className="mt-5 max-w-[36rem] text-xl">Figuras públicas de lugares e momentos diferentes. Procure quem tem algo de você e acompanhe o trabalho dela.</p>
+        <p className="mt-5 max-w-[36rem] text-xl">Figuras públicas de lugares e momentos diferentes. Procure uma história parecida com a sua e acompanhe o trabalho dela.</p>
 
         <div className="mt-8 max-w-[22rem]"><WomenFilter value={preference} onChange={choose} /></div>
 

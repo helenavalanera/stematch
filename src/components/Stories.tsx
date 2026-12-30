@@ -5,7 +5,7 @@ export function Stories() {
   return (
     <section id="historias" className="bg-rosa px-5 py-20 sm:px-10 sm:py-28">
       <div className="mx-auto max-w-7xl">
-        <h2 className="max-w-[16ch] text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold">Antes dos grandes feitos, havia uma rotina</h2>
+        <h2 className="max-w-[16ch] text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold">O que elas faziam no dia a dia</h2>
         <ol className="mt-14 grid gap-x-16 gap-y-16 lg:grid-cols-2">
           {TIMELINE.map((circle) => (
             <li key={circle.id} className="grid items-start gap-x-8 gap-y-5 sm:grid-cols-[11rem_1fr]">

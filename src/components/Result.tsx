@@ -27,12 +27,12 @@ export function Result({ answers, circleId, headingRef, onRestart }: ResultProps
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2 ref={headingRef} tabIndex={-1} className="text-[clamp(2.25rem,4.4vw,4rem)] font-extrabold">
-            {circle ? `${isTie ? 'Você escolheu começar por' : 'Sua maior afinidade é com'} ${circle.area.toLowerCase()}.` : 'Nenhum card pareceu com você. E tudo bem.'}
+            {circle ? `${isTie ? 'Você escolheu começar por' : 'Sua maior afinidade é com'} ${circle.area.toLowerCase()}.` : 'Nenhum card pareceu com você.'}
           </h2>
           <p className="mt-6 max-w-[34rem] text-xl">
             {circle
-              ? `Você se parece com ${nameList.format(names)}. É um ponto de partida, não um diagnóstico: as outras áreas continuam abertas.`
-              : 'Doze cards não resumem ninguém. Dê uma olhada nas carreiras e veja se alguma desperta curiosidade.'}
+              ? `Você se parece com ${nameList.format(names)}. Use como ponto de partida: as outras áreas continuam abertas.`
+              : 'São só doze situações. Dê uma olhada nas carreiras e veja se alguma desperta curiosidade.'}
           </p>
           {circle && <Affinity answers={answers} />}
           <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">

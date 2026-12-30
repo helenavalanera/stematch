@@ -32,7 +32,7 @@ function Women() {
   return (
     <>
       <PageHeader title="Conheça outras mulheres da área">
-        <p className="mt-6 max-w-[38rem] text-xl">Separamos {WOMEN.length} mulheres para você se inspirar e seguimos buscando novas. Todas são figuras públicas: tem quem está começando, quem mudou de área, quem já chegou longe e quem abriu caminho.</p>
+        <p className="mt-6 max-w-[38rem] text-xl">Reunimos {WOMEN.length} figuras públicas. Tem quem está começando, quem mudou de área, quem já chegou longe e quem abriu caminho. Seguimos procurando mais.</p>
         <p className="mt-4 max-w-[38rem]">Cada história tem uma fonte e, quando existe, um canal público para você acompanhar.</p>
         <a href="#sugerir" className="button mt-7">Sugerir uma mulher</a>
       </PageHeader>

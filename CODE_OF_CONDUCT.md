@@ -1,6 +1,6 @@
 # Código de conduta
 
-O STEMatch existe para que mais mulheres se sintam parte de STEM. Quem participa do projeto precisa se sentir segura e respeitada.
+Queremos que quem participa do STEMatch se sinta segura e respeitada.
 
 ## Onde vale
 

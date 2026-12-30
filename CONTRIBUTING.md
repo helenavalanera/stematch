@@ -19,13 +19,13 @@ As issues são públicas. Não escreva telefone, e-mail nem dados pessoais, seus
 
 ## Regras do conteúdo
 
-- **Toda informação tem fonte.** O link precisa abrir e confirmar o que o texto diz. Sem fonte, não entra.
-- **Mulheres:** só figuras públicas, com um link que confirme o trabalho. Só entram redes que ela ou uma fonte pública divulgam.
-- **Fotos:** do Wikimedia Commons, com licença livre, autoria e link da página.
-- **Vagas, bolsas e cursos:** link oficial e, quando houver, o último dia de inscrição.
-- **Salários e números:** fonte, data e o que foi medido.
-- **Texto:** português simples, frases curtas e sem estereótipos sobre mulheres. Explique cada termo técnico.
-- **Sem promessas:** o quiz mostra afinidade. Não é teste vocacional nem mede talento.
+- Toda informação tem fonte. O link precisa abrir e confirmar o que o texto diz. Sem fonte, não entra.
+- Mulheres: só figuras públicas, com um link que confirme o trabalho. Só entram redes que ela ou uma fonte pública divulgam.
+- Fotos: do Wikimedia Commons, com licença livre, autoria e link da página.
+- Vagas, bolsas e cursos: link oficial e, quando houver, o último dia de inscrição.
+- Salários e números: fonte, data e o que foi medido.
+- Texto: português simples, frases curtas e sem estereótipos sobre mulheres. Explique cada termo técnico.
+- Sem promessas: o quiz mostra afinidade. Não é teste vocacional nem mede talento.
 
 O README mostra [em qual arquivo fica cada conteúdo](README.md#onde-editar-o-conteúdo).
 

@@ -14,7 +14,7 @@ export function Communities({ selected, onSelect }: CommunitiesProps) {
     <section id="comunidades" className="bg-rosa-claro px-5 py-20 sm:px-10 sm:py-28">
       <div className="mx-auto max-w-7xl">
         <h2 className="max-w-[14ch] text-[clamp(2.5rem,6vw,5.5rem)] font-extrabold">Outras comunidades para você</h2>
-        <p className="mt-5 max-w-[36rem] text-xl">Você pode fazer parte de mais de uma. Escolha a área e dê um passo pequeno.</p>
+        <p className="mt-5 max-w-[36rem] text-xl">Escolha a área e veja por onde começar em cada grupo. Dá para participar de mais de um.</p>
 
         <a href="../mapa/" className="button mt-7">Ver o mapa por estado</a>
 
