@@ -12,10 +12,10 @@ export function PayHighlights() {
         <p className="mt-5 max-w-[38rem] text-xl">Salário mediano por mês, em cargos de STEM que costumam pedir faculdade.</p>
 
         <div className="mt-10 grid gap-x-16 gap-y-12 lg:grid-cols-2">
-          <Ranking title="Onde elas ganham mais" states={BEST_PAID.slice(0, 3)}>
+          <Ranking title="Onde as mulheres ganham mais" states={BEST_PAID.slice(0, 3)}>
             {(uf) => formatMoney(MARKET.states[uf].womenPay!.middle)}
           </Ranking>
-          <Ranking title="Onde a diferença para eles é menor" states={SMALLEST_GAP.slice(0, 3)}>
+          <Ranking title="Menor diferença entre homens e mulheres" states={SMALLEST_GAP.slice(0, 3)}>
             {(uf) => <>{MARKET.states[uf].gap!.percent}% <span className="font-sans text-base font-normal">± {MARKET.states[uf].gap!.margin} pontos</span></>}
           </Ranking>
         </div>

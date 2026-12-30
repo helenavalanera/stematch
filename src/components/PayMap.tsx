@@ -8,16 +8,16 @@ import { PayChart } from './PayChart.tsx';
 
 const VIEWS = {
   pay: {
-    tab: 'Onde elas ganham mais',
-    legend: 'Salário mediano delas, em reais por mês',
+    tab: 'Onde as mulheres ganham mais',
+    legend: 'Salário mediano das mulheres, em reais por mês',
     scale: PAY_HEAT,
     ranking: BEST_PAID,
     valueOf: (uf: State) => MARKET.states[uf].womenPay?.middle,
     show: (value: number) => formatMoney(value),
   },
   gap: {
-    tab: 'Onde a diferença é menor',
-    legend: 'Quanto elas ganham a menos do que eles',
+    tab: 'Menor diferença entre homens e mulheres',
+    legend: 'Quanto as mulheres ganham a menos do que os homens',
     scale: GAP_HEAT,
     ranking: SMALLEST_GAP,
     valueOf: (uf: State) => MARKET.states[uf].gap?.percent,
@@ -43,7 +43,7 @@ export function PayMap() {
             type="button"
             aria-pressed={id === viewId}
             onClick={() => setViewId(id)}
-            className="min-h-11 rounded-full border-2 border-marinho bg-white px-5 font-display text-lg font-semibold aria-pressed:bg-marinho aria-pressed:text-white"
+            className="min-h-11 rounded-full border-2 border-marinho bg-white px-5 py-1.5 font-display text-lg font-semibold aria-pressed:bg-marinho aria-pressed:text-white"
           >
             {VIEWS[id].tab}
           </button>
@@ -84,7 +84,7 @@ export function PayMap() {
             <h3 className="mb-3 text-4xl">{STATES[selected]}</h3>
             {womenPay ? <PayChart pay={womenPay} /> : <p>Poucas mulheres dessas áreas foram entrevistadas aqui. Preferimos deixar em branco a mostrar um valor pouco confiável.</p>}
             {womenPay && menPay && gap && (
-              <p className="mt-4">A mediana deles é {formatMoney(menPay.middle)}. <strong>{gapText(selected)}</strong>, com margem de erro de {gap.margin} pontos.</p>
+              <p className="mt-4">A mediana dos homens é {formatMoney(menPay.middle)}. <strong>{gapText(selected)}</strong>, com margem de erro de {gap.margin} pontos.</p>
             )}
           </div>
         </div>

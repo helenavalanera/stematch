@@ -15,9 +15,9 @@ export function MarketTable() {
               <th scope="col" className="py-3 pr-4">Estado</th>
               <th scope="col" className="py-3 pr-4">Em STEM, a cada mil</th>
               <th scope="col" className="py-3 pr-4">Mulheres, a cada 100</th>
-              <th scope="col" className="py-3 pr-4">Salário delas (mediana)</th>
-              <th scope="col" className="py-3 pr-4">Salário deles (mediana)</th>
-              <th scope="col" className="py-3">Elas ganham a menos</th>
+              <th scope="col" className="py-3 pr-4">Salário das mulheres (mediana)</th>
+              <th scope="col" className="py-3 pr-4">Salário dos homens (mediana)</th>
+              <th scope="col" className="py-3">Mulheres ganham a menos do que homens</th>
             </tr>
           </thead>
           <tbody className="tabular-nums">

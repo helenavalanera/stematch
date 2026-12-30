@@ -80,7 +80,7 @@ renderPage(
       <section id="salarios" className="bg-rosa px-5 py-16 sm:px-10 sm:py-24">
         <div className="mx-auto max-w-7xl">
           <h2 className={H2}>Quanto elas ganham</h2>
-          <p className="mt-5 max-w-[40rem] text-xl">Só cargos que costumam pedir faculdade. A diferença compara a mediana delas com a deles e junta funções, jornadas e tempos de carreira: mostra a distância, não a causa.</p>
+          <p className="mt-5 max-w-[40rem] text-xl">Só cargos que costumam pedir faculdade. A diferença compara a mediana das mulheres com a dos homens e junta funções, jornadas e tempos de carreira: mostra a distância, não a causa.</p>
           <PayMap />
           <MarketTable />
 

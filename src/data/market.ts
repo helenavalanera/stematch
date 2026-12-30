@@ -60,8 +60,8 @@ export const SMALLEST_GAP = UFS.filter((uf) => MARKET.states[uf].gap)
 export function gapText(uf: State): string {
   const { gap } = MARKET.states[uf];
   if (!gap) return `O IBGE fez poucas entrevistas em ${STATES[uf]} para comparar`;
-  if (gap.percent <= gap.margin) return 'A amostra não mostra diferença clara entre elas e eles';
-  return `Elas ganham ${gap.percent}% menos do que eles`;
+  if (gap.percent <= gap.margin) return 'A amostra não mostra diferença clara entre homens e mulheres';
+  return `As mulheres ganham ${gap.percent}% menos do que os homens`;
 }
 
 /** O fim da régua dos gráficos de salário, em reais. */
