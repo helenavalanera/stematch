@@ -126,6 +126,24 @@ def pay_of(table):
     return pay_range(table) if len(table) >= MIN_INTERVIEWS else None
 
 
+def pay_gap(table, replicas):
+    """Quanto a mediana delas fica abaixo da deles, em %, e a margem de erro. Só cargos de nível superior."""
+    keep = (table['higher'] & table['income'].notna()).to_numpy()
+    table, replicas = table[keep], replicas[keep]
+    is_woman = table['woman'].to_numpy()
+    if min(is_woman.sum(), (~is_woman).sum()) < MIN_INTERVIEWS:
+        return None
+    income = table['income'].to_numpy()
+
+    def gap(weights):
+        women, men = (quantile(income[group], weights[group], 0.5) for group in (is_woman, ~is_woman))
+        return 100 * (1 - women / men)
+
+    estimate = gap(table['weight'].to_numpy())
+    error = margin(estimate, [gap(replicas[:, index]) for index in range(REPLICAS)])
+    return {'percent': round(estimate), 'margin': round(error)}
+
+
 def summarize(table):
     women = table[table['woman']]
     return {
@@ -134,6 +152,14 @@ def summarize(table):
         # Só cargos de nível superior: misturar com os técnicos engana na comparação entre estados.
         'womenPay': pay_of(women[women['higher']]),
     }
+
+
+def main_area(table):
+    """A área com mais gente entre quem está em STEM, e quanto ela pesa, em %. Ajuda a explicar cada mercado."""
+    if len(table) < MIN_INTERVIEWS:
+        return None
+    share = table.groupby('area')['weight'].sum() / table['weight'].sum()
+    return {'id': share.idxmax(), 'share': round(100 * share.max())}
 
 
 def state_shapes():
@@ -170,6 +196,9 @@ def main():
         mine = (now['uf'] == uf).to_numpy()
         states[uf] = {
             **summarize(now[mine]),
+            'menPay': pay_of(now[mine & ~now['woman'].to_numpy() & now['higher'].to_numpy()]),
+            'gap': pay_gap(now[mine], now_replicas[mine]),
+            'mainArea': main_area(now[mine]),
             # De cada mil pessoas trabalhando no estado, quantas estão em STEM.
             'density': round(1000 * now['weight'][mine].sum() / employed[uf]),
             'shape': shapes[uf],
@@ -184,7 +213,6 @@ def main():
         **summarize(now),
         **women_growth(now, now_replicas, before, before_replicas),
         'womenTechnicalPay': pay_of(now[now['woman'] & ~now['higher']]),
-        # Usado só no pitch, para mostrar o tamanho do problema.
         'menPay': pay_of(now[~now['woman'] & now['higher']]),
     }
     target = Path(__file__).parent.parent / 'src/data/market.json'

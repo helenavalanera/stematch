@@ -1,6 +1,6 @@
 # Como refazer os números do mercado
 
-`mercado.py` calcula, por estado e por área, quantas mulheres trabalham em STEM e quanto ganham. O resultado é `src/data/market.json`, que a página `/perspectivas/` lê.
+`mercado.py` calcula, por estado e por área, quantas mulheres trabalham em STEM, quanto ganham e quanto isso fica abaixo do salário deles. O resultado é `src/data/market.json`, que a página `/perspectivas/` lê.
 
 ## Passo a passo
 
@@ -18,11 +18,13 @@ python dados/mercado.py PASTA_COM_OS_ARQUIVOS
 - **STEM:** grupos 21, 25, 31 e 35 da Classificação de Ocupações para Pesquisas Domiciliares (COD): ciências, engenharia, arquitetura, design e tecnologia da informação, nos níveis superior e técnico. Saúde e ensino ficam de fora.
 - **Densidade:** de cada mil pessoas ocupadas, quantas estão em STEM.
 - **Salário:** rendimento bruto habitual do trabalho principal, a preços do 3º trimestre de 2026. Mostramos o primeiro quartil, a mediana e o terceiro quartil.
+- **Diferença salarial:** quanto a mediana delas fica abaixo da mediana deles, em %, só em cargos de nível superior e com pelo menos 100 entrevistas de cada lado.
+- **O que puxa cada mercado:** a área com mais gente entre quem está em STEM no estado.
 - **Período:** média de quatro trimestres. O crescimento compara com os quatro anteriores.
 
 ## Limites
 
-- O salário junta funções, jornadas e tempos de carreira diferentes. Por isso, a distância entre mulheres e homens citada no pitch mostra o tamanho do problema, não a causa.
+- O salário junta funções, jornadas e tempos de carreira diferentes. Por isso, a distância entre mulheres e homens mostra o tamanho do problema, não a causa. A margem de erro por estado é larga: estados próximos podem trocar de posição.
 - Só há salário com pelo menos 100 entrevistas com mulheres. A mesma pessoa pode ser entrevistada em mais de um trimestre.
 - A margem de erro de 95% usa os 200 pesos replicados do IBGE.
 

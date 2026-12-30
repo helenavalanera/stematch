@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { todayInBrasilia } from '../lib/dates.ts';
 import type { CircleId } from './cards.ts';
 import { CAREERS, careersOf } from './careers.ts';
+import { EVERYDAY, UNEXPECTED } from './everyday.ts';
 import { EVENTS, INITIATIVES, ONLINE, STATES } from './initiatives.ts';
 import { KINDS, OPPORTUNITIES, openOpportunities, type Kind } from './opportunities.ts';
 import { TERMS } from './terms.ts';
@@ -34,12 +35,16 @@ test('todos os links são https', () => {
   assert.ok(OPPORTUNITIES.every((item) => item.url.startsWith('https://')));
 });
 
-test('cada círculo tem três cargos, com salário em ordem e fonte', () => {
-  for (const id of CIRCLES) assert.equal(careersOf(id).length, 3);
+test('cada círculo tem pelo menos três cargos, com salário em ordem e fonte', () => {
+  for (const id of CIRCLES) assert.ok(careersOf(id).length >= 3);
   for (const { salary } of CAREERS) {
     assert.ok(salary.low < salary.middle && salary.middle < salary.high);
     assert.ok(salary.url.startsWith('https://'));
   }
+});
+
+test('toda cena do dia a dia leva a um cargo que existe', () => {
+  for (const { careerId } of [...EVERYDAY, ...UNEXPECTED]) assert.ok(CAREERS.some(({ id }) => id === careerId), careerId);
 });
 
 test('cada cargo tem a própria página, com o título certo', () => {
