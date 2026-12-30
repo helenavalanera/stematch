@@ -1,0 +1,6 @@
+# As issues em branco ficam ligadas: o formulário de /mulheres/ abre uma, já preenchida.
+blank_issues_enabled: true
+contact_links:
+  - name: Falha de segurança ou denúncia de conduta
+    url: https://github.com/helenavalanera/stematch/security/advisories/new
+    about: Envie em particular. Não abra uma issue pública.

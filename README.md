@@ -106,6 +106,10 @@ Para criar um cargo, inclua-o em `careers.ts` e copie uma pasta de `carreiras/`,
 | Notícias | `src/data/news.ts` |
 | Vídeo do pitch | `src/pages/pitch.tsx` |
 
+## Como participar
+
+Você pode sugerir uma mulher, uma vaga ou um grupo, ou avisar sobre um erro, mesmo sem programar: veja [como contribuir](CONTRIBUTING.md). O projeto tem um [código de conduta](CODE_OF_CONDUCT.md) e uma [política de segurança](SECURITY.md).
+
 ## Créditos
 
 A logo é desenho próprio (`src/components/Logo.tsx`; arquivos para uso fora do site em `logo/`). STEM e MATCH dividem o mesmo M. As letras partem da fonte Gabarito, de licença livre (SIL OFL).

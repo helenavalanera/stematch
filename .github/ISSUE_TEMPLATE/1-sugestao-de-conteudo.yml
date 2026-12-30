@@ -1,0 +1,38 @@
+name: Sugerir conteúdo
+description: Uma mulher, vaga, bolsa, grupo, evento ou palavra para o dicionário.
+title: "Sugestão: "
+body:
+  - type: markdown
+    attributes:
+      value: Esta página é pública. Não escreva telefone, e-mail nem dados pessoais.
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: O que você quer sugerir?
+      options:
+        - Mulher de STEM (figura pública)
+        - Vaga, bolsa ou curso
+        - Grupo, projeto ou evento
+        - Palavra para o dicionário
+        - Outro
+    validations:
+      required: true
+  - type: input
+    id: nome
+    attributes:
+      label: Nome
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link que confirma
+      description: Página oficial, reportagem ou currículo público. Para uma palavra do dicionário, pode ficar vazio.
+      placeholder: https://
+  - type: textarea
+    id: motivo
+    attributes:
+      label: Por que deveria entrar?
+      description: Se for vaga, bolsa ou evento, inclua a data e o local.
+    validations:
+      required: true

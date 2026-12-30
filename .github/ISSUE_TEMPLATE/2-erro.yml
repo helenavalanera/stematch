@@ -1,0 +1,33 @@
+name: Avisar sobre um erro
+description: Algo não funciona, um link quebrou ou uma informação está errada.
+title: "Erro: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Esta página é pública. Se o erro expõe dados de alguém, não escreva aqui. Use o relato privado, na aba Security.
+  - type: input
+    id: pagina
+    attributes:
+      label: Em qual página?
+      placeholder: Mapa, dicionário, quiz…
+    validations:
+      required: true
+  - type: textarea
+    id: erro
+    attributes:
+      label: O que aconteceu?
+      description: Conte também o que você esperava. Se for uma informação errada, inclua a fonte certa.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como repetir
+      description: O que você fez antes de o erro aparecer.
+  - type: input
+    id: aparelho
+    attributes:
+      label: Aparelho e navegador
+      description: Se usa leitor de tela ou outro recurso de acessibilidade, conte qual.
+      placeholder: iPhone, Safari
