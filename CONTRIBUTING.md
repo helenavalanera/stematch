@@ -27,7 +27,7 @@ As issues são públicas. Não escreva telefone, e-mail nem dados pessoais, seus
 - Texto: português simples, frases curtas e sem estereótipos sobre mulheres. Explique cada termo técnico.
 - Sem promessas: o quiz mostra afinidade. Não é teste vocacional nem mede talento.
 
-O README mostra [em qual arquivo fica cada conteúdo](README.md#onde-editar-o-conteúdo).
+Veja [em qual arquivo fica cada conteúdo](docs/operacao.md#onde-editar-o-conteúdo).
 
 ## Com código
 

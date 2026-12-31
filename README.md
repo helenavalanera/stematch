@@ -1,43 +1,182 @@
-# STEMatch
+<div align="center">
+  <a href="https://helenaovalanera1798497152000.1410095.meusitehostgator.com.br/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="logo/stematch-rosa.svg">
+      <img src="logo/stematch-marinho.svg" alt="STEMatch" width="420">
+    </picture>
+  </a>
 
-**E se você já fizer parte?**
+  <p><strong>E se você já fizer parte?</strong></p>
+  <p>Plataforma que ajuda mulheres a se reconhecerem em ciência, tecnologia, engenharia e matemática.</p>
+  <p>
+    <a href="https://helenaovalanera1798497152000.1410095.meusitehostgator.com.br/">Abrir o site</a> ·
+    <a href="#arquitetura">Arquitetura</a> ·
+    <a href="#uso-de-ia-na-implementação-técnica">Uso de IA</a> ·
+    <a href="#como-rodar">Como rodar</a>
+  </p>
+</div>
 
-Projeto individual para o hackathon [Tech Sisters](https://www.instagram.com/tech.sisterss/), Tema 03: plataforma de incentivo à entrada de mulheres em STEM (ciência, tecnologia, engenharia e matemática).
+![Página inicial do STEMatch: o título "Encontre o seu match em STEM" ao lado do primeiro card do quiz, "Já peguei uma receita ou um tutorial e fiz do meu jeito"](docs/imagens/quiz.webp)
 
-## O problema
+Projeto individual de Helena de Oliveira Valanera para o hackathon [Tech Sisters](https://www.instagram.com/tech.sisterss/), **Tema 03: plataforma de incentivo à entrada de mulheres em STEM**.
 
-STEM parece um lugar distante, feito só de programadores, gênios da matemática e cientistas. Por isso, muitas mulheres nem chegam a considerar essas áreas.
+## Sumário
 
-## A solução
+1. [Problema](#problema)
+2. [Como atende ao tema](#como-atende-ao-tema)
+3. [Processo criativo](#processo-criativo)
+4. [Funcionalidades](#funcionalidades)
+5. [Arquitetura](#arquitetura)
+6. [Decisões técnicas](#decisões-técnicas)
+7. [Dados e fontes](#dados-e-fontes)
+8. [Privacidade e segurança](#privacidade-e-segurança)
+9. [Acessibilidade](#acessibilidade)
+10. [Uso de IA na implementação técnica](#uso-de-ia-na-implementação-técnica)
+11. [Como rodar](#como-rodar)
+12. [Limites conhecidos](#limites-conhecidos)
+13. [Licença e créditos](#licença-e-créditos)
 
-A página inicial segue a ordem das dúvidas de quem ainda não se vê na área: isso é para mim, que trabalho é esse, há vaga e quanto paga.
+## Problema
 
-1. **Encontre o seu match:** 12 situações do cotidiano, três por área, e duas respostas: "Já fiz" ou "Não fiz". Se duas áreas empatam, ela escolhe entre elas.
-2. **Resultado:** a afinidade com exatas, biológicas, computação e engenharia, seis mulheres da área (de uma lista de 200) e comunidades para participar.
-3. **Carreiras do dia a dia:** do app que ela abriu ao raio-x que ela fez, cada cena leva a um cargo.
-4. **Mercado e salários:** os cinco estados mais aquecidos, onde elas ganham mais e onde a diferença para eles é menor.
-5. **Próximos passos:** vagas e bolsas, grupos e eventos, mulheres da área.
+De cada 100 pessoas que trabalham em STEM no Brasil, 22 são mulheres. Em cargos de nível superior, a mediana salarial delas é de R$ 5.130 por mês, e a deles, de R$ 7.290 ([cálculo com microdados do IBGE](dados/LEIA-ME.md)).
 
-Cada resumo leva a uma página completa:
+Já existem cursos, vagas e comunidades para mulheres na área. Eles alcançam quem já pensou em entrar. O STEMatch trata do passo anterior: a mulher que ainda não se vê ali.
 
-- `/carreiras/`: 14 cargos, com o que ela faz, como começar e quanto ganha.
-- `/perspectivas/`: mapa do mercado, contratação por cargo, empresas com programas para mulheres e mapa de salários, com microdados do IBGE.
-- `/vagas/`: vagas, freelas, bolsas, estudo fora e cursos, que somem depois do prazo.
-- `/mapa/`: grupos e projetos por estado, o que é gratuito e on-line, e eventos do ano.
-- `/mulheres/`: figuras públicas de STEM, com busca e formulário para sugerir outras.
-- `/dicionario/`: 100 termos técnicos com exemplos do dia a dia.
-- `/sobre/`: por que o projeto existe, as quatro histórias e como foi feito.
+## Como atende ao tema
 
-**Meu espaço** (`/perfil/`) é a área pessoal, com menu lateral e um assunto por vez: "Meu match", com o resultado do quiz e o feed, vagas escolhidas pela área e pelo momento, mercado, grupos e "Minhas GirlMatches". Funciona de dois jeitos:
+O tema pede incentivo à **entrada**. Cada etapa responde a uma dúvida que vem antes da inscrição em um curso ou em uma vaga.
 
-- **Sem o Supabase:** ela monta o espaço sem conta, e tudo fica só no navegador.
-- **Com o Supabase:** há conta, e ela encontra outras usuárias da mesma área, começando por quem vive o mesmo momento. O LinkedIn só aparece quando as duas querem conversar.
+| Dúvida | Resposta do STEMatch | Página |
+|---|---|---|
+| Isso é para mim? | Quiz com 12 situações do cotidiano, sem cadastro | `/` |
+| Quem se parece comigo? | Seis mulheres da área, escolhidas entre 200 figuras públicas | `/` e `/mulheres/` |
+| Que trabalho é esse? | 14 cargos, com rotina, primeiro passo e salário | `/carreiras/` |
+| Há mercado? Quanto paga? | Mapas de mercado e salário por estado, com a diferença entre homens e mulheres | `/perspectivas/` |
+| Por onde começo? | Vagas, bolsas, cursos e mentorias, com link oficial | `/vagas/` |
+| Quem vai comigo? | Grupos e projetos por estado, eventos e comunidades | `/mapa/` |
+| E se eu não entender os termos? | 100 palavras técnicas com exemplos do dia a dia | `/dicionario/` |
 
-Não é teste vocacional: não há nota nem promessa de talento.
+## Processo criativo
 
-## Tecnologias
+**Ponto de partida.** A autora cursava engenharia e ainda não sabia se STEM era para ela. Depois percebeu que já praticava isso antes da faculdade, por exemplo ao mexer com planilhas. Dessa experiência saiu a pergunta do projeto: *o que você já fez?*
 
-React, TypeScript, Vite, Tailwind CSS e Motion. Contas e perfis usam Supabase (autenticação e Postgres). O site é estático e fica na HostGator. Os números do mercado são calculados em Python (`dados/mercado.py`); veja [como refazer a conta](dados/LEIA-ME.md).
+**Do problema ao quiz.** A hipótese do projeto é que "você gosta de tecnologia?" afasta quem já acha que não leva jeito. Por isso, cada card descreve uma situação comum, como refazer uma conta que parecia errada, e pede só "Já fiz" ou "Não fiz". São três cards por área, com o mesmo peso.
+
+**O que mudou no caminho**
+
+| Antes | Depois | Motivo |
+|---|---|---|
+| Página de apresentação na abertura | Quiz na primeira tela | Quem chega entende a proposta ao responder |
+| Quatro referências: Ada Lovelace, Bertha Lutz, Enedina Marques e Katherine Johnson | As quatro, mais uma lista de 200 mulheres | Mostrar regiões, idades e momentos de carreira diferentes |
+| Salário geral por cargo | Salário das mulheres e diferença para os homens, por estado | Mostrar também a parte difícil |
+| Menu lateral com todos os recursos | Menu em uma linha, na ordem das dúvidas | Deixar claro o próximo passo |
+
+**Marca.** STEM e MATCH dividem o mesmo M, que fica no encontro de dois círculos: a área e a mulher. O círculo se repete no card do quiz e no resultado. A paleta usa rosa-claro e azul-marinho.
+
+## Funcionalidades
+
+| Resultado do quiz | Salários por estado |
+|---|---|
+| ![Resultado com maior afinidade em computação e o retrato de Ada Lovelace](docs/imagens/resultado.webp) | ![Mapa do Brasil com o salário mediano das mulheres por estado](docs/imagens/mapa-salarios.webp) |
+
+- **Quiz e resultado:** afinidade nas quatro áreas. Em caso de empate, a usuária escolhe.
+- **Mulheres da área:** filtros por momento de carreira e lugar, com links e fontes.
+- **Oportunidades:** itens com prazo somem do site depois do último dia de inscrição.
+- **Meu espaço:** feed com oportunidades e notícias, escolhido pela área, pelo momento e pelo que ela procura. Cada sugestão explica por que apareceu.
+- **Minhas GirlMatches:** usuárias da mesma área, em ordem de afinidade. O LinkedIn só aparece quando as duas querem conversar.
+
+O quiz não é teste vocacional: não dá nota nem mede talento.
+
+## Arquitetura
+
+O site é estático e tem uma página HTML por rota. Só a área logada depende de um serviço externo.
+
+```mermaid
+flowchart TB
+  subgraph fontes[Preparo dos dados]
+    IBGE[Microdados da PNAD Contínua] --> PY[dados/mercado.py]
+    PY --> JSON[src/data/market.json]
+  end
+  subgraph entrega[Entrega contínua]
+    GH[Push na main] --> CI[GitHub Actions: testes e build]
+    CI --> FTP[Envio por FTPS]
+  end
+  JSON --> CI
+  FTP --> SITE[HostGator: site estático]
+  SITE --> WEB[Navegador]
+  WEB -->|respostas do quiz| LS[(localStorage)]
+  WEB -->|conta e perfil| SB[(Supabase: autenticação e Postgres com RLS)]
+```
+
+| Camada | Tecnologia |
+|---|---|
+| Interface | React 19, TypeScript, Tailwind CSS 4, Motion |
+| Construção | Vite 8, com várias páginas de entrada |
+| Conta e banco | Supabase (autenticação e Postgres com Row Level Security) |
+| Dados | Python, com microdados do IBGE |
+| Hospedagem e entrega | HostGator, GitHub Actions e FTPS |
+| Testes | `node --test` para as regras do site e SQL para as regras do banco |
+
+```text
+src/
+  account/      área logada
+  components/   peças usadas em mais de uma página
+  data/         conteúdo e fontes
+  home/         seções da página inicial
+  lib/          regras: match, escolha das mulheres, afinidade, feed e prazos
+  pages/        uma entrada por página
+dados/          scripts em Python
+supabase/       esquema, regras de acesso e testes do banco
+```
+
+## Decisões técnicas
+
+- **Regras em funções puras.** O resultado soma os "Já fiz" de cada área ([`match.ts`](src/lib/match.ts)). Respostas iguais dão sempre o mesmo resultado, e dá para testar sem abrir o navegador.
+- **Variedade no grupo de mulheres.** A cada escolha, [`pickWomen.ts`](src/lib/pickWomen.ts) tira pontos de quem repete região ou momento de carreira. Assim, o resultado não mostra só um perfil.
+- **Afinidade entre usuárias explicável.** Momento e sentimento valem 3 pontos cada, a cidade vale 2 e cada objetivo ou interesse em comum vale 1 ([`affinity.ts`](src/lib/affinity.ts)).
+- **Conteúdo em arquivos tipados.** Vagas, cargos e mulheres ficam em `src/data/`. O TypeScript acusa campo faltando antes de publicar.
+- **Site estático.** Abre em hospedagem comum, e o quiz funciona mesmo se o Supabase estiver fora do ar.
+- **Publicação conferida.** O deploy só termina com sucesso quando o endereço mostra a versão nova ([`deploy.yml`](.github/workflows/deploy.yml)).
+
+## Dados e fontes
+
+- **Mercado e salários:** PNAD Contínua, do IBGE, calculados em [`dados/mercado.py`](dados/mercado.py). O [método, os limites e a conferência](dados/LEIA-ME.md) estão documentados. Estados com menos de 100 entrevistas com mulheres aparecem sem salário.
+- **Cargos e contratação:** Portal Salário, com dados do Novo Caged. A data da consulta aparece no site.
+- **Mulheres, vagas e comunidades:** curadoria manual, com link para a fonte.
+
+## Privacidade e segurança
+
+- As respostas do quiz ficam só no navegador.
+- O perfil começa oculto. Só vê outras usuárias quem também aceita aparecer, e só dentro da mesma área.
+- As regras de acesso ficam no banco ([`schema.sql`](supabase/schema.sql)), e não apenas na tela.
+- O LinkedIn fica em uma tabela separada e só é liberado quando as duas pessoas aceitam.
+- O e-mail nunca aparece para outras usuárias, e a conta pode ser excluída a qualquer momento.
+
+Para relatar uma falha, veja a [política de segurança](SECURITY.md).
+
+## Acessibilidade
+
+- Navegação pelo teclado e foco visível.
+- Animações reduzidas para quem escolhe isso no sistema.
+- Cores acompanhadas de texto em mapas, gráficos e etiquetas.
+- Fonte Atkinson Hyperlegible, criada para facilitar a leitura.
+
+## Uso de IA na implementação técnica
+
+Um assistente de IA apoiou o desenvolvimento nestas partes:
+
+| Parte | Como a IA foi usada |
+|---|---|
+| Interface | Escrita e revisão de componentes em React, TypeScript e Tailwind CSS |
+| Regras do site | Implementação do resultado, da escolha das mulheres, da afinidade e do feed |
+| Banco de dados | Escrita do esquema e das regras de acesso no Postgres |
+| Dados | Script em Python que lê os microdados do IBGE |
+| Qualidade | Testes automáticos, busca de erros e conferência em telas de computador e celular |
+| Entrega | Configuração do GitHub Actions e da publicação |
+
+A autora definiu o problema, o público e a proposta, escolheu a marca, avaliou cada versão na prévia e decidiu o que entrou no produto.
+
+**O STEMatch não usa IA em funcionamento.** O quiz, as recomendações e o feed seguem as regras descritas em [Decisões técnicas](#decisões-técnicas). Nenhuma resposta das usuárias vai para um modelo de IA.
 
 ## Como rodar
 
@@ -53,80 +192,19 @@ Sem configurar o Supabase, tudo funciona, menos a conta e a conversa entre usuá
 | Comando | O que faz |
 |---|---|
 | `npm run build` | Confere os tipos e gera o site em `dist/` |
-| `npm test` | Testa o resultado, o segundo match, os prazos e as páginas de cargo |
+| `npm test` | Testa o quiz, a afinidade, os prazos, o feed, o mercado e as páginas de cargo |
 | `npm run test:db` | Testa as regras de acesso do banco (requer Postgres no Linux) |
 
-## Como ativar o cadastro
+Para ativar o cadastro, publicar ou editar o conteúdo, veja [Operação e conteúdo](docs/operacao.md).
 
-1. Crie um projeto em [supabase.com](https://supabase.com).
-2. No **SQL Editor**, execute o conteúdo de `supabase/schema.sql`.
-3. Em **Authentication > URL Configuration**, informe o endereço do site em *Site URL* e adicione `https://SEU-DOMINIO/perfil/` em *Redirect URLs*.
-4. Em **Authentication**, mantenha a confirmação de e-mail ligada, defina senha mínima de 8 caracteres e configure um **SMTP próprio**. O envio padrão do Supabase só atende a equipe do projeto.
-5. Copie `.env.example` para `.env` e preencha a URL e a chave **pública**. A chave secreta nunca entra aqui.
-6. Opcional: para entrar com Google ou LinkedIn, ative **Google** e **LinkedIn (OIDC)** em **Authentication > Providers** e preencha `VITE_LOGIN_PROVIDERS=google,linkedin_oidc` no `.env`. Sem isso, os botões não aparecem.
-7. No GitHub, em **Settings > Secrets and variables > Actions > Variables**, crie `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` e, se for o caso, `VITE_LOGIN_PROVIDERS`. O deploy automático usa esses valores.
+## Limites conhecidos
 
-## Como publicar na HostGator
+- Ainda não houve pesquisa formal com usuárias.
+- Falta testar com leitor de tela.
+- A curadoria é manual: a data da última conferência aparece na página de vagas.
+- A comparação salarial junta funções e jornadas diferentes. Ela mostra a distância, não a causa.
 
-Todo push na `main` testa, constrói e publica o site (`.github/workflows/deploy.yml`). No fim, o GitHub confere se o endereço mostra a versão nova; se não mostrar, a publicação aparece como falha.
-
-O envio usa três segredos em **Settings > Secrets and variables > Actions**: `FTP_SERVER`, `FTP_USERNAME` e `FTP_PASSWORD`. A pasta da conta de FTP precisa ser a raiz do documento do domínio. Se o endereço do site mudar, troque `SITE_URL` no `deploy.yml`.
-
-Para publicar à mão:
-
-1. Rode `npm run build`.
-2. No cPanel, abra o **Gerenciador de Arquivos** e entre em `public_html` (ou na pasta do domínio).
-3. Envie todo o conteúdo de `dist/`, inclusive o arquivo oculto `.htaccess`.
-4. Confirme que o endereço abre com `https://`.
-
-## Curadoria
-
-Ao conferir as oportunidades, atualize `CHECKED_ON` em `src/data/opportunities.ts`: é a data que aparece no site. Os salários têm a data da consulta em `src/data/careers.ts`.
-
-Para criar um cargo, inclua-o em `careers.ts` e copie uma pasta de `carreiras/`, trocando nome, título e descrição. Os testes avisam se faltar a página.
-
-## Privacidade
-
-- O perfil começa oculto. Só vê outras pessoas quem também aceita aparecer, e só dentro dos mesmos círculos.
-- Essas regras ficam no banco (`supabase/schema.sql`), não apenas na tela.
-- O e-mail nunca aparece para outras pessoas, e a conta pode ser excluída a qualquer momento.
-- O LinkedIn fica em uma tabela separada (`contacts`) e só é liberado quando as duas pessoas pediram para conversar.
-- Denúncias ficam na tabela `reports`. Para suspender um perfil, marque `is_suspended` no painel do Supabase.
-
-## Onde editar o conteúdo
-
-| Conteúdo | Arquivo |
-|---|---|
-| Cards | `src/data/cards.ts` |
-| Histórias e fontes | `src/data/circles.ts` |
-| 200 mulheres de referência | `src/data/women.ts` |
-| Cargos, salários e contratação | `src/data/careers.ts` |
-| Cenas do dia a dia da página inicial | `src/data/everyday.ts` |
-| Empresas com programas para mulheres | `src/data/companies.ts` |
-| Comunidades | `src/data/communities.ts` |
-| Mapa, iniciativas on-line e eventos | `src/data/initiatives.ts` |
-| Projetos parceiros do Meninas Digitais (SBC) | `src/data/partners.ts` |
-| Logos das comunidades | `src/data/logos.ts` e `src/assets/logos/` |
-| Redes de outros países | `src/data/networks.ts` |
-| Vocabulário | `src/data/terms.ts`; a ordem vem de `src/data/termViews.json`, gerado por `dados/termos.py` |
-| Vagas, freelas, bolsas e cursos (somem após o prazo) | `src/data/opportunities.ts` |
-| Opções de momento e sentimento | `src/data/profileOptions.ts` e `supabase/schema.sql` |
-| Mercado e salários | `src/data/market.json`, gerado por `dados/mercado.py` |
-| Páginas do menu e do rodapé | `src/data/resources.ts` |
-| Notícias | `src/data/news.ts` |
-| Vídeo do projeto | `src/pages/sobre.tsx` |
-
-## Como participar
-
-Você pode sugerir uma mulher, uma vaga ou um grupo, ou avisar sobre um erro, mesmo sem programar: veja [como contribuir](CONTRIBUTING.md). O projeto tem um [código de conduta](CODE_OF_CONDUCT.md) e uma [política de segurança](SECURITY.md).
-
-## Créditos
-
-A logo é desenho próprio (`src/components/Logo.tsx`; arquivos para uso fora do site em `logo/`). STEM e MATCH dividem o mesmo M. As letras partem da fonte Gabarito, de licença livre (SIL OFL).
-
-As fontes das histórias e os créditos das imagens estão ao lado de cada foto. As fotos das outras mulheres vêm do Wikimedia Commons, com autoria e licença.
-
-## Licença
+## Licença e créditos
 
 O código usa a [licença MIT](LICENSE): você pode usar, mudar e distribuir, desde que mantenha o aviso de autoria.
 
@@ -136,3 +214,7 @@ A licença não cobre:
 - os textos do site, como histórias, biografias, cards e dicionário, que são de Helena de Oliveira Valanera;
 - as fotos e as fontes, que seguem a licença de cada uma;
 - os logos das comunidades, que pertencem a cada uma e só identificam os grupos.
+
+A logo é desenho próprio, com letras a partir da fonte Gabarito, de licença livre (SIL OFL). Os arquivos estão em [`logo/`](logo). As fontes das histórias e os créditos das imagens aparecem ao lado de cada foto no site.
+
+Para sugerir uma mulher, uma vaga ou um grupo, veja [como contribuir](CONTRIBUTING.md). O projeto tem um [código de conduta](CODE_OF_CONDUCT.md).
