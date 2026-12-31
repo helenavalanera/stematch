@@ -21,6 +21,8 @@
 
 Projeto individual de Helena de Oliveira Valanera, desenvolvido para o hackathon [Tech Sisters](https://www.instagram.com/tech.sisterss/), **Tema 03: plataforma de incentivo à entrada de mulheres em STEM**.
 
+Vídeo do pitch: [assistir no YouTube](https://youtu.be/grkI9uO1Gms).
+
 ## Sumário
 
 1. [Por que o STEMatch existe](#por-que-o-stematch-existe)
