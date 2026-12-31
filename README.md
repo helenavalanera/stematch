@@ -23,20 +23,29 @@ Projeto individual de Helena de Oliveira Valanera, desenvolvido para o hackathon
 
 ## Sumário
 
-1. [Problema](#problema)
-2. [Como atende ao tema](#como-atende-ao-tema)
-3. [Iniciativas semelhantes](#iniciativas-semelhantes)
-4. [Processo criativo](#processo-criativo)
-5. [Funcionalidades](#funcionalidades)
-6. [Arquitetura](#arquitetura)
-7. [Decisões técnicas](#decisões-técnicas)
-8. [Dados e fontes](#dados-e-fontes)
-9. [Privacidade e segurança](#privacidade-e-segurança)
-10. [Acessibilidade](#acessibilidade)
-11. [Uso de IA](#uso-de-ia)
-12. [Como rodar](#como-rodar)
-13. [Limites conhecidos](#limites-conhecidos)
-14. [Licença e créditos](#licença-e-créditos)
+1. [Por que o STEMatch existe](#por-que-o-stematch-existe)
+2. [Problema](#problema)
+3. [Como atende ao tema](#como-atende-ao-tema)
+4. [Iniciativas semelhantes](#iniciativas-semelhantes)
+5. [Processo criativo](#processo-criativo)
+6. [Funcionalidades](#funcionalidades)
+7. [Arquitetura](#arquitetura)
+8. [Decisões técnicas](#decisões-técnicas)
+9. [Dados e fontes](#dados-e-fontes)
+10. [Privacidade e segurança](#privacidade-e-segurança)
+11. [Acessibilidade](#acessibilidade)
+12. [Uso de IA](#uso-de-ia)
+13. [Como rodar](#como-rodar)
+14. [Limites conhecidos](#limites-conhecidos)
+15. [Licença e créditos](#licença-e-créditos)
+
+## Por que o STEMatch existe
+
+A ideia surgiu de uma experiência pessoal durante a graduação em Engenharia de Produção. Mesmo dentro do curso, ainda havia a dúvida se STEM era um caminho possível. A resposta veio ao perceber que organizar informações em planilhas, identificar padrões e adaptar processos já faziam parte do cotidiano antes da faculdade, sem que isso fosse reconhecido como STEM.
+
+Muitas mulheres nem chegam a considerar essas áreas, vistas como um lugar de programadores, gênios da matemática e cientistas. O STEMatch existe para mostrar a relação entre o que elas já fazem e o que se faz em STEM. Em vez de perguntar se a pessoa leva jeito, o projeto pergunta: **o que você já fez?**
+
+A história também está no site, em [Por que o STEMatch existe](https://helenaovalanera1798497152000.1410095.meusitehostgator.com.br/sobre/).
 
 ## Problema
 
@@ -77,9 +86,7 @@ A comparação ainda não abrange plataformas generalistas de emprego e cursos.
 
 ## Processo criativo
 
-A ideia surgiu de uma experiência pessoal durante a graduação em Engenharia de Produção. Antes da faculdade, atividades já presentes no cotidiano não pareciam ter relação com ciência, tecnologia, engenharia ou matemática. No curso, organizar informações em planilhas, identificar padrões e adaptar processos passaram a fazer sentido em um contexto técnico.
-
-Essa experiência deu origem à pergunta que orienta o quiz: **o que você já fez?**
+O quiz parte da pergunta apresentada em [Por que o STEMatch existe](#por-que-o-stematch-existe): o que você já fez?
 
 A hipótese de desenvolvimento é que perguntar diretamente sobre interesse em tecnologia ou afinidade com matemática pode afastar quem ainda não se identifica com essas áreas. O quiz apresenta situações comuns, e a participante responde se já fez ou não cada uma.
 
