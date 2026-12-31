@@ -7,9 +7,6 @@ import { isAccountEnabled } from '../lib/config.ts';
 import { formatMoney } from '../lib/money.ts';
 import { renderPage } from '../lib/renderPage.tsx';
 
-/** Código do vídeo no YouTube (o trecho depois de "v="). Vazio, a seção não aparece. */
-const YOUTUBE_ID = '';
-
 const { womenShare, womenPay, menPay } = MARKET.brazil;
 
 function Block({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
@@ -27,6 +24,7 @@ renderPage(
     <>
       <PageHeader title="Por que o STEMatch existe">
         <p className="mt-6 max-w-[38rem] text-xl">Para mulheres que ainda não se veem em ciência, tecnologia, engenharia e matemática.</p>
+        <a href="../pitch/" className="button mt-6">Assistir ao pitch</a>
       </PageHeader>
       <main>
         <Block title="Por que criei o STEMatch">
@@ -51,17 +49,6 @@ renderPage(
             </div>
           </div>
         </section>
-
-        {YOUTUBE_ID && (
-          <section className="bg-marinho px-5 py-16 sm:px-10" aria-label="Vídeo do STEMatch">
-            <iframe
-              className="mx-auto aspect-video w-full max-w-5xl"
-              src={`https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}`}
-              title="Vídeo do STEMatch"
-              allowFullScreen
-            />
-          </section>
-        )}
 
         <Stories />
 

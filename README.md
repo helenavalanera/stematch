@@ -10,6 +10,7 @@
   <p>Um projeto para aproximar mulheres da ciência, tecnologia, engenharia e matemática a partir de experiências que já fazem parte da vida cotidiana.</p>
   <p>
     <a href="https://helenaovalanera1798497152000.1410095.meusitehostgator.com.br/">Abrir o site</a> ·
+    <a href="https://helenaovalanera1798497152000.1410095.meusitehostgator.com.br/pitch/">Pitch</a> ·
     <a href="#arquitetura">Arquitetura</a> ·
     <a href="#uso-de-ia">Uso de IA</a> ·
     <a href="#como-rodar">Como rodar</a>

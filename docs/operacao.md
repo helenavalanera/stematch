@@ -52,4 +52,4 @@ Para criar um cargo, inclua-o em `careers.ts` e copie uma pasta de `carreiras/`,
 | Mercado e salários | `src/data/market.json`, gerado por `dados/mercado.py` |
 | Páginas do menu e do rodapé | `src/data/resources.ts` |
 | Notícias | `src/data/news.ts` |
-| Vídeo do projeto | `src/pages/sobre.tsx` |
+| Vídeo do pitch | `src/data/pitch.ts` |

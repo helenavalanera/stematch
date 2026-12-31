@@ -8,6 +8,7 @@ export function Footer({ root }: { root: Root }) {
       title: 'Sobre',
       links: [
         { title: 'Por que o STEMatch existe', url: `${root}sobre/` },
+        { title: 'Pitch do projeto', url: `${root}pitch/` },
         { title: 'As quatro histórias', url: `${root}sobre/#historias` },
         { title: 'Privacidade', url: `${root}privacidade/` },
         { title: 'Código no GitHub', url: 'https://github.com/helenavalanera/stematch' },
