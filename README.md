@@ -18,7 +18,7 @@
 
 ![Página inicial do STEMatch: o título "Encontre o seu match em STEM" ao lado do primeiro card do quiz, "Já peguei uma receita ou um tutorial e fiz do meu jeito"](docs/imagens/quiz.webp)
 
-Sou a Helena de Oliveira Valanera, e o STEMatch é o meu projeto individual para o hackathon [Tech Sisters](https://www.instagram.com/tech.sisterss/), **Tema 03: plataforma de incentivo à entrada de mulheres em STEM**.
+Projeto individual de Helena de Oliveira Valanera para o hackathon [Tech Sisters](https://www.instagram.com/tech.sisterss/), **Tema 03: plataforma de incentivo à entrada de mulheres em STEM**.
 
 ## Sumário
 
@@ -41,11 +41,11 @@ Sou a Helena de Oliveira Valanera, e o STEMatch é o meu projeto individual para
 
 De cada 100 pessoas que trabalham em STEM no Brasil, 22 são mulheres. Em cargos de nível superior, a mediana salarial delas é de R$ 5.130 por mês. A deles é de R$ 7.290. A conta usa os [microdados do IBGE](dados/LEIA-ME.md).
 
-Já tem curso, vaga e comunidade para mulheres na área, só que quase tudo isso chega a quem já pensou em entrar. Fiz o STEMatch para quem ainda acha que STEM é coisa de outra pessoa.
+Já tem curso, vaga e comunidade para mulheres na área, só que quase tudo isso chega a quem já pensou em entrar. O STEMatch foi feito para quem ainda acha que STEM é coisa de outra pessoa.
 
 ## Como atende ao tema
 
-O tema fala em entrada. Então organizei o site pelas perguntas que aparecem antes de alguém se inscrever em um curso ou em uma vaga:
+O tema fala em entrada. Por isso, o site foi organizado pelas perguntas que aparecem antes de alguém se inscrever em um curso ou em uma vaga:
 
 | Dúvida | Resposta do STEMatch | Página |
 |---|---|---|
@@ -59,7 +59,7 @@ O tema fala em entrada. Então organizei o site pelas perguntas que aparecem ant
 
 ## Iniciativas semelhantes
 
-Em dezembro de 2026, procurei quem já faz algo parecido. A tabela usa o que cada iniciativa ou a imprensa publicou.
+Em dezembro de 2026, foi feita uma busca por iniciativas parecidas. A tabela usa o que cada iniciativa ou a imprensa publicou.
 
 | Iniciativa | O que oferece | Público | Diferença para o STEMatch |
 |---|---|---|---|
@@ -70,17 +70,17 @@ Em dezembro de 2026, procurei quem já faz algo parecido. A tabela usa o que cad
 | [FemSTEM](https://solve.mit.edu/solutions/72087) (Estados Unidos) | Trilhas de estudo personalizadas por IA e projetos práticos | Meninas e jovens na educação básica | Plataforma de ensino |
 | [PowHerSTEM](https://carleton.ca/news/story/student-designed-digital-platform-aims-to-inspire-girls-to-enter-stem/) (Canadá) | Informações sobre carreiras e contato com mulheres da área | Meninas de 11 a 19 anos | Também usa referências, mas para adolescentes |
 
-A diferença está em onde cada uma começa. O STEMatch pergunta o que a mulher já fez no dia a dia, vale para quatro áreas de STEM e deixa carreira, salário e vaga para depois. Não vi esse começo descrito nas fontes que consultei. Quem termina o quiz pode muito bem seguir para um curso da PrograMaria ou da WoMakersCode.
+A diferença está em onde cada uma começa. O STEMatch pergunta o que a mulher já fez no dia a dia, vale para quatro áreas de STEM e deixa carreira, salário e vaga para depois. Esse começo não aparece descrito nas fontes consultadas. Quem termina o quiz pode muito bem seguir para um curso da PrograMaria ou da WoMakersCode.
 
-Ainda não comparei com sites gerais de vagas e cursos.
+Ainda falta comparar com sites gerais de vagas e cursos.
 
 ## Processo criativo
 
-Eu cursava engenharia e ainda não sabia se STEM era para mim. Pesquisando, percebi que já praticava isso antes da faculdade, quando mexia com planilhas. Daí veio a pergunta do quiz: o que você já fez?
+A ideia nasceu de uma dúvida pessoal, na época da faculdade de engenharia: STEM era mesmo para mim? A pesquisa mostrou que essa prática já existia antes do curso, nas planilhas do dia a dia. Daí veio a pergunta do quiz: o que você já fez?
 
-Minha hipótese é que perguntar "você gosta de tecnologia?" afasta quem já acha que não leva jeito. Por isso, cada card descreve uma situação comum, como refazer uma conta que parecia errada, e a resposta é "Já fiz" ou "Não fiz". São três cards por área.
+A hipótese é que perguntar "você gosta de tecnologia?" afasta quem já acha que não leva jeito. Por isso, cada card descreve uma situação comum, como refazer uma conta que parecia errada, e a resposta é "Já fiz" ou "Não fiz". São três cards por área.
 
-Mudei bastante coisa até chegar aqui:
+Muita coisa mudou até chegar aqui:
 
 | Antes | Depois | Motivo |
 |---|---|---|
@@ -149,7 +149,7 @@ supabase/       esquema, regras de acesso e testes do banco
 
 ## Decisões técnicas
 
-O resultado do quiz é uma soma: conta os "Já fiz" de cada área ([`match.ts`](src/lib/match.ts)). Respostas iguais dão sempre o mesmo resultado, e consigo testar isso sem abrir o navegador.
+O resultado do quiz é uma soma: conta os "Já fiz" de cada área ([`match.ts`](src/lib/match.ts)). Respostas iguais dão sempre o mesmo resultado, e dá para testar isso sem abrir o navegador.
 
 Para o grupo de mulheres não ficar todo parecido, [`pickWomen.ts`](src/lib/pickWomen.ts) tira pontos de quem repete a região ou o momento de carreira de outra já escolhida.
 
@@ -157,7 +157,7 @@ Entre usuárias, a afinidade também é uma conta simples ([`affinity.ts`](src/l
 
 Vagas, cargos e mulheres ficam em arquivos TypeScript, em `src/data/`. Se faltar um campo obrigatório, o build falha antes de publicar.
 
-Escolhi um site estático porque roda em hospedagem comum, e o quiz continua funcionando se o Supabase cair. No fim de cada publicação, o [`deploy.yml`](.github/workflows/deploy.yml) abre o endereço e confere se a versão nova está lá.
+O site é estático porque assim roda em hospedagem comum, e o quiz continua funcionando se o Supabase cair. No fim de cada publicação, o [`deploy.yml`](.github/workflows/deploy.yml) abre o endereço e confere se a versão nova está lá.
 
 ## Dados e fontes
 
@@ -183,7 +183,7 @@ Dá para usar o site pelo teclado, com o foco visível. Quem pede menos moviment
 
 ## Uso de IA
 
-Usei IA como apoio nestas partes:
+A IA foi usada como apoio nestas partes:
 
 | Parte | Como a IA foi usada |
 |---|---|
@@ -195,7 +195,7 @@ Usei IA como apoio nestas partes:
 | Qualidade | Testes automáticos, busca de erros e conferência em telas de computador e celular |
 | Entrega | Configuração do GitHub Actions e da publicação |
 
-O problema, o público e a proposta são meus. Também escolhi a marca, testei as versões na prévia e decidi o que entrava.
+O problema, o público e a proposta são meus. Também foi escolhida a marca, testadas as versões na prévia e decidido o que entrava.
 
 O site em si não usa IA. O quiz, as sugestões e o feed seguem as contas explicadas em [Decisões técnicas](#decisões-técnicas), e as respostas das usuárias não vão para nenhum modelo.
 
@@ -220,7 +220,7 @@ Para ativar o cadastro, publicar ou editar o conteúdo, veja [Operação e conte
 
 ## Limites conhecidos
 
-- Ainda não fiz pesquisa formal com usuárias.
+- Ainda não houve pesquisa formal com usuárias.
 - Falta testar com leitor de tela.
 - As vagas são atualizadas à mão. A data da última conferência aparece na página.
 - A comparação de salários junta funções e jornadas diferentes. Ela mostra o tamanho da distância, mas não explica a causa.
