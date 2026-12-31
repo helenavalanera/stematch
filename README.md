@@ -11,7 +11,7 @@
   <p>
     <a href="https://helenaovalanera1798497152000.1410095.meusitehostgator.com.br/">Abrir o site</a> ·
     <a href="#arquitetura">Arquitetura</a> ·
-    <a href="#uso-de-ia-na-implementação-técnica">Uso de IA</a> ·
+    <a href="#uso-de-ia">Uso de IA</a> ·
     <a href="#como-rodar">Como rodar</a>
   </p>
 </div>
@@ -31,7 +31,7 @@ Projeto individual de Helena de Oliveira Valanera para o hackathon [Tech Sisters
 7. [Dados e fontes](#dados-e-fontes)
 8. [Privacidade e segurança](#privacidade-e-segurança)
 9. [Acessibilidade](#acessibilidade)
-10. [Uso de IA na implementação técnica](#uso-de-ia-na-implementação-técnica)
+10. [Uso de IA](#uso-de-ia)
 11. [Como rodar](#como-rodar)
 12. [Limites conhecidos](#limites-conhecidos)
 13. [Licença e créditos](#licença-e-créditos)
@@ -142,7 +142,7 @@ supabase/       esquema, regras de acesso e testes do banco
 
 - **Mercado e salários:** PNAD Contínua, do IBGE, calculados em [`dados/mercado.py`](dados/mercado.py). O [método, os limites e a conferência](dados/LEIA-ME.md) estão documentados. Estados com menos de 100 entrevistas com mulheres aparecem sem salário.
 - **Cargos e contratação:** Portal Salário, com dados do Novo Caged. A data da consulta aparece no site.
-- **Mulheres, vagas e comunidades:** curadoria manual, com link para a fonte.
+- **Mulheres, vagas e comunidades:** curadoria com link para a fonte.
 
 ## Privacidade e segurança
 
@@ -161,12 +161,13 @@ Para relatar uma falha, veja a [política de segurança](SECURITY.md).
 - Cores acompanhadas de texto em mapas, gráficos e etiquetas.
 - Fonte Atkinson Hyperlegible, criada para facilitar a leitura.
 
-## Uso de IA na implementação técnica
+## Uso de IA
 
-Um assistente de IA apoiou o desenvolvimento nestas partes:
+A IA apoiou o projeto nestas partes:
 
 | Parte | Como a IA foi usada |
 |---|---|
+| Pesquisa | Busca de plataformas concorrentes |
 | Interface | Escrita e revisão de componentes em React, TypeScript e Tailwind CSS |
 | Regras do site | Implementação do resultado, da escolha das mulheres, da afinidade e do feed |
 | Banco de dados | Escrita do esquema e das regras de acesso no Postgres |
