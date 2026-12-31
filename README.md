@@ -24,17 +24,18 @@ Projeto individual de Helena de Oliveira Valanera para o hackathon [Tech Sisters
 
 1. [Problema](#problema)
 2. [Como atende ao tema](#como-atende-ao-tema)
-3. [Processo criativo](#processo-criativo)
-4. [Funcionalidades](#funcionalidades)
-5. [Arquitetura](#arquitetura)
-6. [Decisões técnicas](#decisões-técnicas)
-7. [Dados e fontes](#dados-e-fontes)
-8. [Privacidade e segurança](#privacidade-e-segurança)
-9. [Acessibilidade](#acessibilidade)
-10. [Uso de IA](#uso-de-ia)
-11. [Como rodar](#como-rodar)
-12. [Limites conhecidos](#limites-conhecidos)
-13. [Licença e créditos](#licença-e-créditos)
+3. [Iniciativas semelhantes](#iniciativas-semelhantes)
+4. [Processo criativo](#processo-criativo)
+5. [Funcionalidades](#funcionalidades)
+6. [Arquitetura](#arquitetura)
+7. [Decisões técnicas](#decisões-técnicas)
+8. [Dados e fontes](#dados-e-fontes)
+9. [Privacidade e segurança](#privacidade-e-segurança)
+10. [Acessibilidade](#acessibilidade)
+11. [Uso de IA](#uso-de-ia)
+12. [Como rodar](#como-rodar)
+13. [Limites conhecidos](#limites-conhecidos)
+14. [Licença e créditos](#licença-e-créditos)
 
 ## Problema
 
@@ -55,6 +56,23 @@ O tema pede incentivo à **entrada**. Cada etapa responde a uma dúvida que vem 
 | Por onde começo? | Vagas, bolsas, cursos e mentorias, com link oficial | `/vagas/` |
 | Quem vai comigo? | Grupos e projetos por estado, eventos e comunidades | `/mapa/` |
 | E se eu não entender os termos? | 100 palavras técnicas com exemplos do dia a dia | `/dicionario/` |
+
+## Iniciativas semelhantes
+
+Levantamento feito em dezembro de 2026, a partir do que cada iniciativa ou a imprensa publicou.
+
+| Iniciativa | O que oferece | Público | Diferença para o STEMatch |
+|---|---|---|---|
+| [ConsCientistas](https://solve.mit.edu/solutions/67140) (Brasil) | Calendário de eventos, materiais, bolsas, cursos e oficinas em escolas | Meninas | Também reúne oportunidades, mas para quem está na escola |
+| [PretaLab](https://www.cnnbrasil.com.br/economia/money/tecnologia/conheca-6-iniciativas-que-apoiam-mulheres-na-tecnologia/) (Brasil) | Capacitação, rede de profissionais e acesso ao mercado | Mulheres negras na tecnologia ou que querem entrar | Foco em tecnologia e em formação |
+| [WoMakersCode](https://www.cnnbrasil.com.br/economia/money/tecnologia/conheca-6-iniciativas-que-apoiam-mulheres-na-tecnologia/) (Brasil) | Cursos, certificações e mentoria de carreira | Mulheres na tecnologia | Foco em tecnologia e em formação |
+| [PrograMaria](https://www.cnnbrasil.com.br/economia/money/tecnologia/conheca-6-iniciativas-que-apoiam-mulheres-na-tecnologia/) (Brasil) | Cursos e eventos | Quem quer começar ou mudar de carreira na tecnologia | Foco em tecnologia e em formação |
+| [FemSTEM](https://solve.mit.edu/solutions/72087) (Estados Unidos) | Trilhas de estudo personalizadas por IA e projetos práticos | Meninas e jovens na educação básica | Plataforma de ensino |
+| [PowHerSTEM](https://carleton.ca/news/story/student-designed-digital-platform-aims-to-inspire-girls-to-enter-stem/) (Canadá) | Informações sobre carreiras e contato com mulheres da área | Meninas de 11 a 19 anos | Também usa referências, mas para adolescentes |
+
+O STEMatch começa antes do curso: parte do que a mulher já fez no dia a dia, cobre quatro áreas de STEM e só depois mostra carreiras, salários e oportunidades. Nas fontes consultadas, nenhuma dessas iniciativas descreve esse ponto de partida. As que oferecem formação são um próximo passo para a usuária, e não só concorrentes.
+
+O levantamento não cobre plataformas gerais de vagas e cursos.
 
 ## Processo criativo
 
