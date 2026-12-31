@@ -7,7 +7,7 @@
   </a>
 
   <p><strong>E se você já fizer parte?</strong></p>
-  <p>Plataforma que ajuda mulheres a se reconhecerem em ciência, tecnologia, engenharia e matemática.</p>
+  <p>Um site para mulheres que ainda não se veem em ciência, tecnologia, engenharia ou matemática.</p>
   <p>
     <a href="https://helenaovalanera1798497152000.1410095.meusitehostgator.com.br/">Abrir o site</a> ·
     <a href="#arquitetura">Arquitetura</a> ·
@@ -18,7 +18,7 @@
 
 ![Página inicial do STEMatch: o título "Encontre o seu match em STEM" ao lado do primeiro card do quiz, "Já peguei uma receita ou um tutorial e fiz do meu jeito"](docs/imagens/quiz.webp)
 
-Projeto individual de Helena de Oliveira Valanera para o hackathon [Tech Sisters](https://www.instagram.com/tech.sisterss/), **Tema 03: plataforma de incentivo à entrada de mulheres em STEM**.
+Sou a Helena de Oliveira Valanera, e o STEMatch é o meu projeto individual para o hackathon [Tech Sisters](https://www.instagram.com/tech.sisterss/), **Tema 03: plataforma de incentivo à entrada de mulheres em STEM**.
 
 ## Sumário
 
@@ -39,13 +39,13 @@ Projeto individual de Helena de Oliveira Valanera para o hackathon [Tech Sisters
 
 ## Problema
 
-De cada 100 pessoas que trabalham em STEM no Brasil, 22 são mulheres. Em cargos de nível superior, a mediana salarial delas é de R$ 5.130 por mês, e a deles, de R$ 7.290 ([cálculo com microdados do IBGE](dados/LEIA-ME.md)).
+De cada 100 pessoas que trabalham em STEM no Brasil, 22 são mulheres. Em cargos de nível superior, a mediana salarial delas é de R$ 5.130 por mês. A deles é de R$ 7.290. A conta usa os [microdados do IBGE](dados/LEIA-ME.md).
 
-Já existem cursos, vagas e comunidades para mulheres na área. Eles alcançam quem já pensou em entrar. O STEMatch trata do passo anterior: a mulher que ainda não se vê ali.
+Já tem curso, vaga e comunidade para mulheres na área, só que quase tudo isso chega a quem já pensou em entrar. Fiz o STEMatch para quem ainda acha que STEM é coisa de outra pessoa.
 
 ## Como atende ao tema
 
-O tema pede incentivo à **entrada**. Cada etapa responde a uma dúvida que vem antes da inscrição em um curso ou em uma vaga.
+O tema fala em entrada. Então organizei o site pelas perguntas que aparecem antes de alguém se inscrever em um curso ou em uma vaga:
 
 | Dúvida | Resposta do STEMatch | Página |
 |---|---|---|
@@ -59,7 +59,7 @@ O tema pede incentivo à **entrada**. Cada etapa responde a uma dúvida que vem 
 
 ## Iniciativas semelhantes
 
-Levantamento feito em dezembro de 2026, a partir do que cada iniciativa ou a imprensa publicou.
+Em dezembro de 2026, procurei quem já faz algo parecido. A tabela usa o que cada iniciativa ou a imprensa publicou.
 
 | Iniciativa | O que oferece | Público | Diferença para o STEMatch |
 |---|---|---|---|
@@ -70,26 +70,26 @@ Levantamento feito em dezembro de 2026, a partir do que cada iniciativa ou a imp
 | [FemSTEM](https://solve.mit.edu/solutions/72087) (Estados Unidos) | Trilhas de estudo personalizadas por IA e projetos práticos | Meninas e jovens na educação básica | Plataforma de ensino |
 | [PowHerSTEM](https://carleton.ca/news/story/student-designed-digital-platform-aims-to-inspire-girls-to-enter-stem/) (Canadá) | Informações sobre carreiras e contato com mulheres da área | Meninas de 11 a 19 anos | Também usa referências, mas para adolescentes |
 
-O STEMatch começa antes do curso: parte do que a mulher já fez no dia a dia, cobre quatro áreas de STEM e só depois mostra carreiras, salários e oportunidades. Nas fontes consultadas, nenhuma dessas iniciativas descreve esse ponto de partida. As que oferecem formação são um próximo passo para a usuária, e não só concorrentes.
+A diferença está em onde cada uma começa. O STEMatch pergunta o que a mulher já fez no dia a dia, vale para quatro áreas de STEM e deixa carreira, salário e vaga para depois. Não vi esse começo descrito nas fontes que consultei. Quem termina o quiz pode muito bem seguir para um curso da PrograMaria ou da WoMakersCode.
 
-O levantamento não cobre plataformas gerais de vagas e cursos.
+Ainda não comparei com sites gerais de vagas e cursos.
 
 ## Processo criativo
 
-**Ponto de partida.** A autora cursava engenharia e ainda não sabia se STEM era para ela. Depois percebeu que já praticava isso antes da faculdade, por exemplo ao mexer com planilhas. Dessa experiência saiu a pergunta do projeto: *o que você já fez?*
+Eu cursava engenharia e ainda não sabia se STEM era para mim. Pesquisando, percebi que já praticava isso antes da faculdade, quando mexia com planilhas. Daí veio a pergunta do quiz: o que você já fez?
 
-**Do problema ao quiz.** A hipótese do projeto é que "você gosta de tecnologia?" afasta quem já acha que não leva jeito. Por isso, cada card descreve uma situação comum, como refazer uma conta que parecia errada, e pede só "Já fiz" ou "Não fiz". São três cards por área, com o mesmo peso.
+Minha hipótese é que perguntar "você gosta de tecnologia?" afasta quem já acha que não leva jeito. Por isso, cada card descreve uma situação comum, como refazer uma conta que parecia errada, e a resposta é "Já fiz" ou "Não fiz". São três cards por área.
 
-**O que mudou no caminho**
+Mudei bastante coisa até chegar aqui:
 
 | Antes | Depois | Motivo |
 |---|---|---|
-| Página de apresentação na abertura | Quiz na primeira tela | Quem chega entende a proposta ao responder |
-| Quatro referências: Ada Lovelace, Bertha Lutz, Enedina Marques e Katherine Johnson | As quatro, mais uma lista de 200 mulheres | Mostrar regiões, idades e momentos de carreira diferentes |
-| Salário geral por cargo | Salário das mulheres e diferença para os homens, por estado | Mostrar também a parte difícil |
+| Página de apresentação na abertura | Quiz na primeira tela | Respondendo, a pessoa entende do que se trata |
+| Quatro referências: Ada Lovelace, Bertha Lutz, Enedina Marques e Katherine Johnson | As quatro, mais uma lista de 200 mulheres | Ter gente de outras regiões, idades e momentos de carreira |
+| Salário geral por cargo | Salário das mulheres e diferença para os homens, por estado | A parte difícil também precisa aparecer |
 | Menu lateral com todos os recursos | Menu em uma linha, na ordem das dúvidas | Deixar claro o próximo passo |
 
-**Marca.** STEM e MATCH dividem o mesmo M, que fica no encontro de dois círculos: a área e a mulher. O círculo se repete no card do quiz e no resultado. A paleta usa rosa-claro e azul-marinho.
+Na logo, STEM e MATCH dividem o mesmo M, que fica no encontro de dois círculos, a área e a mulher. O círculo volta no card do quiz e no resultado. As cores são rosa-claro e azul-marinho.
 
 ## Funcionalidades
 
@@ -97,17 +97,17 @@ O levantamento não cobre plataformas gerais de vagas e cursos.
 |---|---|
 | ![Resultado com maior afinidade em computação e o retrato de Ada Lovelace](docs/imagens/resultado.webp) | ![Mapa do Brasil com o salário mediano das mulheres por estado](docs/imagens/mapa-salarios.webp) |
 
-- **Quiz e resultado:** afinidade nas quatro áreas. Em caso de empate, a usuária escolhe.
-- **Mulheres da área:** filtros por momento de carreira e lugar, com links e fontes.
-- **Oportunidades:** itens com prazo somem do site depois do último dia de inscrição.
-- **Meu espaço:** feed com oportunidades e notícias, escolhido pela área, pelo momento e pelo que ela procura. Cada sugestão explica por que apareceu.
-- **Minhas GirlMatches:** usuárias da mesma área, em ordem de afinidade. O LinkedIn só aparece quando as duas querem conversar.
+- O quiz mostra a afinidade com cada uma das quatro áreas. Se der empate, ela escolhe.
+- A lista de mulheres tem filtro por momento de carreira e lugar, com links e fontes.
+- Vagas, bolsas e cursos com prazo saem do site quando a inscrição termina.
+- Em "Meu espaço", o feed usa a área, o momento e o que ela procura. Cada sugestão diz por que apareceu.
+- Em "Minhas GirlMatches", ela vê usuárias da mesma área. O LinkedIn só aparece quando as duas querem conversar.
 
-O quiz não é teste vocacional: não dá nota nem mede talento.
+O quiz não é teste vocacional. Ele não dá nota nem mede talento.
 
 ## Arquitetura
 
-O site é estático e tem uma página HTML por rota. Só a área logada depende de um serviço externo.
+O site é estático, com uma página HTML por rota. Só a área logada precisa de um serviço externo, o Supabase.
 
 ```mermaid
 flowchart TB
@@ -149,39 +149,41 @@ supabase/       esquema, regras de acesso e testes do banco
 
 ## Decisões técnicas
 
-- **Regras em funções puras.** O resultado soma os "Já fiz" de cada área ([`match.ts`](src/lib/match.ts)). Respostas iguais dão sempre o mesmo resultado, e dá para testar sem abrir o navegador.
-- **Variedade no grupo de mulheres.** A cada escolha, [`pickWomen.ts`](src/lib/pickWomen.ts) tira pontos de quem repete região ou momento de carreira. Assim, o resultado não mostra só um perfil.
-- **Afinidade entre usuárias explicável.** Momento e sentimento valem 3 pontos cada, a cidade vale 2 e cada objetivo ou interesse em comum vale 1 ([`affinity.ts`](src/lib/affinity.ts)).
-- **Conteúdo em arquivos tipados.** Vagas, cargos e mulheres ficam em `src/data/`. O TypeScript acusa campo faltando antes de publicar.
-- **Site estático.** Abre em hospedagem comum, e o quiz funciona mesmo se o Supabase estiver fora do ar.
-- **Publicação conferida.** O deploy só termina com sucesso quando o endereço mostra a versão nova ([`deploy.yml`](.github/workflows/deploy.yml)).
+O resultado do quiz é uma soma: conta os "Já fiz" de cada área ([`match.ts`](src/lib/match.ts)). Respostas iguais dão sempre o mesmo resultado, e consigo testar isso sem abrir o navegador.
+
+Para o grupo de mulheres não ficar todo parecido, [`pickWomen.ts`](src/lib/pickWomen.ts) tira pontos de quem repete a região ou o momento de carreira de outra já escolhida.
+
+Entre usuárias, a afinidade também é uma conta simples ([`affinity.ts`](src/lib/affinity.ts)): momento e sentimento em comum valem 3 pontos cada, a mesma cidade vale 2 e cada objetivo ou interesse igual vale 1.
+
+Vagas, cargos e mulheres ficam em arquivos TypeScript, em `src/data/`. Se faltar um campo obrigatório, o build falha antes de publicar.
+
+Escolhi um site estático porque roda em hospedagem comum, e o quiz continua funcionando se o Supabase cair. No fim de cada publicação, o [`deploy.yml`](.github/workflows/deploy.yml) abre o endereço e confere se a versão nova está lá.
 
 ## Dados e fontes
 
-- **Mercado e salários:** PNAD Contínua, do IBGE, calculados em [`dados/mercado.py`](dados/mercado.py). O [método, os limites e a conferência](dados/LEIA-ME.md) estão documentados. Estados com menos de 100 entrevistas com mulheres aparecem sem salário.
-- **Cargos e contratação:** Portal Salário, com dados do Novo Caged. A data da consulta aparece no site.
-- **Mulheres, vagas e comunidades:** curadoria com link para a fonte.
+Os números de mercado e salário vêm da PNAD Contínua, do IBGE, e são calculados em [`dados/mercado.py`](dados/mercado.py). O [método e os limites](dados/LEIA-ME.md) estão explicados à parte. Estado com menos de 100 entrevistas com mulheres aparece sem salário.
+
+Os dados dos cargos são do Portal Salário, que usa o Novo Caged. A data da consulta aparece no site.
+
+Mulheres, vagas e comunidades têm link para a fonte.
 
 ## Privacidade e segurança
 
 - As respostas do quiz ficam só no navegador.
-- O perfil começa oculto. Só vê outras usuárias quem também aceita aparecer, e só dentro da mesma área.
-- As regras de acesso ficam no banco ([`schema.sql`](supabase/schema.sql)), e não apenas na tela.
-- O LinkedIn fica em uma tabela separada e só é liberado quando as duas pessoas aceitam.
-- O e-mail nunca aparece para outras usuárias, e a conta pode ser excluída a qualquer momento.
+- O perfil começa oculto. Para ver outras usuárias, ela também precisa aceitar aparecer, e só vê quem é da mesma área.
+- Quem controla o acesso é o banco ([`schema.sql`](supabase/schema.sql)). Mexer na tela não libera nada.
+- O LinkedIn fica em uma tabela separada, liberada só quando as duas aceitam.
+- O e-mail não aparece para outras usuárias, e dá para excluir a conta a qualquer momento.
 
-Para relatar uma falha, veja a [política de segurança](SECURITY.md).
+Achou uma falha? Veja a [política de segurança](SECURITY.md).
 
 ## Acessibilidade
 
-- Navegação pelo teclado e foco visível.
-- Animações reduzidas para quem escolhe isso no sistema.
-- Cores acompanhadas de texto em mapas, gráficos e etiquetas.
-- Fonte Atkinson Hyperlegible, criada para facilitar a leitura.
+Dá para usar o site pelo teclado, com o foco visível. Quem pede menos movimento no sistema vê menos animação. Mapas, gráficos e etiquetas têm texto junto da cor. A fonte dos textos é a Atkinson Hyperlegible, criada para facilitar a leitura.
 
 ## Uso de IA
 
-A IA apoiou o projeto nestas partes:
+Usei IA como apoio nestas partes:
 
 | Parte | Como a IA foi usada |
 |---|---|
@@ -193,9 +195,9 @@ A IA apoiou o projeto nestas partes:
 | Qualidade | Testes automáticos, busca de erros e conferência em telas de computador e celular |
 | Entrega | Configuração do GitHub Actions e da publicação |
 
-A autora definiu o problema, o público e a proposta, escolheu a marca, avaliou cada versão na prévia e decidiu o que entrou no produto.
+O problema, o público e a proposta são meus. Também escolhi a marca, testei as versões na prévia e decidi o que entrava.
 
-**O STEMatch não usa IA em funcionamento.** O quiz, as recomendações e o feed seguem as regras descritas em [Decisões técnicas](#decisões-técnicas). Nenhuma resposta das usuárias vai para um modelo de IA.
+O site em si não usa IA. O quiz, as sugestões e o feed seguem as contas explicadas em [Decisões técnicas](#decisões-técnicas), e as respostas das usuárias não vão para nenhum modelo.
 
 ## Como rodar
 
@@ -206,7 +208,7 @@ npm install
 npm run dev
 ```
 
-Sem configurar o Supabase, tudo funciona, menos a conta e a conversa entre usuárias.
+Sem o Supabase configurado, só a conta e a conversa entre usuárias não funcionam.
 
 | Comando | O que faz |
 |---|---|
@@ -218,10 +220,10 @@ Para ativar o cadastro, publicar ou editar o conteúdo, veja [Operação e conte
 
 ## Limites conhecidos
 
-- Ainda não houve pesquisa formal com usuárias.
+- Ainda não fiz pesquisa formal com usuárias.
 - Falta testar com leitor de tela.
-- A curadoria é manual: a data da última conferência aparece na página de vagas.
-- A comparação salarial junta funções e jornadas diferentes. Ela mostra a distância, não a causa.
+- As vagas são atualizadas à mão. A data da última conferência aparece na página.
+- A comparação de salários junta funções e jornadas diferentes. Ela mostra o tamanho da distância, mas não explica a causa.
 
 ## Licença e créditos
 
@@ -230,10 +232,10 @@ O código usa a [licença MIT](LICENSE): você pode usar, mudar e distribuir, de
 A licença não cobre:
 
 - o nome STEMatch e a logo;
-- os textos do site, como histórias, biografias, cards e dicionário, que são de Helena de Oliveira Valanera;
+- os textos do site, como histórias, biografias, cards e dicionário, que são meus;
 - as fotos e as fontes, que seguem a licença de cada uma;
 - os logos das comunidades, que pertencem a cada uma e só identificam os grupos.
 
-A logo é desenho próprio, com letras a partir da fonte Gabarito, de licença livre (SIL OFL). Os arquivos estão em [`logo/`](logo). As fontes das histórias e os créditos das imagens aparecem ao lado de cada foto no site.
+As letras da logo partem da fonte Gabarito, de licença livre (SIL OFL). Os arquivos estão em [`logo/`](logo). As fontes das histórias e os créditos das imagens aparecem ao lado de cada foto no site.
 
 Para sugerir uma mulher, uma vaga ou um grupo, veja [como contribuir](CONTRIBUTING.md). O projeto tem um [código de conduta](CODE_OF_CONDUCT.md).
